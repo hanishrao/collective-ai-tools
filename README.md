@@ -1007,6 +1007,7 @@ Use these hashtags in search to filter out the tools
 - [iFlytek Meeting](https://meeting.xfyun.cn/) - Secure AI cloud meeting system platform. `#free`
 - [Meetini](https://meetini.net/) - Meeting and interview assistant for Apple Silicon Macs with local captions, transcripts, meeting notes, and metered AI assistance. `#paid`
 - [Noty.ai](https://noty.ai/) - Converts meeting content into executable tasks. `#free`
+- [Off Grid AI Pro](https://getoffgridai.co/pro/) - Records Google Meet and Zoom calls with no bot joining, then transcribes and summarises them on-device. Closed source. `#paid`
 - [Otter.ai](https://otter.ai/) - joins calls to automatically record/summarize. `#freemium`
 - [Tencent Meeting AI](https://www.tencent.com/) - Real-time meeting organization and summaries. `#free`
 - [Tingnao AI](https://tingnao.ai/) - Professional intelligent recording assistant. `#paid`
