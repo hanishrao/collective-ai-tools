@@ -352,6 +352,7 @@ Use these hashtags in search to filter out the tools
 - [looot](https://looot.ai/) - One API key and prepaid balance for about 2,500 data endpoints: work email, phone, company enrichment, Google search, web pages. Add api.looot.ai/mcp as an MCP server in Claude, ChatGPT or Cursor. `#paid` `#mcp`
 - [ParlayAPI MCP](https://github.com/JacobiusMakes/parlay-api-mcp) - Connects AI assistants to sports odds, player props, public event discovery, and account usage; account data tools use each user's own API key and allowances. `#mcp` `#freemium`
 - [Parseur](https://parseur.com/) - Parseur is a powerful data entry software that automates text extraction from emails, PDFs, and other documents, enhancing productivity by eliminating manual data entry. `#freemium`
+- [PinnFeed](https://pinnfeed.io/?utm_source=collectiveai.tools&utm_medium=referral&utm_campaign=directory-202611) - Real-time Pinnacle odds API (WebSocket + REST) with no-vig fair odds, closing-line history and a remote MCP server, so Claude, ChatGPT and Cursor can query live and prematch odds. `#mcp` `#freemium`
 - [Rows](https://rows.com/) - Redefined spreadsheet for team data analysis. `#free`
 - [SheetAI.app](https://sheetai.app/) - AI-powered tool to quickly generate formulas for Google Sheets. `#freemium`
 - [SheetGod](https://www.boloforms.com/sheetgod/) - Effortlessly create and understand formulas in Excel and Google Sheets! `#paid`
