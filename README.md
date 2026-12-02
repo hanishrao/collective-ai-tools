@@ -1499,6 +1499,7 @@ Use these hashtags in search to filter out the tools
 - [Vidnoz](https://www.vidnoz.com/) - Use Vidnoz AI and Vidnoz Flex to make winning videos! `#freemium`
 - [Vidu](https://www.vidu.studio/) - Long-duration video large model (Tsinghua). `#free`
 - [Viggle](https://viggle.ai/) - Driven by 3D basic model to move characters. `#free`
+- [ViralForge](https://github.com/fendouai/ViralForge) - Local short-video structure analysis and editable VFML project exports through CLI and MCP. `#opensource`
 - [Vizard](https://vizard.ai/) - identifies highlights to create short social clips. `#free`
 - [Vozo](https://www.vozo.ai/) - Video localization and natural voice dubbing. `#free`
 - [White Chicks AI](https://whitechicks.cc/) - 1-2 photos to ~10-12s night convertible sing video; packs from $8.88. `#paid`
