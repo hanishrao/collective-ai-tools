@@ -687,6 +687,7 @@ Use these hashtags in search to filter out the tools
 - [Textero.ai AI Essay Writer](https://textero.ai/) - Your reliable AI academic assistant for tasks of any scale. `#free`
 - [Trancy](https://trancy.org/) - Language analysis through video and web pages. `#free`
 - [Udacity AI School](https://www.udacity.com/) - Professional industry-expert led training. `#paid`
+- [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Structured whiteboard drawing instructions, recorded lesson playback, and model-comparison benchmarks; new lessons require API keys. `#opensource`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
