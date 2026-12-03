@@ -606,6 +606,7 @@ Use these hashtags in search to filter out the tools
 ## Document Processing
 
 - [Acrobat AI Assistant](https://www.adobe.com/acrobat/generative-ai-pdf.html) - Adobe’s PDF summarization and Q&A tool. `#free`
+- [All AI Data API](https://allai-api.allaihq.workers.dev/) - Hosted MCP server with over 1,100 tools for documents, PDFs, codes and data. `#mcp` `#freemium` `#documents`
 - [Baidu Wenku AI](https://wenku.baidu.com/) - Smart PPT generation and document writing. `#free`
 - [Baoyue AI](https://baoyueai.com/) - Professional summarization for research and business. `#free`
 - [ChatDOC](https://chatdoc.com/) - Summarizes complex concepts and accurately finds info. `#free`
