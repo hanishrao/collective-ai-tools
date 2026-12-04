@@ -1357,6 +1357,7 @@ Use these hashtags in search to filter out the tools
 
 - [CheapCarRent](https://cheapcarent.com/) - Official hosted Streamable HTTP MCP server for car rental search at 15,000 pickup points in 46 countries, 19 languages. No API key, read-only. `#free` `#mcp` `#opensource`
 - [Famxplor](https://famxplor.com/) - Find activities for your family vacations worldwide. `#paid`
+- [AlphaOSINT Google Hotels](https://apify.com/johnvc/google-hotels-search-scraper) - Searches Google Hotels by destination and dates and returns each property's prices, ratings, amenities and details, including vacation rentals, as an MCP tool for travel planning. `#mcp` `#paid`
 - [Latino Events MCP](https://github.com/AlonDrilich/latino-events-mcp) - Hosted MCP server for events.lat: search upcoming concerts, festivals and cultural events across Latin America by city, country, category and date, with venue, price and ticket page. Streamable HTTP, OAuth sign-in with an events.lat account. `#free` `#mcp`
 - [MonkeyEatingMango](https://monkeyeatingmango.com/) - Your complete trip, planned in minutes with routes, attractions, budgets, and food guide. `#free`
 - [PLAN by Ixigo](https://www.ixigo.com/) - Your AI-Powered Travel Planning Companion `#free`
