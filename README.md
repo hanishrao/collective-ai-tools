@@ -1444,6 +1444,7 @@ Use these hashtags in search to filter out the tools
 - [MetaMirror](https://metamirror.io/) - transforms scripts into videos viaSymbiosis engine. `#paid`
 - [Moonvalley](https://moonvalley.ai/) - AI-powered video generation with advanced editing capabilities `#freemium`
 - [Mootion](https://mootion.com/) - 3D animation and digital creative hub. `#free`
+- [Neattrim](https://neattrim.com/) - Video, audio and image toolkit: trim, compress, convert, subtitle, transcribe and translate media, also through its hosted remote MCP server (https://api.neattrim.com/mcp, OAuth sign-in). `#freemium` `#mcp`
 - [Opus Clip](https://www.opus.pro/) - Converts long videos into high-quality short clips. `#freemium`
 - [PawMambo](https://pawmambo.com/) - Creates short AI dog dance videos from a dog photo and a dance-reference video. `#freemium` `#video` `#pets`
 - [Pictory AI](https://pictory.ai/) - Pictory AI is a video creation tool that makes it effortless to produce short videos from your long-form content like scripts, posts `#paid`
