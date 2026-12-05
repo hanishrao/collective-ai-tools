@@ -1105,6 +1105,7 @@ Use these hashtags in search to filter out the tools
 - [Decktopus AI](https://decktopus.com/) - AI generator with a presenter coach and editor. `#freemium`
 - [EditableImage](https://editableimage.com/) - Turns a slide screenshot into an editable PowerPoint with real text boxes over a rebuilt background; also converts diagram pictures to draw.io and flat artwork to layered PSD. Paid credit packs with a one-time free trial of 10 credits for two conversions on signup; no ongoing free tier. `#paid`
 - [Gaoding PPT](https://ppt.gaoding.com/) - Design platform for non-professional designers. `#free`
+- [GPTBot.uz](https://gptbot.uz/en/) - Generates a PowerPoint (.pptx) deck from a topic in Russian or Uzbek; one free deck a day of up to 6 slides, paid plan up to 12 slides. `#freemium`
 - [Instant PPT Gen](https://gamma.app/) - Content editing and intelligent typesetting tool. `#free`
 - [iSlide AIPPT](https://www.islide.cc/) - Plugin with over 8 million genuine pictures. `#free`
 - [Kapi PPT](https://kapip.com/) - Reshapes the PPT design and generation workflow. `#free`
