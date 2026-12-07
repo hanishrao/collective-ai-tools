@@ -724,6 +724,7 @@ Use these hashtags in search to filter out the tools
 
 ## Finance
 
+- [AllRatesToday](https://allratestoday.com/mcp/) - Exchange rates for Claude, ChatGPT, Cursor and other AI assistants through a hosted MCP server (`https://allratestoday.com/api/mcp`) and a REST API: latest rates for 160+ currencies and the official tables of central banks and tax authorities with their publication dates. `#freemium` `#mcp` `#opensource`
 - [AlphaSift](https://github.com/ZhuLinsen/alphasift) - Open-source Apache-2.0 multi-market quantitative stock screener across 7 global equity markets with announcement risk checks, zero-snooping Walk-Forward validation, and a 14-tool read-only STDIO MCP server. `#opensource` `#mcp` `#free`
 - [BeeBee AI](https://www.beebee.ai/) - Financial reports and earnings calls become easily understandable with key insights for everyday investors. `#free`
 - [BeliefState](https://beliefstate.ai/) - Gives AI assistants dated, source-linked investor theses, catalysts, risks and revisions through a research API and hosted MCP. Company coverage is free to check. `#freemium` `#mcp` `#research`
