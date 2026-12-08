@@ -1437,6 +1437,7 @@ Use these hashtags in search to filter out the tools
 - [JiMeng AI](https://jimeng.jianying.com/) - 2K high-definition art and shot generation. `#freemium`
 - [Kiss Cam AI](https://coldplayaffairai.cc/) - 1-2 photos to ~10s stadium kiss-cam clip; packs from $8.88. `#paid`
 - [Kling AI Video](https://kling.kuaishou.com/) - High-quality video generation with realistic motion and physics `#freemium`
+- [Launchry](https://launchry.dev/) - Helps coding agents turn product briefs, screenshots or recordings into editable product launch and feature demo video projects. `#freemium`
 - [LensGo](https://lensgo.ai/) - character style transfer tool (Shutdown 2025). `#free`
 - [LiveFaceSwap AI](https://livefaceswap.ai/) - Cloud-based live webcam transformations with face, outfit, and style references plus desktop virtual-camera output. `#paid`
 - [LiveFaceSwap Pro](https://livefaceswap.pro/) - Real-time webcam face swap in the browser; no GPU or install, output to OBS for streams and video calls. `#paid`
