@@ -1431,6 +1431,7 @@ Use these hashtags in search to filter out the tools
 - [JeanPhilAI](https://jeanphilai.cc/) - One photo to ~12-15s blond bob + moustache clip; packs from $8.88. `#paid`
 - [JiMeng AI](https://jimeng.jianying.com/) - 2K high-definition art and shot generation. `#freemium`
 - [Kiss Cam AI](https://coldplayaffairai.cc/) - 1-2 photos to ~10s stadium kiss-cam clip; packs from $8.88. `#paid`
+- [Kleo AI](https://kleooai.com/) - Chat-based AI studio that makes videos with Seedance 2.5, Kling 4.0 and Wan 3.0, pictures, voiceovers and music, and shows the credit price before each generation. `#freemium`
 - [Kling AI Video](https://kling.kuaishou.com/) - High-quality video generation with realistic motion and physics `#freemium`
 - [LensGo](https://lensgo.ai/) - character style transfer tool (Shutdown 2025). `#free`
 - [LiveFaceSwap AI](https://livefaceswap.ai/) - Cloud-based live webcam transformations with face, outfit, and style references plus desktop virtual-camera output. `#paid`
