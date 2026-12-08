@@ -618,6 +618,7 @@ Use these hashtags in search to filter out the tools
 - [Instafill.ai](https://instafill.ai) - AI-powered PDF form filler. Auto-completes any PDF form by extracting fields and filling them from saved profiles, uploaded files, or supplied data. `#paid`
 - [KnowMe AI](https://knowme.ai/) - Personal and team exclusive knowledge base. `#free`
 - [PDF.ai](https://pdf.ai/) - Interactive summarization for PDF documents. `#free`
+- [PictureToText](https://picturetotext.app/) - Free browser OCR turning photos, scans, and PDFs into editable Word (.docx), Excel, or plain text with tables and native math equations preserved. `#free`
 - [PMAI](https://pm-ai.cn/) - AI prototyping tool for product managers. `#free`
 - [Quivr](https://www.quivr.app/) - Customer support automation for Zendesk. `#paid`
 - [Rossum.ai](https://rossum.ai/) - Automated business transaction document platform. `#free`
