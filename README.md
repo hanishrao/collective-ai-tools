@@ -317,6 +317,7 @@ Use these hashtags in search to filter out the tools
 - [Coinfeeds](https://chat.coinfeeds.io/)- Your Crypto Chatbot Companion, ask it anything! `#free`
 - [Token Metrics](https://www.tokenmetrics.com/) - AI-powered crypto research and ratings platform with price predictions and portfolio tools. `#freemium`
 - [AgentServices](https://agentservices.to) - x402-paid crypto/market data APIs with 37 MCP tools for AI agents — BTC indicators, DeFi stats, macro data. USDC micropayments on Base. `#paid` `#opensource`
+- [IMBA Wallet Agent API & MCP](https://api-docs.imbawallet.com/agent) - Official MIT MCP servers (keyless remote docs at `https://imbawallet.com/mcp/docs` + Ed25519 prepaid spend) enabling AI agents to issue USDT/TON/BTC-funded virtual Visa/Mastercard cards, 150+ country travel eSIMs, and ~20,000 gift cards. `#freemium` `#opensource`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
