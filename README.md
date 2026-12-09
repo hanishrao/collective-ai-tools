@@ -282,6 +282,7 @@ Use these hashtags in search to filter out the tools
 - [Wanderboat](https://wanderboat.ai/) - Travel and local life exploration assistant. 53 `#free`
 - [Yingshi AI](https://yingshi.ai/) - Conch video prompt and video generator. 66 `#free`
 - [You.com](https://you.com/) - AI search engine with chat capabilities and real-time information. `#freemium`
+- [unbottled.ai](https://unbottled.ai/) - Uncensored AI chat with mainstream, open and uncensored models; you pick the filter level per chat. `#freemium`
 - [Yuanxiang XChat](https://xchat.cn/) - High-performance domestic 65B general model. `#freemium`
 - [Zhipu Qingyan](https://chatglm.cn/) - ChatGLM-based comprehensive AI platform. 54 `#free`
 - [Zidong Taichu](https://taichu-web.ia.ac.cn/) - High-performance multi-modal research model. `#free`
