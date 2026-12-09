@@ -147,8 +147,6 @@ Use these hashtags in search to filter out the tools
 - [Dall-E 3](https://openai.com/dall-e-3) - AI image generator accesible Microsoft's Bing Chat and Bing Image Creator `#free`
 - [Easy-Peasy.ai](https://easy-peasy.ai) - AI copywriting tools to help you tell your story in the most engaging way. `#freemium`
 - [FrameSprite](https://www.framesprite.com/) - AI sprite generator that turns a single static 2D character image into transparent sprite sheets and animations for Unity and Godot. `#freemium`
-
-
 - [Jackey](https://jackey.elixpo.com/) - A Discord bot that generates and remixes images from text prompts, helping communities create stunning visuals instantly. `#free` `#opensource`
 - [lexical.Art](https://lexica.art) -AI image generation tool that allows you to create images from text descriptions. `#free`
 - [PixAI.Art](https://pixai.art) - AI art generator designed specifically for creating anime-inspired artwork `#free`
