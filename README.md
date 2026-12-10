@@ -345,6 +345,7 @@ Use these hashtags in search to filter out the tools
 - [Arcwise AI](https://arcwise.app/ai) - AI Copilot for Spreadsheets `#free`
 - [Baidu GBI](https://www.baidu.com/) - Generative BI and data visualization tool. `#paid`
 - [ChatExcel](https://chatexcel.co/) - Chat-style spreadsheet processing and analysis. `#free`
+- [CorpusIQ](https://www.corpusiq.io/mcp) - One read-only remote MCP endpoint for 40+ business systems (Stripe, QuickBooks, Google Analytics, HubSpot, Shopify and more), so an assistant can answer one question across billing, web analytics and the CRM with every figure tied to the system it was read from; OAuth sign-in, 30-day trial with no credit card. `#mcp` `#freemium`
 - [CSV-GPT](https://getluminal.com/) - Enables users to ask natural language questions about their data and receive instant analysis and insights. `#free`
 - [Datacircle](https://datacircle.dev/) - Datacircle lists all the GTM APIs. Our MCP server is open to anyone, with no key: add api.datacircle.dev/mcp to Claude, ChatGPT or Cursor. `#free` `#mcp`
 - [Dataspot](https://dataspot.com/) - Understand any data instantly using AI `#freemium`
