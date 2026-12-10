@@ -1019,6 +1019,7 @@ Use these hashtags in search to filter out the tools
 - [Tweenery](https://tweenery.com/) - AI agent that writes and designs ready-to-post Instagram carousels and TikTok slideshows from an idea or a post you like. `#freemium` `#design`
 - [Virbo](https://virbo.wondershare.com/) - digital human customization for personal IP. `#freemium`
 - [We-Connect](https://we-connect.io/) - LinkedIn outreach automation with multi-touch sequences and post remixing. `#paid`
+- [Whimbrel: Medtech Research](https://whimbrelresearch.com/) - Find US medical device clients and Contacts at each company, in ChatGPT, Claude or the web app. `#mcp`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
