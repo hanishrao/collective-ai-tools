@@ -1572,6 +1572,7 @@ Use these hashtags in search to filter out the tools
 - [Giiso Writing Robot](https://giiso.com/) - Intelligent semantic knowledge graph assistant. 129 `#freemium`
 - [Grammarly](https://www.grammarly.com/) - Personalized writing guidance and data safety. 88 `#free`
 - [HeyFriday](https://heyfriday.cn/) - Media operation writing assistant with 60+ templates. 142 `#free`
+- [HumanPen](https://humanpen.net/) - Cloud-based academic document rewriting, translation, citation correction, and condensation. `#paid`
 - [Huoshan Writing](https://writing.huoshan.com/) - Doubao-based ad-free information search. 97 `#free`
 - [iFlytek Doc Writer](https://xiezuo.xfyun.cn/) - Specialized document and manuscript reviewer. 114 `#free`
 - [iFlytek Writing](https://xiezuo.xfyun.cn/) - Spark-powered template and polisher. 104 `#free`
