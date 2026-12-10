@@ -1025,6 +1025,7 @@ Use these hashtags in search to filter out the tools
 
 ## Meeting
 
+- [echo99](https://www.echo99.app/) - Free AI call recorder and note taker that transcribes and summarizes meetings on your Mac. `#free`
 - [Feishu Minutes](https://www.feishu.cn/product/minutes) - Transcribes video/audio into knowledge notes. `#freemium`
 - [Fireflies.ai](https://fireflies.ai/) - High-accuracy transcription in 100 languages. `#free`
 - [iFlytek Meeting](https://meeting.xfyun.cn/) - Secure AI cloud meeting system platform. `#free`
