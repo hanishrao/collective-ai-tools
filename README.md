@@ -323,6 +323,7 @@ Use these hashtags in search to filter out the tools
 - [Token Metrics](https://www.tokenmetrics.com/) - AI-powered crypto research and ratings platform with price predictions and portfolio tools. `#freemium`
 - [AgentServices](https://agentservices.to) - x402-paid crypto/market data APIs with 37 MCP tools for AI agents — BTC indicators, DeFi stats, macro data. USDC micropayments on Base. `#paid` `#opensource`
 - [IMBA Wallet Agent API & MCP](https://api-docs.imbawallet.com/agent) - Official MIT MCP servers (keyless remote docs at `https://imbawallet.com/mcp/docs` + Ed25519 prepaid spend) enabling AI agents to issue USDT/TON/BTC-funded virtual Visa/Mastercard cards, 150+ country travel eSIMs, and ~20,000 gift cards. `#freemium` `#opensource`
+- [OursMeme MCP](https://ours.meme/en/agent) - Official remote Streamable HTTP MCP server and MIT open-source bridge for BNB Chain Testnet perpetual futures across BTC, ETH, and 24/7 Gold. Supports creator-selected 0-Fee Mode or Low-Fee Mode, live Pyth quotes, funding rates, and unsigned EVM calldata without API keys or private keys. `#free` `#opensource`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
