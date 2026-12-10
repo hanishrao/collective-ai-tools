@@ -5,11 +5,20 @@
     "api/render-public.mjs": {
       "includeFiles": "{dist/app-shell.html,ssr-build/**/*.js}",
       "maxDuration": 15
+    },
+    "api/render-text.mjs": {
+      "maxDuration": 15
     }
   },
   "rewrites": [
-    { "source": "/", "destination": "/api/render-public?pagePath=/" },
-    { "source": "/tools", "destination": "/api/render-public?pagePath=/tools" },
+    {
+      "source": "/",
+      "destination": "/api/render-public?pagePath=/"
+    },
+    {
+      "source": "/tools",
+      "destination": "/api/render-public?pagePath=/tools"
+    },
     {
       "source": "/tools/:id",
       "destination": "/api/render-public?pagePath=/tools/:id"
@@ -43,6 +52,22 @@
       "destination": "/api/render-public?pagePath=/prompt-studio"
     },
     {
+      "source": "/about",
+      "destination": "/api/render-public?pagePath=/about"
+    },
+    {
+      "source": "/faq",
+      "destination": "/api/render-public?pagePath=/faq"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/api/render-text?kind=llms"
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "/api/render-text?kind=llms-full"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "https://app.collectiveai.tools/api/$1"
     },
@@ -61,6 +86,13 @@
     {
       "source": "/(.*)",
       "destination": "/app-shell.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/features",
+      "destination": "/about",
+      "permanent": true
     }
   ]
 }

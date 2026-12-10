@@ -8,7 +8,7 @@ import ToolFilters from './tools/ToolFilters';
 import { Tool, Category, Tag } from '@/types/tools';
 import { captureEvent } from '@/lib/analytics';
 import SEO from './SEO';
-import { generateWebsiteStructuredData, generateBreadcrumbStructuredData, generateAIFriendlyStructuredData } from '@/lib/seoUtils';
+import { listStructuredData } from '../../ssr/structured-data.mjs';
 import { Button } from './ui/button';
 import { Loader2, AlertCircle, Scale, X, ArrowRight, Wrench } from 'lucide-react';
 import PageHeader from './PageHeader';
@@ -262,11 +262,7 @@ const ExternalTools: React.FC = () => {
         description="Discover the best AI tools and resources from around the web."
         url="https://collectiveai.tools/tools"
         type="website"
-        structuredData={[
-          generateWebsiteStructuredData(), 
-          generateBreadcrumbStructuredData(['Tools']), 
-          generateAIFriendlyStructuredData()
-        ]}
+        structuredData={listStructuredData('Tools', '/tools')}
       />
 
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-12 pb-20 px-4 sm:px-6 lg:px-8">

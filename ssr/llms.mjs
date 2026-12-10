@@ -1,0 +1,190 @@
+import { clean } from './text.mjs';
+import {
+  ABOUT,
+  CONTRIBUTING_URL,
+  FAQ_ITEMS,
+  GITHUB_URL,
+  PAGES,
+  SITE,
+  SITE_NAME,
+  SITE_SUMMARY,
+  TELEGRAM_URL,
+} from './site-content.mjs';
+
+const MAX_DESCRIPTION = 240;
+
+const link = (name, url, description) =>
+  `- [${name}](${url})${description ? `: ${description}` : ''}`;
+
+const section = (title, lines) => [`## ${title}`, ...lines, ''];
+
+const oneLine = value => {
+  const text = clean(String(value ?? '').replace(/\s+/g, ' '));
+  return text.length > MAX_DESCRIPTION
+    ? `${text.slice(0, MAX_DESCRIPTION - 3).trimEnd()}...`
+    : text;
+};
+
+const MAX_NAME = 120;
+
+const stripMarkup = value => value.replace(/[[\]]/g, '');
+
+const inlineText = (value, max) => {
+  const text = stripMarkup(clean(String(value ?? '').replace(/\s+/g, ' ')));
+  return text.length > max ? `${text.slice(0, max - 3).trimEnd()}...` : text;
+};
+
+const toolName = value => inlineText(value, MAX_NAME) || 'Untitled tool';
+
+const categoryList = categories =>
+  Array.isArray(categories)
+    ? categories
+        .map(item =>
+          inlineText(
+            typeof item === 'string' ? item : item?.name,
+            MAX_NAME
+          ).replace(/[()]/g, '')
+        )
+        .filter(Boolean)
+        .join(', ')
+    : '';
+
+const encodeSegment = value =>
+  encodeURIComponent(value).replace(
+    /[()]/g,
+    char => `%${char.charCodeAt(0).toString(16).toUpperCase()}`
+  );
+
+const header = () => [`# ${SITE_NAME}`, '', `> ${SITE_SUMMARY}`, ''];
+
+const browseSection = () =>
+  section(
+    'Browse',
+    PAGES.map(page => link(page.name, SITE + page.path, page.description))
+  );
+
+const aboutSection = () =>
+  section('About', [
+    link('About', `${SITE}/about`, 'What the site is and what it offers.'),
+    link('FAQ', `${SITE}/faq`, 'Answers to common questions.'),
+  ]);
+
+const contributeSection = () =>
+  section('Contribute', [
+    link(
+      'Submit a tool',
+      `${SITE}/submit`,
+      'Add a tool to the directory (account required).'
+    ),
+    link('GitHub repository', GITHUB_URL, 'Source code, MIT license.'),
+    link('Contribution guidelines', CONTRIBUTING_URL),
+    link(
+      'Telegram channel',
+      TELEGRAM_URL,
+      'Updates and newly submitted tools.'
+    ),
+  ]);
+
+const dataSection = () =>
+  section('Public data', [
+    link(
+      'Tools endpoint',
+      `${SITE}/api/ai-tools`,
+      'Read-only JSON list of AI tools.'
+    ),
+    link(
+      'MCP servers endpoint',
+      `${SITE}/api/mcp`,
+      'Read-only JSON list of MCP servers.'
+    ),
+    link(
+      'Prompts endpoint',
+      `${SITE}/api/prompts`,
+      'Read-only JSON list of prompts.'
+    ),
+    link(
+      'Skills endpoint',
+      `${SITE}/api/skills`,
+      'Read-only JSON list of agent skills.'
+    ),
+    link(
+      'Trending repositories endpoint',
+      `${SITE}/api/trending-repos`,
+      'Read-only JSON list of trending repositories.'
+    ),
+    link('Sitemap', `${SITE}/sitemap.xml`),
+  ]);
+
+const optionalSection = () =>
+  section('Optional', [
+    link(
+      'Full listing',
+      `${SITE}/llms-full.txt`,
+      'Features, FAQ, and every tool with its categories.'
+    ),
+  ]);
+
+export function buildLlmsTxt() {
+  return [
+    ...header(),
+    ...browseSection(),
+    ...aboutSection(),
+    ...contributeSection(),
+    ...dataSection(),
+    ...optionalSection(),
+  ].join('\n');
+}
+
+const featuresSection = () =>
+  section('Features', [
+    ABOUT.lead,
+    '',
+    ...PAGES.map(
+      page => `- ${page.name} (${SITE}${page.path}): ${page.description}`
+    ),
+    '',
+    ...ABOUT.openSource.map(line => `- ${line}`),
+  ]);
+
+const faqSection = () =>
+  section(
+    'Frequently asked questions',
+    FAQ_ITEMS.flatMap(item => [`### ${item.question}`, item.answer, ''])
+  );
+
+const toolLine = tool => {
+  const description = oneLine(tool.description);
+  const categories = categoryList(tool.categories);
+  const detail = [description, categories && `(${categories})`]
+    .filter(Boolean)
+    .join(' ');
+  return link(
+    toolName(tool.name),
+    tool._id
+      ? `${SITE}/tools/${encodeSegment(String(tool._id))}`
+      : `${SITE}/tools`,
+    detail
+  );
+};
+
+const toolsSection = (tools, total) =>
+  section('Tools', [
+    tools.length < total
+      ? `${tools.length} of ${total} tools, each listed with its page, a one-line description, and categories.`
+      : `${tools.length} tools, each listed with its page, a one-line description, and categories.`,
+    '',
+    ...tools.map(toolLine),
+  ]);
+
+export function buildLlmsFullTxt(tools, total = tools.length) {
+  return [
+    ...header(),
+    ...featuresSection(),
+    ...browseSection(),
+    ...aboutSection(),
+    ...contributeSection(),
+    ...dataSection(),
+    ...faqSection(),
+    ...toolsSection(tools, total),
+  ].join('\n');
+}

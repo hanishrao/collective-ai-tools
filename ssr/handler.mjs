@@ -1,3 +1,4 @@
+import { createApiClient } from './api-client.mjs';
 import { loadPublicPage, renderDocument } from './public-pages.mjs';
 
 export function createPublicHandler({
@@ -17,25 +18,13 @@ export function createPublicHandler({
     const path =
       typeof req.query?.pagePath === 'string' ? req.query.pagePath : '';
     const publicData = {};
-    const getJson = async endpoint => {
-      // Endpoints are constructed by loadPublicPage, never taken from request URLs.
-      // Do not forward cookies, Authorization, Host, or other visitor headers.
-      const url = new URL(endpoint, apiOrigin);
-      if (url.origin !== new URL(apiOrigin).origin)
-        throw Object.assign(new Error('Public API unavailable'), { status: 400 });
-      const response = await fetchImpl(url.href, {
-        headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(8000),
-        redirect: 'error',
-      });
-      if (!response.ok)
-        throw Object.assign(new Error('Public API unavailable'), {
-          status: response.status,
-        });
-      const data = await response.json();
-      publicData[endpoint] = data;
-      return data;
-    };
+    const getJson = createApiClient({
+      fetchImpl,
+      apiOrigin,
+      onData: (endpoint, data) => {
+        publicData[endpoint] = data;
+      },
+    });
     try {
       const [template, page] = await Promise.all([
         readTemplate(),
@@ -46,7 +35,8 @@ export function createPublicHandler({
         // These URL parameters influence the React tree before effects run.
         // Keep them identical on the server and browser without changing canonical.
         for (const key of ['q', 'category', 'type']) {
-          if (typeof req.query?.[key] === 'string') search.set(key, req.query[key]);
+          if (typeof req.query?.[key] === 'string')
+            search.set(key, req.query[key]);
         }
         const location = search.size ? `${path}?${search}` : path;
         page.reactHtml = await renderApp(location, publicData);
