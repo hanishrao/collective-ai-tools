@@ -75,6 +75,7 @@ jspm_packages/
 .cache/
 public/*
 !public/robots.txt
+!public/sitemap-pages.xml
 
 # Storybook build outputs
 .out

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { loadPublicPage, renderDocument } from './public-pages.mjs';
 import { createPublicHandler } from './handler.mjs';
+import * as homeContent from './site-content.mjs';
 
 const template = readFileSync('index.html', 'utf8').replace(
   /<link[^>]*rel="stylesheet"[^>]*>/g,
@@ -10,17 +11,27 @@ const template = readFileSync('index.html', 'utf8').replace(
 const id = '695933dedece1dcb62245752';
 it('embeds matching React HTML and an inert, script-safe hydration snapshot', () => {
   const html = renderDocument(template, {
-    path: '/', status: 200, title: 'Example', description: 'Example',
+    path: '/',
+    status: 200,
+    title: 'Example',
+    description: 'Example',
     reactHtml: '<main><h1>Existing layout</h1></main>',
-    snapshot: { path: '/', data: { value: '</script><script>alert(1)</script>' } },
+    snapshot: {
+      path: '/',
+      data: { value: '</script><script>alert(1)</script>' },
+    },
   });
   const doc = new DOMParser().parseFromString(html, 'text/html');
   expect(doc.querySelector('#root').dataset.rendered).toBe('react');
-  expect(doc.querySelector('#root').innerHTML).toBe('<main><h1>Existing layout</h1></main>');
+  expect(doc.querySelector('#root').innerHTML).toBe(
+    '<main><h1>Existing layout</h1></main>'
+  );
   expect(doc.querySelector('.public-ssr')).toBeNull();
   const state = doc.querySelector('#public-page-data');
   expect(state.type).toBe('application/json');
-  expect(JSON.parse(state.textContent).data.value).toBe('</script><script>alert(1)</script>');
+  expect(JSON.parse(state.textContent).data.value).toBe(
+    '</script><script>alert(1)</script>'
+  );
   expect(html).not.toContain('<script>alert(1)</script>');
 });
 const tool = {
@@ -245,29 +256,50 @@ function response() {
   };
 }
 describe('public renderer HTTP boundary', () => {
-  it.each([undefined, 'Writing'])('passes only public data and matching query state into React (%s)', async category => {
-    const renderApp = vi.fn(async () => '<main>Shared React layout</main>');
-    const handler = createPublicHandler({
-      readTemplate: async () => template,
-      fetchImpl: async () => ({ ok: true, json: async () => ({ data: [tool] }) }),
-      renderApp,
-    });
-    const res = response();
-    await handler({ method: 'GET', query: { pagePath: '/tools', category, private: 'ignore-me' }, headers: { cookie: 'private-cookie' } }, res);
-    expect(renderApp).toHaveBeenCalledWith(category ? '/tools?category=Writing' : '/tools', { '/api/ai-tools?limit=1000': { data: [tool] } });
-    expect(res.statusCode).toBe(200);
-    expect(res.body).toContain('data-rendered="react"');
-    expect(res.body).toContain('href="https://collectiveai.tools/tools"');
-    expect(res.body).not.toContain('private-cookie');
-    expect(res.body).not.toContain('ignore-me');
-  });
+  it.each([undefined, 'Writing'])(
+    'passes only public data and matching query state into React (%s)',
+    async category => {
+      const renderApp = vi.fn(async () => '<main>Shared React layout</main>');
+      const handler = createPublicHandler({
+        readTemplate: async () => template,
+        fetchImpl: async () => ({
+          ok: true,
+          json: async () => ({ data: [tool] }),
+        }),
+        renderApp,
+      });
+      const res = response();
+      await handler(
+        {
+          method: 'GET',
+          query: { pagePath: '/tools', category, private: 'ignore-me' },
+          headers: { cookie: 'private-cookie' },
+        },
+        res
+      );
+      expect(renderApp).toHaveBeenCalledWith(
+        category ? '/tools?category=Writing' : '/tools',
+        { '/api/ai-tools?limit=1000': { data: [tool] } }
+      );
+      expect(res.statusCode).toBe(200);
+      expect(res.body).toContain('data-rendered="react"');
+      expect(res.body).toContain('href="https://collectiveai.tools/tools"');
+      expect(res.body).not.toContain('private-cookie');
+      expect(res.body).not.toContain('ignore-me');
+    }
+  );
   it('returns an uncached 503 if React rendering fails', async () => {
     const handler = createPublicHandler({
       readTemplate: async () => template,
-      renderApp: async () => { throw new Error('Render failed'); },
+      renderApp: async () => {
+        throw new Error('Render failed');
+      },
     });
     const res = response();
-    await handler({ method: 'GET', query: { pagePath: '/prompt-studio' } }, res);
+    await handler(
+      { method: 'GET', query: { pagePath: '/prompt-studio' } },
+      res
+    );
     expect(res.statusCode).toBe(503);
     expect(res.headers['Cache-Control']).toBe('no-store');
     expect(res.body).not.toContain('Render failed');
@@ -372,5 +404,138 @@ describe('deployment crawl configuration', () => {
     expect(config.functions['api/render-public.mjs'].includeFiles).toBe(
       '{dist/app-shell.html,ssr-build/**/*.js}'
     );
+  });
+});
+
+const jsonLd = doc =>
+  [...doc.querySelectorAll('script[type="application/ld+json"]')].map(s =>
+    JSON.parse(s.textContent)
+  );
+const render = async path => {
+  const page = await loadPublicPage(path, getJson);
+  return {
+    page,
+    doc: new DOMParser().parseFromString(
+      renderDocument(template, page),
+      'text/html'
+    ),
+  };
+};
+
+describe('about and faq pages', () => {
+  it.each([
+    ['/about', 'AboutPage', 'About Collective AI Tools'],
+    ['/faq', 'FAQPage', 'Frequently asked questions'],
+  ])(
+    'server-renders %s with h1, metadata and JSON-LD',
+    async (path, type, h1) => {
+      const getter = vi.fn();
+      const page = await loadPublicPage(path, getter);
+      const doc = new DOMParser().parseFromString(
+        renderDocument(template, page),
+        'text/html'
+      );
+      expect(getter).not.toHaveBeenCalled();
+      expect(page.status).toBe(200);
+      expect(doc.querySelector('#root h1').textContent).toBe(h1);
+      expect(doc.querySelector('link[rel="canonical"]').href).toBe(
+        `https://collectiveai.tools${path}`
+      );
+      expect(page.title).not.toBe(
+        'Discover AI Tools, MCP Servers, Prompts & Skills | Collective AI Tools'
+      );
+      expect(page.description.length).toBeGreaterThan(40);
+      expect(page.description.length).toBeLessThanOrEqual(160);
+      expect(jsonLd(doc).map(d => d['@type'])).toContain(type);
+    }
+  );
+
+  it('renders every FAQ question and answer as visible HTML', async () => {
+    const { doc } = await render('/faq');
+    const text = doc.querySelector('#root').textContent;
+    expect(text).toContain('What is Collective AI Tools?');
+    expect(text).toContain('How do I submit a tool?');
+    const faq = jsonLd(doc).find(d => d['@type'] === 'FAQPage');
+    for (const item of faq.mainEntity) expect(text).toContain(item.name);
+  });
+
+  it('is a public path with sitemap-ready canonical urls', async () => {
+    const { isPublicPath } = await import('./public-pages.mjs');
+    expect(isPublicPath('/about')).toBe(true);
+    expect(isPublicPath('/faq')).toBe(true);
+    expect(isPublicPath('/features')).toBe(false);
+  });
+});
+
+describe('site-wide and detail structured data', () => {
+  it('adds Organization JSON-LD to every successful page', async () => {
+    for (const path of ['/', '/tools', '/about', '/prompt-studio']) {
+      const { doc } = await render(path);
+      expect(jsonLd(doc).map(d => d['@type'])).toContain('Organization');
+    }
+  });
+
+  it('does not add structured data to error pages', () => {
+    const page = {
+      status: 404,
+      path: '/',
+      title: 'x',
+      description: '',
+      content: '',
+    };
+    const doc = new DOMParser().parseFromString(
+      renderDocument(template, page),
+      'text/html'
+    );
+    expect(jsonLd(doc)).toHaveLength(0);
+  });
+
+  it('emits WebSite with SearchAction on the homepage', async () => {
+    const { doc } = await render('/');
+    const site = jsonLd(doc).find(d => d['@type'] === 'WebSite');
+    expect(site.potentialAction['@type']).toBe('SearchAction');
+  });
+
+  it('emits SoftwareApplication and BreadcrumbList on tool pages, escaping closing tags', async () => {
+    const { doc } = await render(`/tools/${id}`);
+    const [first, ...rest] = jsonLd(doc);
+    expect(first['@type']).toBe('SoftwareApplication');
+    expect(first.url).toBe(`https://collectiveai.tools/tools/${id}`);
+    expect(first.offers).toEqual({
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    });
+    const crumbs = rest.find(d => d['@type'] === 'BreadcrumbList');
+    expect(crumbs.itemListElement.at(-1).name).toBe('Example Tool');
+  });
+
+  it('emits SoftwareApplication for MCP server pages without invented ratings', async () => {
+    const { doc } = await render('/mcp-catalog/example-server');
+    const app = jsonLd(doc).find(d => d['@type'] === 'SoftwareApplication');
+    expect(app.name).toBe('Example MCP');
+    expect(app.aggregateRating).toBeUndefined();
+  });
+});
+
+describe('homepage metadata', () => {
+  it('has a descriptive meta description of at most 160 characters', async () => {
+    const { page, doc } = await render('/');
+    expect(page.description.length).toBeGreaterThan(100);
+    expect(page.description.length).toBeLessThanOrEqual(160);
+    for (const selector of [
+      'meta[name="description"]',
+      'meta[property="og:description"]',
+      'meta[property="twitter:description"]',
+    ])
+      expect(doc.querySelector(selector).content).toBe(page.description);
+  });
+
+  it('keeps the static shell og/twitter descriptions in sync with the page description', () => {
+    const { HOME_DESCRIPTION } = homeContent;
+    for (const name of ['og:description', 'twitter:description'])
+      expect(template).toContain(
+        `property="${name}" content="${HOME_DESCRIPTION}"`
+      );
   });
 });

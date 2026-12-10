@@ -13,6 +13,7 @@ import {
 } from '@/lib/toolDetails';
 import { useFavorites } from '@/hooks/useFavorites';
 import SEO from './SEO';
+import { toolStructuredData } from '../../ssr/structured-data.mjs';
 import ReviewSection from './ReviewSection';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
@@ -63,14 +64,7 @@ function LoadedTool({ tool, related }: { tool: AITool; related: AITool[] }) {
         title={`${tool.name}: Details & Reviews | Collective AI Tools`}
         description={description.slice(0, 160)}
         url={pageUrl}
-        structuredData={{
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: tool.name,
-          description,
-          url: pageUrl,
-          applicationCategory: tool.categories?.map(c => c.name).join(', '),
-        }}
+        structuredData={toolStructuredData(tool, toolPath(tool._id))}
       />
       <header className='space-y-5 border-b border-gray-200 pb-8 dark:border-gray-700'>
         <div className='flex flex-wrap gap-2'>

@@ -1,7 +1,28 @@
 // Public, read-only HTML for every visitor, not a bot-specific alternate site.
 // Supplies public data/metadata and a lightweight error/test fallback. Production
 // successful responses inject the shared React tree and its hydration snapshot.
-export const SITE = 'https://collectiveai.tools';
+import { clean } from './text.mjs';
+import {
+  ABOUT,
+  FAQ_ITEMS,
+  FAQ_TITLE,
+  GITHUB_URL,
+  HOME_DESCRIPTION,
+  PAGES,
+  SITE,
+} from './site-content.mjs';
+import {
+  aboutPageJsonLd,
+  faqPageJsonLd,
+  homeStructuredData,
+  listStructuredData,
+  mcpStructuredData,
+  organizationJsonLd,
+  toolStructuredData,
+  breadcrumbJsonLd,
+} from './structured-data.mjs';
+
+export { SITE, clean };
 export const PUBLIC_PATHS = [
   '/',
   '/tools',
@@ -11,6 +32,8 @@ export const PUBLIC_PATHS = [
   '/trending',
   '/leaderboard',
   '/prompt-studio',
+  '/about',
+  '/faq',
 ];
 const escape = value =>
   String(value ?? '').replace(
@@ -20,11 +43,6 @@ const escape = value =>
         char
       ]
   );
-const clean = value =>
-  String(value ?? '')
-    .replace(/\s+`+(?:#?(?:free|freemium|paid|opensource)|mium)?`*\s*$/i, '')
-    .replace(/`([^`]+)`/g, '$1')
-    .trim();
 const array = value => {
   if (!Array.isArray(value)) throw new Error('Invalid public data');
   return value;
@@ -70,6 +88,35 @@ const optionalCards = (title, items, href) =>
       : '<p>This section is temporarily unavailable.</p>'
   );
 
+const featureList = () =>
+  `<ul>${PAGES.map(item => `<li><a href="${item.path}">${escape(item.name)}</a>: ${escape(item.description)}</li>`).join('')}</ul>`;
+
+function aboutPage() {
+  return page(
+    '/about',
+    'About Collective AI Tools | Open-Source AI Tools Directory',
+    'Collective AI Tools is an open-source, community-curated directory of AI tools, MCP servers, prompts, and agent skills.',
+    `<h1>${escape(ABOUT.title)}</h1><p>${escape(ABOUT.lead)}</p>` +
+      heading(ABOUT.featuresHeading, featureList()) +
+      list(ABOUT.openSourceHeading, ABOUT.openSource) +
+      `<p><a href="/faq">Read the FAQ</a> or <a href="${GITHUB_URL}" rel="noopener noreferrer">view the source on GitHub</a>.</p>`,
+    [aboutPageJsonLd(), breadcrumbJsonLd([{ name: 'About', path: '/about' }])]
+  );
+}
+
+function faqPage() {
+  return page(
+    '/faq',
+    'FAQ | Collective AI Tools',
+    'Answers about Collective AI Tools: what it lists, MCP servers, how to submit a tool, the leaderboard, and open-source licensing.',
+    `<h1>${escape(FAQ_TITLE)}</h1>` +
+      FAQ_ITEMS.map(item =>
+        heading(item.question, `<p>${escape(item.answer)}</p>`)
+      ).join(''),
+    [faqPageJsonLd(), breadcrumbJsonLd([{ name: 'FAQ', path: '/faq' }])]
+  );
+}
+
 export function isPublicPath(path) {
   return (
     typeof path === 'string' &&
@@ -97,7 +144,9 @@ export async function loadPublicPage(path, getJson) {
   if (!isPublicPath(path)) return failure('/', 404);
   try {
     if (path.startsWith('/tools/')) {
-      const result = await getJson(`/api/ai-tools/${encodeURIComponent(path.split('/')[2])}`);
+      const result = await getJson(
+        `/api/ai-tools/${encodeURIComponent(path.split('/')[2])}`
+      );
       const tool = result.data;
       if (
         !tool ||
@@ -125,14 +174,7 @@ export async function loadPublicPage(path, getJson) {
         `${tool.name}: Details & Reviews | Collective AI Tools`,
         description.slice(0, 160),
         content,
-        {
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: tool.name,
-          description,
-          url: SITE + path,
-          applicationCategory: names(tool.categories),
-        }
+        toolStructuredData(tool, path)
       );
     }
     if (path.startsWith('/mcp-catalog/')) {
@@ -145,9 +187,12 @@ export async function loadPublicPage(path, getJson) {
         path,
         `${server.name} | Collective AI Tools`,
         clean(server.description).slice(0, 160),
-        `<h1>${escape(server.name)}</h1><p>${escape(clean(server.description))}</p><p>${escape(server.longDescription || '')}</p>${list('Features', server.features)}${list('Requirements', server.requirements)}${externalLink(server.githubUrl, 'GitHub repository')}`
+        `<h1>${escape(server.name)}</h1><p>${escape(clean(server.description))}</p><p>${escape(server.longDescription || '')}</p>${list('Features', server.features)}${list('Requirements', server.requirements)}${externalLink(server.githubUrl, 'GitHub repository')}`,
+        mcpStructuredData(server, path)
       );
     }
+    if (path === '/about') return aboutPage();
+    if (path === '/faq') return faqPage();
     if (path === '/') {
       const [tools, mcp, prompts, skills, repos] = await Promise.all([
         getJson('/api/ai-tools?limit=12&sort=popular'),
@@ -159,7 +204,7 @@ export async function loadPublicPage(path, getJson) {
       return page(
         path,
         'Discover AI Tools, MCP Servers, Prompts & Skills | Collective AI Tools',
-        'Search and browse curated AI tools, MCP servers, prompts, skills, and trending repositories.',
+        HOME_DESCRIPTION,
         '<h1>Discover what’s actually worth using</h1><p>Search across curated tools, MCP servers, prompts, skills, and trending repos, one query, every corner of the ecosystem.</p>' +
           heading(
             'Tools',
@@ -172,12 +217,7 @@ export async function loadPublicPage(path, getJson) {
           optionalCards('Trending repositories', repos?.data, item =>
             safeUrl(item.link)
           ),
-        {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'Collective AI Tools',
-          url: SITE + '/',
-        }
+        homeStructuredData()
       );
     }
     if (path === '/tools' || path === '/mcp-catalog') {
@@ -193,7 +233,8 @@ export async function loadPublicPage(path, getJson) {
         path,
         `${title} | Collective AI Tools`,
         description,
-        `<h1>${title}</h1><p>${description}</p>${cards(array(result.data), isTool ? toolLink : mcpLink)}`
+        `<h1>${title}</h1><p>${description}</p>${cards(array(result.data), isTool ? toolLink : mcpLink)}`,
+        listStructuredData(isTool ? 'Tools' : 'MCP Catalog', path)
       );
     }
     if (path === '/prompts') {
@@ -270,11 +311,18 @@ export function renderDocument(template, data) {
     throw new Error('Invalid app shell');
   const url = SITE + data.path;
   const metadata = `<title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><link rel="canonical" href="${escape(url)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:url" content="${escape(url)}"><meta property="twitter:title" content="${escape(data.title)}"><meta property="twitter:description" content="${escape(data.description)}"><meta property="twitter:url" content="${escape(url)}"><meta name="robots" content="${data.status === 200 ? 'index, follow' : 'noindex, follow'}">`;
-  const schema = data.structuredData
-    ? `<script type="application/ld+json">${JSON.stringify(data.structuredData).replace(/</g, '\\u003c')}</script>`
-    : '';
+  const entities =
+    data.status === 200
+      ? [...[data.structuredData ?? []].flat(), organizationJsonLd()]
+      : [];
+  const schema = entities
+    .map(
+      entity =>
+        `<script type="application/ld+json">${JSON.stringify(entity).replace(/</g, '\\u003c')}</script>`
+    )
+    .join('');
   const nav =
-    '<header><a href="/">Collective AI Tools</a><nav aria-label="Public navigation"><a href="/tools">Tools</a><a href="/mcp-catalog">MCP Catalog</a><a href="/prompts">Prompts</a><a href="/skills">Skills</a><a href="/leaderboard">Leaderboard</a></nav></header>';
+    '<header><a href="/">Collective AI Tools</a><nav aria-label="Public navigation"><a href="/tools">Tools</a><a href="/mcp-catalog">MCP Catalog</a><a href="/prompts">Prompts</a><a href="/skills">Skills</a><a href="/leaderboard">Leaderboard</a><a href="/about">About</a><a href="/faq">FAQ</a></nav></header>';
   return template
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
@@ -283,11 +331,9 @@ export function renderDocument(template, data) {
       ''
     )
     .replace('</head>', () => `${metadata}${schema}</head>`)
-    .replace(
-      '<div id="root"></div>',
-      () =>
-        data.reactHtml !== undefined
-          ? `<div id="root" data-rendered="react">${data.reactHtml}</div><script id="public-page-data" type="application/json">${JSON.stringify(data.snapshot).replace(/</g, '\\u003c')}</script>`
-          : `<div id="root"><div class="public-ssr">${nav}<main>${data.content}</main><footer><a href="https://github.com/hanishrao/collective-ai-tools">Open-source frontend on GitHub</a></footer></div></div>`
+    .replace('<div id="root"></div>', () =>
+      data.reactHtml !== undefined
+        ? `<div id="root" data-rendered="react">${data.reactHtml}</div><script id="public-page-data" type="application/json">${JSON.stringify(data.snapshot).replace(/</g, '\\u003c')}</script>`
+        : `<div id="root"><div class="public-ssr">${nav}<main>${data.content}</main><footer><a href="${GITHUB_URL}">Open-source frontend on GitHub</a></footer></div></div>`
     );
 }

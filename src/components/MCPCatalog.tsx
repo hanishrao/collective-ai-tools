@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 import PageHeader from './PageHeader';
 import SEO from './SEO';
-import { generateWebsiteStructuredData, generateBreadcrumbStructuredData } from '@/lib/seoUtils';
+import { listStructuredData } from '../../ssr/structured-data.mjs';
 import { fetchMCPServers, fetchFilters, MCPServer, FilterOption } from '@/lib/api';
 import { Select } from './ui/select';
 
@@ -266,7 +266,7 @@ const MCPCatalog: React.FC = () => {
         keywords="MCP servers, MCP clients, Model Context Protocol, AI tools"
         url="https://collectiveai.tools/mcp-catalog"
         type="website"
-        structuredData={[generateWebsiteStructuredData(), generateBreadcrumbStructuredData(['MCP Catalog'])]}
+        structuredData={listStructuredData('MCP Catalog', '/mcp-catalog')}
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-12 pt-12">

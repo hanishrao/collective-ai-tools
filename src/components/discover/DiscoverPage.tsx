@@ -4,11 +4,12 @@ import { Search, Heart, Trophy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import SEO from '@/components/SEO';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import { generateWebsiteStructuredData, generateBreadcrumbStructuredData } from '@/lib/seoUtils';
+import { homeStructuredData } from '../../../ssr/structured-data.mjs';
 import { Input } from '@/components/ui/input';
 import { DiscoverHero } from './DiscoverHero';
 import { SearchResults } from './SearchResults';
 import { DiscoverBrowse } from './DiscoverBrowse';
+import { HOME_DESCRIPTION } from '../../../ssr/site-content.mjs';
 import SavedFavorites from '../SavedFavorites';
 
 const POPULAR = ['agents', 'code review', 'rag', 'image generation', 'mcp'];
@@ -29,10 +30,10 @@ export default function DiscoverPage() {
     <ErrorBoundary>
       <SEO
         title="Discover AI Tools, MCP Servers, Prompts & Skills | Collective AI Tools"
-        description="Search and browse the AI ecosystem: curated tools, MCP servers, prompts, skills, and trending repositories in one place."
+        description={HOME_DESCRIPTION}
         url="https://collectiveai.tools/"
         type="website"
-        structuredData={[generateWebsiteStructuredData(), generateBreadcrumbStructuredData(['Discover'])]}
+        structuredData={homeStructuredData()}
       />
       <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8">
         <DiscoverHero />

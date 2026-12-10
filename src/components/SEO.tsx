@@ -6,6 +6,7 @@
 
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { organizationJsonLd } from '../../ssr/structured-data.mjs';
 
 interface SEOProps {
   title?: string;
@@ -14,7 +15,7 @@ interface SEOProps {
   image?: string;
   url?: string;
   type?: string;
-  structuredData?: object;
+  structuredData?: object | object[];
   author?: string;
   publishedTime?: string;
   modifiedTime?: string;
@@ -93,18 +94,18 @@ function upsertMeta(
   createMeta(attributes);
 }
 
-function updateStructuredData(structuredData: object): void {
-  const existingScript = document.querySelector(
-    'script[type="application/ld+json"]'
-  );
-  if (existingScript) {
-    existingScript.remove();
-  }
+function updateStructuredData(structuredData?: object | object[]): void {
+  document
+    .querySelectorAll('script[type="application/ld+json"]')
+    .forEach(script => script.remove());
 
-  const script = document.createElement('script');
-  script.type = 'application/ld+json';
-  script.textContent = JSON.stringify(structuredData);
-  document.head.appendChild(script);
+  const entities = [structuredData ?? [], organizationJsonLd()].flat();
+  entities.forEach(entity => {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(entity);
+    document.head.appendChild(script);
+  });
 }
 
 function updateCanonicalUrl(url: string): void {
@@ -234,7 +235,7 @@ const SEO_DEFAULTS = {
 };
 
 type ResolvedSeo = typeof SEO_DEFAULTS & {
-  structuredData?: object;
+  structuredData?: object | object[];
   publishedTime?: string;
   modifiedTime?: string;
 };
@@ -252,9 +253,7 @@ function resolveSeoProps(props: SEOProps): ResolvedSeo {
 function applySeoToDocument(seo: ResolvedSeo): void {
   updateCoreMetaTags(seo);
 
-  if (seo.structuredData) {
-    updateStructuredData(seo.structuredData);
-  }
+  updateStructuredData(seo.structuredData);
 
   updateCanonicalUrl(seo.url);
 
@@ -272,7 +271,9 @@ const SEO: React.FC<SEOProps> = props => {
     upsertMeta('meta[name="robots"]', { name: 'robots', content: props.noindex ? 'noindex, follow' : 'index, follow' });
     return () => {
       upsertMeta('meta[name="robots"]', { name: 'robots', content: 'index, follow' });
-      document.querySelector('script[type="application/ld+json"]')?.remove();
+      document
+        .querySelectorAll('script[type="application/ld+json"]')
+        .forEach(script => script.remove());
     };
   }, [props.noindex]);
   const {

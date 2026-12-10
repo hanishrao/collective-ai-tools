@@ -33,7 +33,7 @@ import {
   Plus
 } from 'lucide-react';
 import SEO from './SEO';
-import { generateToolStructuredData, generateBreadcrumbStructuredData } from '@/lib/seoUtils';
+import { mcpStructuredData } from '../../ssr/structured-data.mjs';
 import { fetchMCPServers, MCPServer } from '@/lib/api';
 import ReviewSection from './ReviewSection';
 import ReactMarkdown, { Components } from 'react-markdown';
@@ -341,15 +341,6 @@ const MCPServerDetail: React.FC = () => {
     );
   }
 
-  const toolStructuredData = generateToolStructuredData({
-    id: server.id,
-    name: server.name,
-    description: server.description,
-    tags: server.tags || [],
-    icon: <Code className="h-6 w-6" />
-  });
-  const breadcrumbData = generateBreadcrumbStructuredData(['MCP Catalog', server.name]);
-
   // Safe checks for populated fields
   const languageName = server.language?.name;
   const categoryName = server.categories?.[0]?.name;
@@ -363,7 +354,7 @@ const MCPServerDetail: React.FC = () => {
         keywords={`${server.name}, ${(server.tags || []).join(', ')}, MCP server, Model Context Protocol, AI tool`}
         url={`https://collectiveai.tools/mcp-catalog/${server.id}`}
         type="article"
-        structuredData={[toolStructuredData, breadcrumbData]}
+        structuredData={mcpStructuredData(server, `/mcp-catalog/${server.id}`)}
       />
       
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-8 pt-24">

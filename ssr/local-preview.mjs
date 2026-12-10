@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createPublicHandler } from './handler.mjs';
+import { createTextHandler } from './text-handler.mjs';
 import { isPublicPath } from './public-pages.mjs';
 import { renderApp } from '../ssr-build/entry-server.js';
 
@@ -9,6 +10,8 @@ import { renderApp } from '../ssr-build/entry-server.js';
 export function createPreviewServer({ fetchImpl = globalThis.fetch, dist = resolve('dist') } = {}) {
   const readTemplate = () => readFile(resolve(dist, 'app-shell.html'), 'utf8');
   const render = createPublicHandler({ readTemplate, fetchImpl, renderApp });
+  const renderText = createTextHandler({ fetchImpl });
+  const textKinds = { '/llms.txt': 'llms', '/llms-full.txt': 'llms-full' };
   return createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
@@ -18,6 +21,7 @@ export function createPreviewServer({ fetchImpl = globalThis.fetch, dist = resol
         send: body => res.end(body),
         end: () => res.end(),
       };
+      if (textKinds[url.pathname]) return renderText({ method: req.method, query: { kind: textKinds[url.pathname] } }, reply);
       if (isPublicPath(url.pathname)) return render({ method: req.method, query: { ...Object.fromEntries(url.searchParams), pagePath: url.pathname } }, reply);
       if (url.pathname.startsWith('/api/')) {
         const allowed = /^\/api\/(?:ai-tools(?:\/[a-zA-Z0-9-]+)?|mcp|prompts|skills|trending-repos|filters|stats|reviews\/[a-zA-Z0-9-]+)$/.test(url.pathname);

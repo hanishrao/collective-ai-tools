@@ -44,6 +44,8 @@ const ComparisonPage = lazy(() => import('./components/ComparisonPage'));
 const TrendingPage = lazy(() => import('./components/TrendingPage'));
 const CommunityPromptsPage = lazy(() => import('./components/CommunityPromptsPage'));
 const SkillsMarketplace = lazy(() => import('./components/SkillsMarketplace'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const FaqPage = lazy(() => import('./components/FaqPage'));
 
 
 function RouteFallback() {
@@ -101,6 +103,8 @@ function App() {
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
             <Route path="submit" element={<SubmitTool />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="faq" element={<FaqPage />} />
             
             {/* Admin Routes */}
             <Route path="admin" element={<AdminGuard />}>
