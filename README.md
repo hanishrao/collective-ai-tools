@@ -624,6 +624,7 @@ Use these hashtags in search to filter out the tools
 - [Baoyue AI](https://baoyueai.com/) - Professional summarization for research and business. `#free`
 - [ChatDOC](https://chatdoc.com/) - Summarizes complex concepts and accurately finds info. `#free`
 - [Cubox](https://cubox.pro/) - AI read-later assistant and web clipper. `#freemium`
+- [cv.cm Image to Text](https://cv.cm/en/image-to-text/) - Free OCR that runs PaddleOCR models in the browser: reads Chinese, Japanese, Korean, English and other Latin-script text from photos and screenshots, with no upload or sign-up. `#free`
 - [Doc2X](https://doc2x.com/) - Image-to-formula and multi-format conversion. `#free`
 - [Evernote AI](https://evernote.com/) - Personal knowledge organization and inspiration. `#free`
 - [Humata](https://humata.ai/) - File processing that quotes relevant paragraphs. `#free`
