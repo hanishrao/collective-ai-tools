@@ -1415,6 +1415,7 @@ Use these hashtags in search to filter out the tools
 - [Chromox](https://chromox.alkaidvision.com/) - Transforming Ideas into Visual Stories. `#free`
 - [Chuttamalle Dance AI](https://trychuttamalle.app/) - Authorized portrait to ~15s generative dance clip; packs from $8.88. `#paid`
 - [Clipfly](https://www.clipfly.com/) - Integrated video generation and enhancement. `#freemium`
+- [ClipX AI](https://clipx.io/tools/ai-video-clipper) - Turns long videos and streams into short vertical clips with captions. First export free. `#freemium`
 - [Conch Video](https://hailuo.ai/) - MiniMax realistic video effects assistant. `#free`
 - [coralineai](https://coralineai.run/) - One selfie to ~10s button-eyes doll reveal; packs from $8.88. `#paid`
 - [Corpse Bride AI](https://corpsebride.cc/) - One photo to ~10s ghost bride/groom cemetery dance; packs from $8.88. `#paid`
