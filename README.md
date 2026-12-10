@@ -881,6 +881,7 @@ Use these hashtags in search to filter out the tools
 
 ## Image Editing
 
+- [AI Glow Studio](https://zerobox.fastmesh.dev/app/ai-glow-remix) - Browser-based AI cinema portrait lighting studio with 6 lighting looks, interactive before/after comparison slider, and downloadable `.CUBE` 3D LUTs (2 free daily previews and a free Portra 400 LUT sample without signup). `#freemium` `#photo`
 - [AIPhotoeditor](https://photoeditor.ai/) - AIPhotoeditor is a free photo editor that allows users to remove unwanted objects, people, blemishes, or text from their images in seconds. `#free`
 - [BatchSet](https://batchset.com/tools/ai-background-removal) - Remove image backgrounds with AI right in your browser, then convert, compress or resize whole folders at once. Free without signup. `#freemium`
 - [BulkPicTools](https://bulkpictools.com/) - Free browser-based bulk image workspace. Upload once, chain 40+ tools (compress, convert, crop, background removal, face blur) without re-uploading. Files never leave your device. `#free`
