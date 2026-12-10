@@ -266,6 +266,7 @@ Use these hashtags in search to filter out the tools
 - [Meta AI Assistant](https://www.meta.ai/) - Llama-based daily Q&A and image generation. 52 `#free`
 - [MiniMax](https://www.minimaxi.com/) - Trillion-parameter MoE chat companion. 65 `#free`
 - [Monica](https://monica.im/) - Memory-based assistant for personalized support. `#free`
+- [Okroh](https://okroh.com) - Private AI chat app for Mac and Windows that keeps chats and memory encrypted on your computer and works with Claude, GPT and other models. `#free` `#privacy`
 - [Perplexity AI](https://www.perplexity.ai/) - AI-powered search engine that provides comprehensive answers with sources. `#freemium`
 - [Phind](https://www.phind.com/) - An AI-powered coding and technical assistant, making complex tasks simpler. `#freemium`
 - [Poe](https://poe.com/) - Platform that lets you chat with multiple AI models in one place. `#freemium`
