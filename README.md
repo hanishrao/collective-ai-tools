@@ -1187,6 +1187,7 @@ Use these hashtags in search to filter out the tools
 - [Taskade](https://www.taskade.com/) - Taskade elegantly unifies your team tasks, notes, and mind, stripping away the noise to reveal the essence of productivity. `#freemium`
 - [TinyWow](https://tinywow.com/) - Free PDF, image, and video processing tool hub. `#free`
 - [Uizard](https://uizard.io) - With this AI tool you can create a beautiful website and app `#paid`
+- [Ultra](https://www.ultramcp.com) - Team MCP and knowledge base that connects AI assistants to a team's knowledge, shared skills and work tools, with team permissions and access logs. `#mcp` `#freemium`
 - [WPS Lingxi](https://ai.wps.cn/) - AI creation and document interpretation assistant. `#freemium`
 - [Zapier AI](https://zapier.com/ai) - No-code automation across 7,000+ applications. `#free`
 
