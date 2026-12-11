@@ -1525,6 +1525,7 @@ Use these hashtags in search to filter out the tools
 - [VideoGen](https://videogen.io/) - Creates editable product and marketing videos from storyboards, scripts and voiceovers in a browser editor with captions and exports; paid generation credits are required. `#paid` `#video`
 - [videos.social](https://videos.social/) - Turns blogs, PDFs, and prompts into editable faceless videos. 1 free render. Packs from $10. 1 credit = 1 render. `#freemium`
 - [VidLux AI](https://vidlux.ai/) - An all-in-one AI video creation platform for generating and editing videos from text, images, videos, and audio references. `#freemium`
+- [Vidmoat](https://vidmoat.com/?utm_source=collective-ai-tools&utm_medium=directories-bot&utm_campaign=2026-12-03-pm) - AI video editor you hand the work to: describe the video and its agent, Otto, edits it on a real timeline, from captions and colour to music, voice and AI shots, so you keep the final cut. `#freemium` `#video`
 - [Vidney](https://vidney.ai/) - Multi-model AI video and image generator that runs 40+ models, including Kling, Veo, Seedance, Wan, Grok Imagine and Nano Banana, on one credit balance. `#freemium`
 - [Vidnoz](https://www.vidnoz.com/) - Use Vidnoz AI and Vidnoz Flex to make winning videos! `#freemium`
 - [Vidu](https://www.vidu.studio/) - Long-duration video large model (Tsinghua). `#free`
