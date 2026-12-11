@@ -363,6 +363,7 @@ Use these hashtags in search to filter out the tools
 - [Rows](https://rows.com/) - Redefined spreadsheet for team data analysis. `#free`
 - [SheetAI.app](https://sheetai.app/) - AI-powered tool to quickly generate formulas for Google Sheets. `#freemium`
 - [SheetGod](https://www.boloforms.com/sheetgod/) - Effortlessly create and understand formulas in Excel and Google Sheets! `#paid`
+- [SoldFetch](https://soldfetch.com/) - Search eBay sold and active listings, browse categories, and look up item details through REST or API-key authenticated MCP (not affiliated with eBay). `#freemium` `#mcp`
 - [vika Vika Cloud](https://vika.cn/) - Multi-dimensional table for personalized systems. `#freemium`
 - [VisDoc](https://visdoc.cn/) - Natural language online chart generation. `#freemium`
 
