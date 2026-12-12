@@ -427,7 +427,7 @@ Use these hashtags in search to filter out the tools
 - [Placeit](https://placeit.net/) - user-friendly design platform that can be used to create logos, mockups, and videos. `#paid`
 - [ProcessOn](https://www.processon.com/) - Professional online diagramming (Gantt, UML). `#free`
 - [svg.io](https://svg.io) - The power of AI with our Free Text-to-SVG Generator! Effortlessly convert your text prompts into stunning SVG images using our advanced AI technology. `#free`
-- [Taskade](https://www.taskade.com/) - AI agents for remote task and project management. `#free`
+- [Taskade](https://www.taskade.com/) - AI agents for remote task and project management. `#freemium`
 - [TreeMind](https://shuxintu.com/) - Split-screen collaborative AI mind mapping. `#free`
 - [Whimsical](https://whimsical.com/) - All-in-one workspace for fast-paced teams. `#freemium`
 - [Xmind Copilot](https://xmind.ai/) - AI mind map and one-click slide generation. `#free`
@@ -1184,7 +1184,7 @@ Use these hashtags in search to filter out the tools
 - [Soda Office](https://soda.office/) - Comprehensive navigation for office and life tools. `#free`
 - [Supermanage AI](https://supermanage.ai/) - Effortless prep for your 1-on-1 `#free`
 - [Tale](https://tale.dev/) - Open-source project workspace where teams assign tasks to AI agents in persistent sandboxes and review their reports and deliverables together. `#free` `#opensource`
-- [Taskade](https://www.taskade.com/) - Taskade elegantly unifies your team tasks, notes, and mind, stripping away the noise to reveal the essence of productivity. `#freemium`
+- [Taskade](https://www.taskade.com/) - AI workspace for team projects, custom AI agents, and automations with 100+ integrations, plus Taskade Genesis apps built from one prompt. `#freemium`
 - [TinyWow](https://tinywow.com/) - Free PDF, image, and video processing tool hub. `#free`
 - [Uizard](https://uizard.io) - With this AI tool you can create a beautiful website and app `#paid`
 - [WPS Lingxi](https://ai.wps.cn/) - AI creation and document interpretation assistant. `#freemium`
