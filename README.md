@@ -212,6 +212,7 @@ Use these hashtags in search to filter out the tools
 - [MSG91](https://msg91.com/) - Cloud communication platform with APIs and tools for SMS, WhatsApp, email, voice calls and OTP verification; AI assistants can search its docs and call MSG91 APIs through its hosted remote MCP server (https://mcp.msg91.com/mcp, OAuth sign-in). `#mcp`
 - [Namelix](https://namelix.com/) - Generate short, brandable business names & domain names. `#free`
 - [Olympia](https://olympia.chat) - AI-powered virtual staffing tool tailored for solopreneurs and bootstrapped startups. `#paid`
+- [PolyDraft](https://polydraft.ai/) - AI website builder that researches, writes and builds a complete site from a business brief. `#freemium`
 - [Rasgo](https://www.rasgoml.com/) - Your Self-Service AI Analytics Revolution `#free`
 - [RestoSignals](https://restosignals.com/) - Finds US restaurants and bars 1-6 months before they open from public liquor-license, food-permit and business filings, scored 0-100, via API and an MCP server for AI agents. `#freemium` `#leads` `#mcp`
 - [Sidekick](https://www.jigso.io/lp-sidekick) - Get answers from your apps using natural language. `#free`
