@@ -473,6 +473,7 @@ Use these hashtags in search to filter out the tools
 - [Clacky AI](https://clacky.ai/) - L3 Agentic AI cloud development environment. `#freemium`
 - [Claude](https://claude.ai/) - Anthropic's AI assistant with advanced reasoning capabilities. `#freemium`
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) - Anthropic's terminal-native AI coding agent with agent skills, MCP, and extensible tool system. `#freemium`
+- [ClawGuard](https://github.com/ApatheticMioz/clawguard) - Zero-dependency security scanner that audits AI agent infrastructure on disk: harness configs, MCP server definitions, and SKILL.md skills, with 26 rules mapped to 2026 incidents. `#security` `#opensource`
 - [CoderPlan](https://coderplan.ai/) - LLM API Gateway with OpenAI-compatible interface. Pay-per-use access to Claude, GPT, Gemini, DeepSeek, Grok. One-line config for Claude Code, Codex CLI, Gemini CLI. `#freemium`
 - [Cline](https://cline.bot/) - AI-Powered Code assitant like Copilot in VS code. `#freemium`
 - [CloudGPU](https://cloudgpu.app/) - Pay-as-you-go GPU rental and an OpenAI-compatible model API, plus an MCP server that quotes a job and starts it only after confirmation. `#paid` `#mcp` `#api`
