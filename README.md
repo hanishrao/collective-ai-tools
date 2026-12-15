@@ -1387,6 +1387,7 @@ Use these hashtags in search to filter out the tools
 - [Immersive Translator](https://immersive-translate.owenyoung.com/) - Dual-language browser plugin for pages and PDFs. `#free`
 - [Sogou Translate](https://fanyi.sogou.com/) - Fast instant translation for 50+ languages. `#free`
 - [Tencent TranSmart](https://www.tencent.com/) - Human-machine interactive AI translation. `#free`
+- [VoiceHue Video Translator](https://voicehue.com/video-translator) - Translate spoken video into editable subtitles and dubbed audio, with an option to retain the original background track. `#freemium` `#translation` `#video`
 - [Volcano Translate](https://translate.volcengine.com/) - ByteDance's low-latency machine translation API. `#free`
 - [VoxSail](https://voxsail.com/en/) - Localizes uploaded video and audio with translated subtitles, AI dubbing, and browser-based review; paid plans with one-time starter credits. `#paid` `#translation` `#dubbing`
 
