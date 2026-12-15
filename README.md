@@ -1005,6 +1005,7 @@ Use these hashtags in search to filter out the tools
 
 ## Marketing
 
+- [Adspy](https://www.adspy.sh/) - MCP server that lets AI assistants research brands' public Meta and Google ads and their organic TikTok, YouTube and Instagram posts, with counts and dates (no spend or ROAS); paid plans from $19 a month with a 3-day trial. `#paid` `#mcp`
 - [AI TikTok Analyzer Pro](https://tiktok.poviai.com/) - Research public TikTok content: rank a creator's videos by plays, likes or comments, export comment threads to Excel or CSV, and generate AI transcripts with 9-language translation. `#freemium`
 - [Clay](https://www.clay.com/) - Automates outreach and contact workflows (cold email, LinkedIn DMs) based on buyer personas. `#freemium`
 - [Elaris by Solsten](https://elaris.new/) - Understand audience psychology and get actionable insights for marketing and product decisions. `#paid`
