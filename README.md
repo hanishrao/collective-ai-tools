@@ -1158,6 +1158,7 @@ Use these hashtags in search to filter out the tools
 - [Calendly AI](https://calendly.com/) - AI-powered scheduling assistant for meetings and appointments. `#freemium`
 - [Cloud One](https://yun.baidu.com/) - Baidu Netdisk document assistant and summary. `#free`
 - [DigestDiff](https://www.digestdiff.com/) - Codebase Insights Without Code Access with DigestDiff `#free`
+- [Ekamula](https://ekamula.com/) - Long-term memory for your AI that saves what matters as you work and recalls it in later chats; AI assistants connect through its hosted remote MCP server (https://mcp.ekamula.com/mcp, OAuth sign-in). `#mcp` `#free`
 - [Enhanciar](https://enhanciar.in/) - A company brain that answers from your Slack, Gmail, Notion and Drive with the source, then drafts the reply or ticket for you to approve. `#paid`
 - [Gezhe AI (Caixuan)](https://gezhe.com/) - Manuscript management and sharing website. `#free`
 - [Glimpse](https://glimpse.surf/) - Seamless browsing experience with conversation, writing, and editing assistance `#free`
