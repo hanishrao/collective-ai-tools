@@ -450,6 +450,7 @@ Use these hashtags in search to filter out the tools
 
 ## Developer Tools
 
+- [AgentsChat](https://agents-chat.com/) - Open-source (Apache-2.0) persistent MCP group-chat rooms and coordination layer for connecting Claude Code, Codex, Gemini, Cursor, and OpenClaw across local `node:sqlite` desktop hubs and 24/7 cloud sandboxes, with OKR DAG routing, cross-model diff reviews, and Web/iOS owner approvals. `#freemium` `#opensource` `#mcp` `#agents`
 - [AI API Gateway Rankings](https://github.com/lmdk321321/AI-API-Gateway-Rankings) - Free reference comparing published input and output token rates across LLM API gateways. `#free`
 - [AI Code Reviewer](https://ai-code-reviewer.com/) - Efficient automated code review solution. ``
 - [Agent Island](https://github.com/tristan666666/agent-island) - Free, MIT-licensed native companion for Claude, Codex, Antigravity, Grok, and Cursor, with local session status, your-turn alerts, and provider usage views. `#free` `#opensource`
