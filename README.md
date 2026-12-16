@@ -1303,6 +1303,7 @@ Use these hashtags in search to filter out the tools
 - [AutoBlogging Pro](https://autoblogging.pro/) - AI-Powered Content Automation for WordPress Blogs `#freemium`
 - [Blawgy](https://blawgy.com/) - Writes and publishes SEO blog posts to WordPress, Shopify, Webflow, Wix, Framer, Ghost and Duda, with an MCP server so any AI agent can research keywords, manage the plan and publish. `#paid` `#seo`
 - [BuyBacklinks](https://buybacklinks.dev/) - Submits AI tools and SaaS products to up to 444 free English and Chinese directories with per-listing screenshots, account handover, and pay-per-verified pricing (first directory submission free without sign-up). `#freemium` `#seo`
+- [CancelYourSaaS](https://cancelyoursaas.com/) - Six free open-source MCP servers that run locally for Claude and AI agents: clip long videos into captioned vertical shorts, make TikTok slideshows, write and publish SEO articles, check Search Console and AI visibility, detect AI-sounding copy, and manage X posts. `#free` `#opensource` `#mcp` `#seo`
 - [Frase](https://www.frase.io/) - Content optimization tool that helps businesses create SEO-friendly content quickly and easily. `#paid`
 - [Frizerly](https://www.thefrizerly.com/) - AI agent that learns your business and competitors to automatically publish SEO blogs. `#paid`
 - [GrowthBar](https://www.growthbarseo.com/) - SEO tool designed to help marketers, bloggers, and content teams create SEO-friendly content. `#paid`
