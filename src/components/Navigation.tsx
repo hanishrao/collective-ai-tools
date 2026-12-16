@@ -54,7 +54,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
     {
       path: '/leaderboard',
       label: 'Leaderboard',
-      description: 'Most viewed AI tools',
+      description: 'Top voted AI tools',
       icon: Trophy
     },
     {

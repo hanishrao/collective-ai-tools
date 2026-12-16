@@ -75,7 +75,7 @@ describe('shared public React rendering', () => {
     [
       '/leaderboard',
       '/api/ai-tools/leaderboard',
-      { data: [{ ...tool, rank: 1, recordedViews: 42 }] },
+      { data: [{ ...tool, rank: 1 }], metric: 'votes' },
       'Hydration test tool',
     ],
     [
