@@ -16,6 +16,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: GPTBot
@@ -34,6 +35,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -52,6 +54,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: ChatGPT-User
@@ -70,6 +73,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: ClaudeBot
@@ -88,6 +92,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: Claude-SearchBot
@@ -106,6 +111,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: Claude-User
@@ -124,6 +130,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: PerplexityBot
@@ -142,6 +149,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: Perplexity-User
@@ -160,6 +168,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: Google-Extended
@@ -178,6 +187,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: Applebot-Extended
@@ -196,6 +206,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: Bingbot
@@ -214,6 +225,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 User-agent: CCBot
@@ -232,6 +244,7 @@ Allow: /api/trending-repos?
 Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
+Allow: /api/badge/
 Allow: /
 
 Sitemap: https://collectiveai.tools/sitemap.xml

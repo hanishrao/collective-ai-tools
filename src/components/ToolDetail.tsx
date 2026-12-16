@@ -6,6 +6,9 @@ import type { AITool } from '@/lib/api';
 import { captureEvent } from '@/lib/analytics';
 import { recordResourceClick } from '@/lib/engagement';
 import {
+  BADGE_ALT,
+  badgePath,
+  badgeSnippet,
   cleanToolDescription,
   recordToolView,
   toolPath,
@@ -30,6 +33,42 @@ function DetailList({ title, items }: { title: string; items?: string[] }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function BadgeSection({ id }: { id: string }) {
+  const [message, setMessage] = useState('');
+  const snippet = badgeSnippet(id);
+  return (
+    <section className='space-y-3 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800'>
+      <h2 className='text-lg font-semibold'>Add a badge to your site</h2>
+      <img src={badgePath(id)} alt={BADGE_ALT} width={220} height={56} />
+      <textarea
+        aria-label='Badge HTML'
+        readOnly
+        rows={4}
+        value={snippet}
+        onFocus={event => event.target.select()}
+        className='w-full rounded-md border border-gray-300 bg-transparent p-2 font-mono text-xs dark:border-gray-600'
+      />
+      <Button
+        variant='outline'
+        size='sm'
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(snippet);
+            setMessage('Copied.');
+          } catch {
+            setMessage('Select and copy the code above.');
+          }
+        }}
+      >
+        Copy badge code
+      </Button>
+      <p role='status' className='text-sm text-gray-600 dark:text-gray-400'>
+        {message}
+      </p>
     </section>
   );
 }
@@ -210,6 +249,7 @@ function LoadedTool({ tool, related }: { tool: AITool; related: AITool[] }) {
               </a>
             )}
           </section>
+          <BadgeSection id={tool._id} />
         </aside>
       </div>
       {!!related.length && (
