@@ -1439,7 +1439,7 @@ Use these hashtags in search to filter out the tools
 - [coralineai](https://coralineai.run/) - One selfie to ~10s button-eyes doll reveal; packs from $8.88. `#paid`
 - [Corpse Bride AI](https://corpsebride.cc/) - One photo to ~10s ghost bride/groom cemetery dance; packs from $8.88. `#paid`
 - [Crisp Video](https://crispvideo.app/) - Restores, denoises and upscales old video and VHS transfers up to 4K offline on a Mac or Windows PC, with a timeline editor. `#freemium` `#video`
-- [Cuecaps](https://cuecaps.com/) - Animated word-by-word captions for Shorts, TikTok and Reels, transcribed and rendered in the browser so the video never uploads; exports MP4, transparent overlays and SRT/VTT. `#freemium`
+- [Cuecaps](https://cuecaps.com/) - Word-by-word captions, automatic cuts and dubbing into 90+ languages for Shorts, TikTok and Reels, made in the browser so the video never uploads; exports MP4, transparent overlays and SRT/VTT. `#freemium`
 - [Cutout.Pro](https://www.cutout.pro/) - AI-based video background removal tool. `#free`
 - [CutVoke](https://github.com/frankShan001/CutVoke) - Local-first desktop video editor where Claude Code, Codex, Cursor or any MCP client edits the same multi-track timeline you finish by hand. `#free` `#opensource`
 - [D-ID](https://www.d-id.com/) - D-ID is a platform to generate videos. `#freemium`
