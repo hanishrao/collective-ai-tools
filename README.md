@@ -128,6 +128,7 @@ Use these hashtags in search to filter out the tools
 ## App Builder
 
 - [EveryApp](https://everyapp.pro/app-builder) - AI app builder that turns a plain-language description into your own private web app at its own address, shared with the people you invite. `#freemium` `#nocode`
+- [InstantSite](https://tryinstantsite.com/) - AI-assisted website builder that creates an editable small-business website draft with clear ownership, search guidance and privacy-aware measurement. `#freemium` `#nocode` `#design`
 - [FlutterFlow](https://www.flutterflow.io/)- FlutterFlow helps you build high quality, customized Mobile apps quickly. `#paid`
 - [Glif](https://glif.app/) - Build AI mini-apps and chatbots using LLMs. `#freemium`
 - [Kliv](https://kliv.dev/) - AI app builder: describe a web app in plain words and Kliv builds and hosts it, with sign-in, a database, email, payments through your own Stripe account and custom domains. `#freemium` `#nocode`
