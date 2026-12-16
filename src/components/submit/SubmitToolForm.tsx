@@ -14,6 +14,7 @@ import {
   getResourceFlags,
   type ActiveTab,
   type CategoryOption,
+  type PricingTier,
   type McpSubtype,
   type SubmitFormData,
 } from './form';
@@ -25,6 +26,7 @@ type SubmitToolFormProps = {
   loading: boolean;
   error: string;
   availableCategories: CategoryOption[];
+  pricingTiers: PricingTier[];
   onTabChange: (tab: ActiveTab) => void;
   onMcpSubtypeChange: (subtype: McpSubtype) => void;
   onChange: <K extends keyof SubmitFormData>(
@@ -42,6 +44,7 @@ export function SubmitToolForm({
   loading,
   error,
   availableCategories,
+  pricingTiers,
   onTabChange,
   onMcpSubtypeChange,
   onChange,
@@ -76,6 +79,7 @@ export function SubmitToolForm({
             data={data}
             flags={flags}
             availableCategories={availableCategories}
+            pricingTiers={pricingTiers}
             onChange={onChange}
           />
           <CompatibleAgentsSection

@@ -21,6 +21,7 @@ export default function SubmitTool() {
       loading={form.loading}
       error={form.error}
       availableCategories={form.availableCategories}
+      pricingTiers={form.pricingTiers}
       onTabChange={form.setActiveTab}
       onMcpSubtypeChange={form.setMcpSubtype}
       onChange={form.updateField}

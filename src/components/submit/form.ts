@@ -65,13 +65,22 @@ export const LOCATION_OPTIONS = [
   { value: 'Local', label: 'Local' },
 ];
 
-export const PRICING_OPTIONS = [
-  { value: '', label: 'Select pricing' },
-  { value: 'Free', label: 'Free' },
-  { value: 'Freemium', label: 'Freemium' },
-  { value: 'Paid', label: 'Paid' },
-  { value: 'Trial', label: 'Free Trial' },
-];
+const EXCLUDED_PRICING_TIER = 'enterprise';
+
+export interface PricingTier {
+  _id: string;
+  name: string;
+  slug: string;
+}
+
+export function pricingOptions(tiers: PricingTier[]) {
+  return [
+    { value: '', label: 'Select pricing' },
+    ...tiers
+      .filter(tier => tier.name.toLowerCase() !== EXCLUDED_PRICING_TIER)
+      .map(tier => ({ value: tier.name, label: tier.name })),
+  ];
+}
 
 export const FIELD_INPUT_CLASS =
   'w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500';
@@ -238,6 +247,9 @@ export async function submitResource(
   } else {
     if (!data.categories.length || data.categories.some(id => !id.trim())) {
       throw new SubmitValidationError('Select at least one category.');
+    }
+    if (activeTab === 'tool' && !data.pricing.trim()) {
+      throw new SubmitValidationError('Select a pricing tier.');
     }
     res = await postJson(
       '/api/submissions',

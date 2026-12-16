@@ -8,6 +8,7 @@ import {
   getResourceType,
   namePlaceholder,
   parseTags,
+  pricingOptions,
   submitResource,
   SubmitValidationError,
   urlLabel,
@@ -120,9 +121,29 @@ describe('submit form helpers', () => {
     });
   });
 
+  describe('pricingOptions', () => {
+    it('lists fetched tiers after the placeholder and hides Enterprise', () => {
+      const tiers = ['Enterprise', 'Free', 'Open Source'].map(name => ({ _id: name, name, slug: name }));
+      expect(pricingOptions(tiers)).toEqual([
+        { value: '', label: 'Select pricing' },
+        { value: 'Free', label: 'Free' },
+        { value: 'Open Source', label: 'Open Source' },
+      ]);
+    });
+
+    it('hides Enterprise case-insensitively', () => {
+      expect(pricingOptions([{ _id: '1', name: 'ENTERPRISE', slug: 'e' }])).toHaveLength(1);
+    });
+  });
+
   describe('submitResource', () => {
     beforeEach(() => {
       fetchMock.mockReset();
+    });
+
+    it('requires pricing for tools without sending a request', async () => {
+      await expect(submitResource(form({ categories: ['dev'] }), 'tool', 'server')).rejects.toThrow('Select a pricing tier.');
+      expect(fetchMock).not.toHaveBeenCalled();
     });
 
     it.each(['tool', 'mcp'] as const)('requires categories for %s without sending a request', async type => {
@@ -162,7 +183,7 @@ describe('submit form helpers', () => {
         json: async () => ({}),
       } as Response);
 
-      const data = form({ name: 'Tool', categories: ['dev'] });
+      const data = form({ name: 'Tool', categories: ['dev'], pricing: 'Free' });
       await submitResource(data, 'tool', 'server');
 
       expect(fetchMock).toHaveBeenCalledWith(
@@ -180,7 +201,7 @@ describe('submit form helpers', () => {
         json: async () => ({ error: 'Duplicate name' }),
       } as Response);
 
-      await expect(submitResource(form({ categories: ['dev'] }), 'tool', 'server')).rejects.toThrow(
+      await expect(submitResource(form({ categories: ['dev'], pricing: 'Free' }), 'tool', 'server')).rejects.toThrow(
         'Duplicate name'
       );
     });
