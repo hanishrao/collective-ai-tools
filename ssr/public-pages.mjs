@@ -273,17 +273,17 @@ export async function loadPublicPage(path, getJson) {
     }
     if (path === '/leaderboard') {
       const result = await getJson('/api/ai-tools/leaderboard');
-      if (result.metric !== 'recordedViews')
+      if (result.metric !== 'votes')
         throw new Error('Invalid leaderboard');
       const tools = array(result.data);
       return page(
         path,
-        'Most Viewed AI Tools | Collective AI Tools',
-        'Discover AI tools ranked by recorded tool-page views.',
-        '<h1>Most viewed tools</h1><p>Cumulative recorded page views, not unique visitors, weekly trends, or quality ratings. Older seeded counts are excluded. Equal counts share a rank.</p>' +
+        'Top Voted AI Tools | Collective AI Tools',
+        'Discover AI tools ranked by community votes.',
+        '<h1>Top voted tools</h1><p>Ranked by community votes. Sign in to cast yours.</p>' +
           (tools.length
-            ? `<ol>${tools.map(tool => `<li>Rank ${escape(tool.rank)}: <a href="${escape(toolLink(tool))}">${escape(tool.name)}</a> — ${escape(tool.recordedViews)} views<p>${escape(clean(tool.description))}</p></li>`).join('')}</ol>`
-            : '<h2>The leaderboard is warming up</h2><p>Tools will appear as their pages receive views.</p>')
+            ? `<ol>${tools.map(tool => `<li>Rank ${escape(tool.rank)}: <a href="${escape(toolLink(tool))}">${escape(tool.name)}</a><p>${escape(clean(tool.description))}</p></li>`).join('')}</ol>`
+            : '<h2>The leaderboard is warming up</h2><p>Tools will appear once people start voting.</p>')
       );
     }
     return page(

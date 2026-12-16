@@ -45,7 +45,7 @@ export const PAGES = [
     path: '/leaderboard',
     name: 'Leaderboard',
     description:
-      'AI tools ranked by cumulative recorded tool-page views, not unique visitors or quality ratings.',
+      'AI tools ranked by community up and down votes from signed-in users.',
   },
   {
     path: '/prompt-studio',
@@ -77,7 +77,7 @@ export const FAQ_ITEMS = [
   {
     question: 'What can I find on Collective AI Tools?',
     answer:
-      'You can browse the AI tools directory by category, explore the MCP catalog, read and share prompts in the prompts library, discover agent skills for AI coding tools, follow trending AI repositories on GitHub, and see which tool pages are viewed most on the leaderboard.',
+      'You can browse the AI tools directory by category, explore the MCP catalog, read and share prompts in the prompts library, discover agent skills for AI coding tools, follow trending AI repositories on GitHub, and vote tools up or down on the leaderboard.',
   },
   {
     question: 'What is an MCP server and what is the MCP catalog?',
@@ -102,7 +102,7 @@ export const FAQ_ITEMS = [
   {
     question: 'How does the leaderboard work?',
     answer:
-      'The leaderboard ranks tools by cumulative recorded tool-page views. It does not measure unique visitors, weekly trends, or quality ratings. Older seeded counts are excluded, and tools with equal counts share a rank.',
+      'Signed-in users vote each tool up or down, one vote per account, and can change or remove it at any time. Tools are ranked by net votes, with recorded tool-page views breaking ties. Scores are not shown, so the ranking reflects the community rather than a number to chase.',
   },
   {
     question: 'What is on the Trending page?',

@@ -54,8 +54,8 @@ const getJson = vi.fn(async path => {
     return { data: tool, related: [{ ...tool, _id: 'related' }] };
   if (path.startsWith('/api/ai-tools/leaderboard'))
     return {
-      data: [{ ...tool, recordedViews: 12, rank: 1 }],
-      metric: 'recordedViews',
+      data: [{ ...tool, rank: 1 }],
+      metric: 'votes',
     };
   if (path.startsWith('/api/ai-tools'))
     return { data: [tool], pagination: { total: 1, totalPages: 1 } };
@@ -111,7 +111,7 @@ describe('public HTML', () => {
     ['/prompts', 'Explain this code clearly'],
     ['/skills', 'Example Skill'],
     ['/trending', 'Example Repo'],
-    ['/leaderboard', '12'],
+    ['/leaderboard', 'Rank 1'],
     ['/prompt-studio', 'Prompt Studio'],
   ])(
     'delivers real content and exactly one self canonical for %s without JavaScript',
@@ -236,9 +236,15 @@ describe('public HTML', () => {
   it('does not fabricate leaderboard results when no activity exists', async () => {
     const page = await loadPublicPage('/leaderboard', async () => ({
       data: [],
-      metric: 'recordedViews',
+      metric: 'votes',
     }));
     expect(page.content).toContain('warming up');
+  });
+
+  it('renders the leaderboard ranked list without view counts', async () => {
+    const page = await loadPublicPage('/leaderboard', getJson);
+    expect(page.content).toContain('Rank 1');
+    expect(page.content).not.toMatch(/\d+ views|recorded/i);
   });
 
   it('keeps the homepage usable when an optional discovery source fails', async () => {
