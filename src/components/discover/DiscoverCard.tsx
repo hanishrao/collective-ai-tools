@@ -57,7 +57,7 @@ export function DiscoverCard({ item, style, showType = true }: { item: DiscoverI
         accent.ring.replace('hover:border-', 'hover:after:ring-').replace('/40', '/50') // hack to convert border to ring for smoother animation
       )}
     >
-      <div className="flex items-start gap-3.5">
+      <div className="flex items-center gap-3.5">
         <div
           aria-hidden="true"
           className={cn(
@@ -67,14 +67,23 @@ export function DiscoverCard({ item, style, showType = true }: { item: DiscoverI
         >
           {monogram(item.title)}
         </div>
-        <div className="min-w-0 flex-1 pt-0.5">
-          <div className="flex items-center justify-between gap-2 mb-1.5">
-            {showType ? (
-              <span className={cn('inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset', accent.chip)}>
-                {item.type}
-              </span>
-            ) : <span />}
-            <div className="flex items-center gap-1.5">
+        <div className="min-w-0 flex-1">
+          {showType && (
+            <span className={cn('mb-1 inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset', accent.chip)}>
+              {item.type}
+            </span>
+          )}
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="flex min-w-0 items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white leading-tight">
+              {link}
+              {item.verified && (
+                <span className={cn('inline-flex shrink-0 items-center', VERIFIED_COLOR)} title="Verified">
+                  <BadgeCheck aria-hidden="true" className="h-4 w-4" />
+                  <span className="sr-only">Verified</span>
+                </span>
+              )}
+            </h3>
+            <div className="flex shrink-0 items-center gap-1.5">
               {item.meta && (
                 <span className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-[11px] font-medium text-gray-600 dark:text-gray-300 ring-1 ring-inset ring-gray-200 dark:ring-gray-700">
                   {item.meta}
@@ -95,15 +104,6 @@ export function DiscoverCard({ item, style, showType = true }: { item: DiscoverI
               </button>
             </div>
           </div>
-          <h3 className="flex items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white leading-tight pr-6">
-            {link}
-            {item.verified && (
-              <span className={cn('inline-flex shrink-0 items-center', VERIFIED_COLOR)} title="Verified">
-                <BadgeCheck aria-hidden="true" className="h-4 w-4" />
-                <span className="sr-only">Verified</span>
-              </span>
-            )}
-          </h3>
         </div>
       </div>
       <p className="line-clamp-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400 mt-1">
