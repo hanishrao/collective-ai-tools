@@ -262,7 +262,6 @@ Use these hashtags in search to filter out the tools
 - [Koko AI](https://koko.ai/) - 3D playground creation and interaction experience. `#free`
 - [Little Wukong](https://wukong.com/) - Personal intelligent assistant with 1-click solutions. 77 `#free`
 - [Luca (Facing the Wall)](https://luca.cn/) - Logical processing and world knowledge asst.
-- [MChat (Mencius)](https://mchat.ai/) - Enterprise-level cognitive intelligence. 83 `#paid`
 - [Me.bot](https://me.bot/) - Transform personal knowledge into a digital brain. 84 `#freemium`
 - [MediSearch](https://medisearch.io) - This tool is a medical AI chatbot which gives you direct science-based answers to medical questions `#free`
 - [Meta AI Assistant](https://www.meta.ai/) - Llama-based daily Q&A and image generation. 52 `#free`
@@ -472,7 +471,6 @@ Use these hashtags in search to filter out the tools
 - [Blackbox AI](https://www.blackbox.ai/) - AI-powered code completion and generation that works in over 20 languages. `#freemium`
 - [BLACKBOX AI](https://www.blackbox.ai/) - Trusted code auto-completion for enterprises. `#freemium`
 - [Bolt.new](https://bolt.new/) - AI-powered full-stack web development platform `#freemium`
-- [Boxy](https://boxy.ai/) - Logic understanding and error diagnosis tool. `#paid`
 - [Browser Agent Blueprint](https://github.com/LydiaTools/browser-agent-blueprint) - Open-source browser agent prompt modules and synthetic recovery examples for uncertain actions. `#free` `#opensource`
 - [Bugasura](https://bugasura.io/) - Bug tracker designed to streamline the reporting, tracking, and closing of bugs for modern technology teams. `#freemium`
 - [Clacky AI](https://clacky.ai/) - L3 Agentic AI cloud development environment. `#freemium`
@@ -991,7 +989,6 @@ Use these hashtags in search to filter out the tools
 
 - [Court Rules](https://www.courtrules.app) - Free reference for U.S. federal court rules, local rules, judge standing orders, and court holidays, with a deadline calculator and an MCP server. `#freemium`
 - [Derli Legal Search](https://www.derli.com.cn/) - 500 million legal data points for practitioners. `#paid`
-- [Hai Rui Legal AI](https://www.hairui.ai/) - Document writing and case source expansion. `#paid`
 - [Tongyi Farlaw](https://tongyi.aliyun.com/) - Industry-specific model for professional legal help. `#free`
 
 **[⬆️ Back to Top](#table-of-contents)**
