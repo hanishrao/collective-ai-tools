@@ -68,7 +68,7 @@ describe('shared public React rendering', () => {
   it.each([
     [
       '/tools',
-      '/api/ai-tools?limit=1000',
+      '/api/ai-tools?limit=5000',
       { data: [tool] },
       'Hydration test tool',
     ],
@@ -132,7 +132,7 @@ describe('shared public React rendering', () => {
     ],
     [
       '/mcp-catalog',
-      '/api/mcp?limit=1000',
+      '/api/mcp?limit=5000',
       {
         data: [
           {

@@ -210,6 +210,29 @@ describe('public HTML', () => {
     ).toBe(503);
   });
 
+  it.each([
+    ['/tools', '/api/ai-tools?limit=5000', 'tool'],
+    ['/mcp-catalog', '/api/mcp?limit=5000', 'server'],
+  ])(
+    'links every catalog entry on %s once the catalog passes 1000',
+    async (path, endpoint, prefix) => {
+      const items = Array.from({ length: 1200 }, (_, index) => ({
+        _id: `${prefix}-${index}`,
+        id: `${prefix}-${index}`,
+        name: `${prefix} ${index}`,
+        description: 'Entry',
+        githubUrl: 'https://github.com/example/entry',
+      }));
+      const requested = [];
+      const page = await loadPublicPage(path, async url => {
+        requested.push(url);
+        return { data: items, pagination: { total: 1200, totalPages: 1 } };
+      });
+      expect(requested).toEqual([endpoint]);
+      expect(page.content).toContain(`${prefix} 1199`);
+    }
+  );
+
   it('does not fabricate leaderboard results when no activity exists', async () => {
     const page = await loadPublicPage('/leaderboard', async () => ({
       data: [],
@@ -279,7 +302,7 @@ describe('public renderer HTTP boundary', () => {
       );
       expect(renderApp).toHaveBeenCalledWith(
         category ? '/tools?category=Writing' : '/tools',
-        { '/api/ai-tools?limit=1000': { data: [tool] } }
+        { '/api/ai-tools?limit=5000': { data: [tool] } }
       );
       expect(res.statusCode).toBe(200);
       expect(res.body).toContain('data-rendered="react"');

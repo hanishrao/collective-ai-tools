@@ -223,7 +223,7 @@ export async function loadPublicPage(path, getJson) {
     if (path === '/tools' || path === '/mcp-catalog') {
       const isTool = path === '/tools';
       const result = await getJson(
-        isTool ? '/api/ai-tools?limit=1000' : '/api/mcp?limit=1000'
+        isTool ? '/api/ai-tools?limit=5000' : '/api/mcp?limit=5000'
       );
       const title = isTool ? 'AI Tools Directory' : 'MCP Catalog';
       const description = isTool
