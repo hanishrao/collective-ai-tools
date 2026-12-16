@@ -45,6 +45,7 @@ function CardGrid({ items, loading }: { items: DiscoverItem[]; loading?: boolean
         <DiscoverCard
           key={`${item.type}-${item.id}`}
           item={item}
+          showType={false}
           style={{ animationDelay: `${Math.min(i, SECTION_LIMIT) * 40}ms` }}
         />
       ))}
