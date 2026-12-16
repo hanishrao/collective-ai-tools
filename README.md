@@ -977,6 +977,7 @@ Use these hashtags in search to filter out the tools
 ## Interior Designing
 
 - [AI Room Planner](https://roomaiplanner.com/) - Get hundreds of interior design ideas for your room - free with no limit. `#free`
+- [Hang a Masterpiece](https://hangamasterpiece.com/your-room) - Upload a room photo and an AI assistant suggests public-domain paintings, sizes, frames and gallery-wall layouts to scale, then prints them framed to order. `#freemium` `#design`
 - [Interior AI](https://interiorai.com/) - Generates redesigned photos of real rooms in dozens of styles from a single uploaded photo. `#freemium`
 - [Spaceora](https://spaceora.app) - AI room and garden designer — redesign interiors, virtually stage, and plan landscapes from a single photo. `#freemium`
 
