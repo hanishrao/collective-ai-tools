@@ -8,6 +8,7 @@ import {
   type ActiveTab,
   type CategoryOption,
   type McpSubtype,
+  type PricingTier,
   type SubmitFormData,
 } from './form';
 
@@ -25,12 +26,14 @@ export function useSubmitForm() {
   const [availableCategories, setAvailableCategories] = useState<
     CategoryOption[]
   >([]);
+  const [pricingTiers, setPricingTiers] = useState<PricingTier[]>([]);
 
   useEffect(() => {
     fetch('/api/filters')
       .then(res => res.json())
       .then(payload => {
         if (payload.categories) setAvailableCategories(payload.categories);
+        if (payload.pricing) setPricingTiers(payload.pricing);
       })
       .catch(console.error);
   }, []);
@@ -91,6 +94,7 @@ export function useSubmitForm() {
     loading,
     error,
     availableCategories,
+    pricingTiers,
     updateField,
     toggleAgent,
     handleSubmit,

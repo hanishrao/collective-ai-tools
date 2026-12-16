@@ -8,7 +8,8 @@ import {
   INSTALL_INPUT_CLASS,
   LABEL_CLASS,
   LOCATION_OPTIONS,
-  PRICING_OPTIONS,
+  pricingOptions,
+  type PricingTier,
   SELECT_BUTTON_CLASS,
   SKILL_CATEGORIES,
   mcpHelpText,
@@ -307,20 +308,23 @@ function LocationField({
 function PricingField({
   isTool,
   value,
+  tiers,
   onChange,
 }: {
   isTool: boolean;
   value: string;
+  tiers: PricingTier[];
   onChange: FieldChange;
 }) {
   if (!isTool) return null;
 
   return (
-    <Field label='Pricing'>
+    <Field label='Pricing (required)'>
       <Select
         value={value}
         onChange={val => onChange('pricing', val)}
-        options={PRICING_OPTIONS}
+        options={pricingOptions(tiers)}
+        placeholder='Select pricing'
         buttonClassName={SELECT_BUTTON_CLASS}
       />
     </Field>
@@ -354,11 +358,13 @@ export function DetailsGrid({
   data,
   flags,
   availableCategories,
+  pricingTiers,
   onChange,
 }: {
   data: SubmitFormData;
   flags: ResourceFlags;
   availableCategories: CategoryOption[];
+  pricingTiers: PricingTier[];
   onChange: FieldChange;
 }) {
   return (
@@ -382,6 +388,7 @@ export function DetailsGrid({
       <PricingField
         isTool={flags.isTool}
         value={data.pricing}
+        tiers={pricingTiers}
         onChange={onChange}
       />
     </div>
