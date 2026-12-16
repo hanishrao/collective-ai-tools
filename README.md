@@ -766,6 +766,7 @@ Use these hashtags in search to filter out the tools
 - [SwiftAlerts](https://swiftalerts.trade/) - Connect Claude, Codex, Cursor, and other AI assistants to structured market intelligence. `#paid`
 - [Tapetide](https://tapetide.com/mcp) - Indian stock market MCP server: research, screen and track about 8,200 NSE and BSE stocks from Claude, ChatGPT, Cursor or any MCP client. `#freemium` `#mcp` `#opensource`
 - [Uptrends.ai](https://uptrends.ai/) - The first AI stock market news monitoring platform made for DIY investors. Uptrends.ai analyzes chatter to help you find the trends & events that matter. `#paid`
+- [ValuEdge](https://valuedge.app/) - Stock research and screening with fundamentals and fair-value estimates, with a hosted MCP for Claude and ChatGPT; screening requires sign-in and is subject to plan limits. `#freemium` `#mcp`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
