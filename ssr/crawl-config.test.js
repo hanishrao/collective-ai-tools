@@ -46,6 +46,10 @@ describe('robots.txt', () => {
     expect(groups.get('*')).toContain('Allow: /api/ai-tools$');
   });
 
+  it('allows the embeddable badge images under /api/', () => {
+    expect(groups.get('*')).toContain('Allow: /api/badge/');
+  });
+
   it.each(BOTS)('gives %s its own group repeating the wildcard rules', bot => {
     expect(groups.has(bot)).toBe(true);
     expect(groups.get(bot)).toEqual(groups.get('*'));
