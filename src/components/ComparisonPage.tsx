@@ -106,7 +106,7 @@ const ComparisonPage: React.FC = () => {
         setIsLoading(true);
         // Fetch tools to find matches
         // In a real app, we'd have an endpoint to fetch by slug directly
-        const response = await fetchAITools({ limit: 1000 });
+        const response = await fetchAITools({ limit: 5000 });
         
         const toolA = response.data.find(t => 
           t.name.toLowerCase().replace(/\s+/g, '-') === slugA

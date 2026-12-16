@@ -25,7 +25,7 @@ const ExternalTools: React.FC = () => {
   const initialCategory = searchParams.get('category');
 
   // State
-  const initial = usePublicData<{ data: AITool[] }>('/api/ai-tools?limit=1000');
+  const initial = usePublicData<{ data: AITool[] }>('/api/ai-tools?limit=5000');
   const [tools, setTools] = useState<Tool[]>(() => (initial?.data ?? []).map(t => ({
     _id: t._id, name: t.name, url: t.website || t.url, description: t.description,
     tags: t.tags || [], category: t.categories?.[0]?.name || 'Uncategorized',
@@ -74,10 +74,8 @@ const ExternalTools: React.FC = () => {
     const loadData = async () => {
       try {
         setIsLoading(!initial);
-        // Fetch all tools to enable client-side filtering/categorization
-        // In a real large-scale app, we'd use server-side filtering, 
-        // but for < 1000 tools, client-side is faster and smoother UI.
-        const response = await fetchAITools({ limit: 1000 });
+        // shortcut: whole catalog in one request for client-side filtering; move to server-side filtering before it nears 5000.
+        const response = await fetchAITools({ limit: 5000 });
         
         // Load local storage data
         const savedClicks = JSON.parse(localStorage.getItem(CLICKS_KEY) || '{}');

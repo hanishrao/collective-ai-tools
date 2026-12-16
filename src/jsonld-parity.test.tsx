@@ -42,8 +42,8 @@ const endpoints: Record<string, unknown> = {
   '/api/ai-tools?limit=12&sort=popular': { data: [tool] },
   [`/api/ai-tools/${id}`]: { data: tool, related: [] },
   '/api/mcp?id=parity-mcp&limit=1': { data: [mcp] },
-  '/api/ai-tools?limit=1000': { data: [tool] },
-  '/api/mcp?limit=1000': { data: [mcp] },
+  '/api/ai-tools?limit=5000': { data: [tool] },
+  '/api/mcp?limit=5000': { data: [mcp] },
 };
 
 const entitiesIn = (root: Document | ParentNode) =>
