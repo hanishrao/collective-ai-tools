@@ -1074,6 +1074,7 @@ Use these hashtags in search to filter out the tools
 - [Llama 3.1](https://llama.meta.com/) - Meta's latest open-source language model with improved reasoning and coding capabilities `#opensource`
 - [LLaVA](https://llava-vl.github.io/) - Large Language and Vision Assistant `#opensource`
 - [Mistral 8x22B](https://mistral.ai/) - Mixture of experts model with superior performance and efficiency `#freemium`
+- [MixAI](https://imixai.xyz/) - Test GPT, Claude and Gemini through an OpenAI-compatible API and look up supported endpoints by model. `#paid` `#api`
 - [OpenAI API](https://openai.com/api/) - OpenAI's API provides access to GPT-3 and GPT-4 models, which performs a wide variety of natural language tasks, and Codex, which translates natural language to code. `#freemium`
 - [Qwen](https://github.com/QwenLM/Qwen) - Pretrained large language model proposed by Alibaba Cloud. `#free`
 - [Qwen 2.5](https://qwenlm.github.io/) - Alibaba's latest multilingual model with enhanced capabilities `#free`
