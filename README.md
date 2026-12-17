@@ -1487,6 +1487,7 @@ Use these hashtags in search to filter out the tools
 - [Luma Dream Machine](https://lumalabs.ai/dream-machine) - Advanced AI video generation with cinematic quality `#freemium`
 - [LumiYing](https://lumiying.com/) - Generates videos and images from text and visual references using multiple AI models in one workspace. `#paid`
 - [Magic Hour](https://magichour.ai/) - AI video creation platform for text-to-video, image-to-video, lip sync, face swap, and production APIs. Use [MCP setup](https://magichour.ai/mcp) or the [ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6abd6b5b6494819188475d7f1ff8204c). `#freemium`
+- [Marly Studio](https://marly.studio/?utm_source=github&utm_medium=referral) - Turns Twitch, Kick and TikTok VODs or uploaded MP4/MKV/MOV files into captioned 60fps 9:16 Shorts, with the AI picking highlight moments and explaining each. Free 4 hours of source video a week, no signup required; free exports carry a small watermark. `#freemium`
 - [Medeo](https://medeo.ai/) - Integrates ChatGPT, Kling, and ElevenLabs. `#freemium`
 - [MetaMirror](https://metamirror.io/) - transforms scripts into videos viaSymbiosis engine. `#paid`
 - [Moonvalley](https://moonvalley.ai/) - AI-powered video generation with advanced editing capabilities `#freemium`
