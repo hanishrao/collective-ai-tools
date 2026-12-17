@@ -512,6 +512,7 @@ Use these hashtags in search to filter out the tools
 - [ERIUS PHONE](https://eriusphone.com/) - Hosted Android phones that an AI agent controls over an HTTP API or an open-source MCP server to use and test apps: read the screen, tap, type, swipe, install APKs, and pull crash logs. Early access.`#paid` `#testing` `#opensource`
 - [EU C&I BESS Grid MCP](https://eu-bess-grid-mcp.srchesterjohn.workers.dev/) - Free, read-only remote MCP server and OpenAPI reference for European commercial battery storage grid compliance (DE/AT/CH/DK), EU CN 2026/ADR codes, and OEM compatibility. `#free` `#opensource` `#mcp`
 - [Excellent](https://www.excellent.so/) - Reviews recorded coding-agent activity on macOS and can send a masked finding to the user's own agent for explanation. `#freemium`
+- [FetchX](https://fetchx.ai) - Web scraping API and web unblocker that gets a URL and returns the page as HTML, markdown, text, links or a screenshot, or reads it into JSON, moving from plain HTTP to proxies and a browser when a site needs it, with a hosted MCP server for AI agents. `#api` `#mcp`
 - [Fig](https://fig.io/) - Terminal auto-completion (Shutdown 2024). `#free`
 - [FindAIforWork](https://findaiforwork.com/) - Human-reviewed AI tools directory organized by work scenario, with a free read-only remote MCP server. `#free` `#mcp`
 - [Firebase Studio](https://firebase.google.com/) - Google backend and front-end AI integration. `#free`
