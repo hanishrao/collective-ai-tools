@@ -1574,6 +1574,7 @@ Use these hashtags in search to filter out the tools
 - [AI Rewriter](https://rewrite.ai/) - Anti-plagiarism and anti-AIGC trace removal. 130 `#free`
 - [AI Storyboard Generator](https://boords.com/) - Eliminates the need for drawing skills, enabling quick and easy storyboard creation. `#paid`
 - [AIEpics](https://aiepics.com/) - Generates unique and copyright-free poems based on user-entered prompts. #opensource `#free`
+- [AIGCLens](https://aigclens.cn/en/) - AI text detection for Chinese and English with highlighted passages, downloadable document reports, and free daily detection allowances. `#free`
 - [Baidu Writer](https://www.baidu.com/) - One-stop novel creation with DeepSeek models. 85 `#free`
 - [Bigan Paper](https://bigan.net/) - Academic brain with billions of literatures. 111 `#freemium`
 - [Biling AI Novel](https://ibiling.cn/) - Best-selling author roadmap and tutorials. 108 `#paid`
