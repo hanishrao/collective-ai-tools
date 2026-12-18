@@ -1332,6 +1332,7 @@ Use these hashtags in search to filter out the tools
 - [Andi](https://andisearch.com/) - Andi is a generative AI-powered search engine `#free`
 - [Anse](https://anse.app/) - Your Elegant AI Answer Companion `#paid`
 - [BestAIFor.com](https://bestaifor.com/) - A curated directory of the best AI tools, organized by use case. `#free`
+- [Desearch](https://www.desearch.ai/?utm_source=collectiveai_tools&utm_medium=referral) - Web Search, Extract, Company Search and People Search APIs for developers building AI agents. `#paid`
 - [GPTGO](https://googpt.ai/) - ChatGPT combined with Google search `#free`
 - [Hai News](https://hai.news/) - Search with generative AI - Hai News `#free`
 - [Opera One Browser](https://www.opera.com/one) - Opera One offers a liquid navigation experience with a focus on modular design and AI-powered web services. `#free`
