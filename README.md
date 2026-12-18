@@ -1091,6 +1091,7 @@ Use these hashtags in search to filter out the tools
 - [Boomy](https://boomy.com/) - Create and share AI-generated music in seconds `#freemium`
 - [Flow Music AI](https://flowmusicai.pro/) - Generate vocal songs and instrumentals from prompts or original lyrics with sign-in required. `#paid`
 - [Mubert](https://mubert.com/) - AI-generated music for content creators and businesses `#freemium`
+- [Name in Tune](https://nameintune.com/) - Personalized English song gifts from names and memories, with lyric review before paid recordings. `#paid` `#music`
 - [Riffusion](https://www.riffusion.com/) - Create music from text with styles, instruments, modifiers and genres. `#free`
 - [Songifted](https://songifted.com/) - Creates personalized AI song gifts from names and memories, with lyrics approval before recording, a free 45-second preview, and paid full songs. `#paid`
 - [Soundraw](https://soundraw.io/) - AI music generator with customizable styles and moods `#freemium`
