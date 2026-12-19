@@ -649,7 +649,7 @@ Use these hashtags in search to filter out the tools
 - [WPS AI](https://ai.wps.cn/) - Integrated intelligent writing and office assistant. `#free`
 
 **[⬆️ Back to Top](#table-of-contents)**
-
+- [ReadHandwriting](https://readhandwriting.com/) - Batch handwriting-to-text OCR workspace converting scanned PDFs and notes into ordered editable Word (.docx) files with `[unclear]` proofreading markers. `#freemium`
 
 ## E-Commerce
 
