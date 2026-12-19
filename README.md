@@ -1543,6 +1543,7 @@ Use these hashtags in search to filter out the tools
 - [Video Watermark Remover](https://www.videowatermarkremover.org/) - AI video watermark remover for MP4, AVI, and MOV with online export. `#free`
 - [VideoGen](https://videogen.io/) - Creates editable product and marketing videos from storyboards, scripts and voiceovers in a browser editor with captions and exports; paid generation credits are required. `#paid` `#video`
 - [videos.social](https://videos.social/) - Turns blogs, PDFs, and prompts into editable faceless videos. 1 free render. Packs from $10. 1 credit = 1 render. `#freemium`
+- [VideoTranslator.org](https://videotranslator.org/) - Browser-based AI video translator for multilingual subtitles (SRT/VTT/ASS), hard-burned MP4s, and voice dubbing across 31 languages (up to 120 min / 2 GB); includes a free 100-credit trial and free browser SRT translator, with non-expiring pay-as-you-go packs from $2. `#freemium` `#video`
 - [VidLux AI](https://vidlux.ai/) - An all-in-one AI video creation platform for generating and editing videos from text, images, videos, and audio references. `#freemium`
 - [Vidney](https://vidney.ai/) - Multi-model AI video and image generator that runs 40+ models, including Kling, Veo, Seedance, Wan, Grok Imagine and Nano Banana, on one credit balance. `#freemium`
 - [Vidnoz](https://www.vidnoz.com/) - Use Vidnoz AI and Vidnoz Flex to make winning videos! `#freemium`
