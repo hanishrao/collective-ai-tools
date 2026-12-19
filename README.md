@@ -1323,6 +1323,7 @@ Use these hashtags in search to filter out the tools
 - [MimikFlow](https://mimikflow.com/) - AI SDR that finds hot leads (buying signals, post engagers, profile visitors), works them across LinkedIn, email and WhatsApp, finds their phone numbers for a call list, and books the meetings; also a remote OAuth MCP server. `#paid` `#mcp` `#sales`
 - [Sellesta](https://sellesta.ai/) - Revamp your Amazon business with Sellesta AI tools! Keyword Research, Listing Optimization, and Keyword Tracking. Start Free Now! `#freemium`
 - [SovSales Radar](https://sovereignsalesswarm.de) - German public procurement MCP server: 3 open tender matches without sign-in (/mcp/public) and full OAuth connector (/mcp). `#mcp` `#freemium`
+- [traxy](https://traxy.ai/) - AI GTM engine for B2B teams for ICP prospecting, contact enrichment, and LinkedIn and email outbound campaigns with a remote OAuth MCP server.
 
 **[⬆️ Back to Top](#table-of-contents)**
 
