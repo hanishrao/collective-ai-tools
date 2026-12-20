@@ -1494,6 +1494,7 @@ Use these hashtags in search to filter out the tools
 - [C2Anime](https://c2anime.com/) - AI Anime Agent that turns stories into animated short films with voices and sound. `#paid` `#animation`
 - [Captions](https://www.captions.ai/) - AI creative studio application for creators. `#freemium`
 - [Cat in the Hat AI](https://catinthehat.cc/) - One photo to ~10s doorbell Halloween prank; packs from $8.88. `#paid`
+- [Caught](https://caught.studio/) - Clips Twitch, Kick and YouTube streams while they are live: an AI editor picks the moments chat reacts to and sends captioned 9:16 clips to your phone. Remote MCP server for Claude. One free clip a day. `#freemium` `#mcp`
 - [ChatGPT Millionaire AI](https://chatgptmillionaire.cc/) - One selfie to a ~10-13s Get a job meme short; packs from $8.88. `#paid`
 - [ChatGTT](https://chatgtt.cc/) - One photo to ~10-13s card-declined meme; packs from $8.88. `#paid`
 - [Cheba Man AI](https://chebamanai.cc/) - One full-body photo to ~15-17s red stage Tecktonik clip; packs from $8.88. `#paid`
