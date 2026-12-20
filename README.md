@@ -1580,6 +1580,7 @@ Use these hashtags in search to filter out the tools
 - [Sora](https://openai.com/sora) - OpenAI's revolutionary text-to-video generation model with high-quality results `#freemium`
 - [Sora2 Hub](https://sora2hub.org/) - AI image and video generation platform for text-to-video, image-to-video and text-to-image in one workspace. `#freemium`
 - [Spikes Studio](https://spikes.studio/) - identifies segments for social media short-form. `#free`
+- [SpokesX](https://www.spokesx.com/) - AI video creation and marketing workspace unifying brand profiles, reusable virtual actors, script-led spokesperson and prompt-based video generation, and pre-publish review; monthly plans from $49. `#paid` `#video`
 - [Step Video](https://step.ai/) - Multi-theme creation and description optimizer. `#free`
 - [Syllaby.io](https://ai.syllaby.io) - AI Video Script Generator, Syllaby shows you how to create a content strategy for social media in minute `#paid`
 - [Synthesia](https://www.synthesia.io/) - AI video generation platform with virtual avatars and multilingual support. `#paid`
