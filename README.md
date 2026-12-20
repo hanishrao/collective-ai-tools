@@ -385,6 +385,8 @@ Use these hashtags in search to filter out the tools
 - [FantasyGF.ai](https://fantasygf.ai/) - (N)SFW Chat with AI Girlfriends. Create your own AI Girlfriend, chat with her, ask her for pictures, or listen to her voice. Most advanced AI Girlfriend builder and chatting model. Chat with AI versions of OnlyFans Girls. `#freemium`
 - [Mistress.to](https://mistress.to) - Mistress.to is an Immersive femdom AI companion featuring interactive audio voice calls, text chat, and high-quality image and video generation. `#freemium`
 - [Pickmyline](https://www.pickmyline.online/) - Not able to start conversation even after getting matched? Here is a ChatGPT powered pickup line generator for you!! `#free`
+- [RingHer](https://ringher.ai/) - Real-time WebRTC browser AI companion video calls with live voice, 30+ mid-call actions, and single-photo custom characters. `#freemium`
+- [WinkHer](https://winkher.ai/) - Realistic and anime AI girlfriends with persistent shared memory, HD photo studio, live browser video calls, and one-time Credits. `#freemium`
 - [Yourmove.ai](https://www.yourmove.ai/) - Making conversations easier. So you can spend less time texting, and more time dating. `#freemium`
 - [Dating Roast](https://dating.roastlabai.com/) - AI dating profile roaster. Upload your profile screenshots and get brutally honest AI feedback on what photos, bio, and prompts are hurting your match rate. `#freemium`
 
@@ -1438,6 +1440,7 @@ Use these hashtags in search to filter out the tools
 - [Choosin Texas AI](https://choosintexas.run/) - One photo to ~15s emo rooftop cover; packs from $8.88. `#paid`
 - [Chromox](https://chromox.alkaidvision.com/) - Transforming Ideas into Visual Stories. `#free`
 - [Chuttamalle Dance AI](https://trychuttamalle.app/) - Authorized portrait to ~15s generative dance clip; packs from $8.88. `#paid`
+- [Cling AI](https://cling-ai.com/photo-to-video) - Browser-based creative studio for AI photo-to-video animation, virtual outfit try-on, and stylized image generation. `#freemium`
 - [Clipfly](https://www.clipfly.com/) - Integrated video generation and enhancement. `#freemium`
 - [ClipX AI](https://clipx.io/tools/ai-video-clipper) - Turns long videos and streams into short vertical clips with captions. First export free. `#freemium`
 - [Conch Video](https://hailuo.ai/) - MiniMax realistic video effects assistant. `#free`
