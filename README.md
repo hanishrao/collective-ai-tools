@@ -189,6 +189,7 @@ Use these hashtags in search to filter out the tools
 - [iFlytek Virtual Human](https://www.xfyun.cn/services/virtual_human) - Full-stack cloning and customization platform. `#paid`
 - [Never AI](https://www.never.tech) - Unlock Your Imagination with Never's Hyper-Realistic AI Images. `#paid`
 - [Qimiao Wen](https://wen.mobvoi.com/) - Interactive digital employee generation platform. `#free`
+- [SelfieForge](https://selfieforge.com/) - Generates studio-quality AI headshots and profile pictures from a single selfie, with 3 free previews and one-time HD packs. `#freemium`
 - [Staf](https://www.staf.ai/) - Streamline Your Business with Curated AI Solutions `#paid`
 
 **[⬆️ Back to Top](#table-of-contents)**
