@@ -327,6 +327,7 @@ Use these hashtags in search to filter out the tools
 ## Crypto
 
 - [Arkham Intelligence](https://arkhamintelligence.com/) - On-chain analytics platform that deanonymizes blockchain addresses and tracks entity activity using AI. `#freemium`
+- [Bitpont AI](https://www.bitpont.com/ai/) - Look up token addresses and browse swap pairs by network through hosted MCP. `#mcp`
 - [Coinfeeds](https://chat.coinfeeds.io/)- Your Crypto Chatbot Companion, ask it anything! `#free`
 - [Edge Signals](https://signals.edge.report/) - Remote MCP server for AI agents: live gas fees, token risk and graded token verdicts, wallet balances, token prices, crypto news brief, Polymarket odds and DeFi funding signals. Pay per call with x402 USDC on Base, from $0.001. Hosted remote MCP server (`https://signals.edge.report/mcp`). `#paid` `#mcp` `#crypto`
 - [Token Metrics](https://www.tokenmetrics.com/) - AI-powered crypto research and ratings platform with price predictions and portfolio tools. `#freemium`
