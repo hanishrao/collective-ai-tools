@@ -473,6 +473,7 @@ Use these hashtags in search to filter out the tools
 - [Airops](https://www.airops.com/) - Task-specific AI Apps that go beyond Chat-GPT—run NLP, generate-data-informed content, draft/fix/optimize SQL queries, and more `#free`
 - [AirOps](https://airops.com/) - Large language model LLM workflows for SEO. `#freemium`
 - [AI Router](https://ai-router.dev) - Hosted OpenAI-compatible API relay with unified multi-model access, personal API keys, and per-key usage visibility. `#freemium`
+- [ai-panel](https://github.com/ai-dashboad/ai-panel) - MIT-licensed, self-hosted AI API gateway and token relay in Go and React, with OpenAI and Anthropic compatibility, upstream key-pool failover, rate limits, and prepaid usage billing. `#opensource` `#free`
 - [AI News MCP](https://ainews.pcfox.cn/api/mcp) - Free remote MCP server with 8 myhot_* tools for AI industry news aggregation and search. `#free` `#mcp`
 - [aiXcoder](https://www.aixcoder.com/) - Chinese deep learning software dev assistant. `#freemium`
 - [API Latency Test](https://apilatencytest.com/) - Free browser workbench to test OpenAI-compatible and Anthropic `/v1` API latency, TTFT, unbuffered SSE streaming, remote MCP servers, and multi-gateway token pricing with zero key storage. `#free` `#opensource` `#api` `#mcp`
