@@ -1101,6 +1101,7 @@ Use these hashtags in search to filter out the tools
 - [Fireflies.ai](https://fireflies.ai/) - High-accuracy transcription in 100 languages. `#free`
 - [iFlytek Meeting](https://meeting.xfyun.cn/) - Secure AI cloud meeting system platform. `#free`
 - [Lansy Desk](https://lansy.ai/desk) - AI meeting notetaker for Mac and Windows that records calls without a bot joining. `#freemium`
+- [Liliphant](https://liliphant.com/) - Joins your meetings and remembers the work across all of them, so you can ask what was decided and who promised what; AI assistants connect through its hosted remote MCP server (https://mcp.liliphant.com/mcp, OAuth sign-in). `#mcp` `#paid`
 - [Meetini](https://meetini.net/) - Meeting and interview assistant for Apple Silicon Macs with local captions, transcripts, meeting notes, and metered AI assistance. `#paid`
 - [Noty.ai](https://noty.ai/) - Converts meeting content into executable tasks. `#free`
 - [Off Grid AI Pro](https://getoffgridai.co/pro/) - Records Google Meet and Zoom calls with no bot joining, then transcribes and summarises them on-device. Closed source. `#paid`
