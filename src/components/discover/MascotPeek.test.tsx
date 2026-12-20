@@ -1,0 +1,43 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { MascotPeek } from './MascotPeek';
+
+vi.mock('./MascotLeaderboard', () => ({ MascotLeaderboard: () => <p>board content</p> }));
+
+beforeEach(() => {
+  vi.mocked(localStorage.getItem).mockReset();
+  HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
+    this.setAttribute('open', '');
+  };
+  HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
+    this.removeAttribute('open');
+    this.dispatchEvent(new Event('close'));
+  };
+});
+afterEach(() => vi.mocked(localStorage.getItem).mockReset());
+
+const setup = () => render(<MemoryRouter><MascotPeek /></MemoryRouter>);
+
+it('peeks with a hint on the first visit and opens the leaderboard sheet when tapped', () => {
+  setup();
+  expect(screen.getByText(/psst/i)).toBeInTheDocument();
+  expect(screen.queryByText('board content')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: /open the top 5 leaderboard/i }));
+  expect(screen.getByRole('dialog')).toHaveAttribute('open');
+  expect(screen.getByText('board content')).toBeInTheDocument();
+  expect(screen.queryByText(/psst/i)).toBeNull();
+});
+
+it('does not show the hint again once the sheet has been opened before', () => {
+  vi.mocked(localStorage.getItem).mockImplementation(key => (key === 'mascot-peek-seen' ? '1' : null));
+  setup();
+  expect(screen.queryByText(/psst/i)).toBeNull();
+});
+
+it('closes the sheet from its close button and unmounts the board', () => {
+  setup();
+  fireEvent.click(screen.getByRole('button', { name: /open the top 5 leaderboard/i }));
+  fireEvent.click(screen.getByRole('button', { name: /close/i }));
+  expect(screen.queryByText('board content')).toBeNull();
+});

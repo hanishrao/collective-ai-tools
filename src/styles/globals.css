@@ -765,3 +765,294 @@
 body[data-theme='dark'] .public-ssr { color: #f3f4f6; background: #111827; }
 body[data-theme='dark'] .public-ssr a { color: #93c5fd; }
 body[data-theme='dark'] .public-ssr .public-cards li { border-color: #374151; }
+
+.ml-figure {
+  position: relative;
+  container-type: inline-size;
+}
+.ml-stack {
+  position: relative;
+  aspect-ratio: 1;
+}
+.ml-layer {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  transition: filter 0.3s ease;
+}
+.ml-figure:hover .ml-layer,
+.ml-figure:hover .ml-sprite {
+  filter: brightness(1.12);
+}
+/* Sprite frames draw the cat larger than the loop canvas. Each pose gets its own box, measured from its amber
+   board border, so the board lands on the loop's board pixels and the list never jumps when the pose swaps. */
+.ml-sprite {
+  position: absolute;
+  left: 4.42%;
+  top: 2.19%;
+  width: 92.18%;
+  aspect-ratio: 942 / 938;
+  background-image: url('/mascot/sprite.webp');
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  visibility: hidden;
+}
+.ml-figure.is-giggle .ml-sprite,
+.ml-figure.is-wave .ml-sprite,
+.ml-figure.is-tilt .ml-sprite {
+  visibility: visible;
+}
+.ml-figure.is-giggle .ml-sprite {
+  left: 4.35%;
+  top: 1.66%;
+  width: 92.54%;
+  background-position: 33.333% 0;
+}
+.ml-figure.is-wave .ml-sprite {
+  top: 2.56%;
+  background-position: 66.666% 0;
+}
+.ml-figure.is-tilt .ml-sprite {
+  left: 4.35%;
+  top: 2.4%;
+  width: 92.54%;
+  background-position: 100% 0;
+}
+.ml-poke {
+  position: absolute;
+  left: 18%;
+  top: 8%;
+  width: 60%;
+  height: 50%;
+  cursor: pointer;
+  border-radius: 40%;
+}
+.ml-poke:focus-visible {
+  outline: 2px solid #ffb020;
+  outline-offset: 2px;
+}
+/* Board interior shared by the intro's last frame, the loop and every sprite pose. */
+.ml-board {
+  position: absolute;
+  left: 26.2%;
+  top: 67.8%;
+  width: 41.6%;
+  height: 20.6%;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 2%;
+  font-size: clamp(8px, 2.8cqw, 14px);
+  line-height: 1;
+}
+.ml-shimmer {
+  display: block;
+  border-radius: 0.5em;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 176 32 / 0.12) 50%, transparent 70%) 0 0 / 250% 100%;
+}
+/* 8-bit speech bubble in the transparent top-right corner of the mascot art: notched pixel corners and a stepped tail. */
+.ml-say {
+  --say-ink: #111827;
+  --say-fill: #ffffff;
+  position: absolute;
+  left: 74%;
+  top: 7%;
+  width: 26%;
+  z-index: 1;
+  padding: 0.55em 0.6em;
+  font: 700 clamp(9px, 2.5cqw, 12px) / 1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--say-ink);
+  background: var(--say-fill);
+  box-shadow: 0 -3px 0 0 var(--say-ink), 0 3px 0 0 var(--say-ink), -3px 0 0 0 var(--say-ink), 3px 0 0 0 var(--say-ink);
+  image-rendering: pixelated;
+}
+.ml-say::before,
+.ml-say::after {
+  content: '';
+  position: absolute;
+  background: var(--say-ink);
+}
+.ml-say::before {
+  left: -9px;
+  bottom: 3px;
+  width: 6px;
+  height: 6px;
+}
+.ml-say::after {
+  left: -15px;
+  bottom: -3px;
+  width: 6px;
+  height: 6px;
+}
+.ml-say:hover,
+.ml-say:focus-visible {
+  --say-fill: #ffb020;
+  outline: none;
+}
+body[data-theme='dark'] .ml-say {
+  --say-ink: #ffb020;
+  --say-fill: #171e42;
+  color: #e8eaf6;
+}
+body[data-theme='dark'] .ml-say:hover,
+body[data-theme='dark'] .ml-say:focus-visible {
+  --say-fill: #2a3468;
+}
+/* Phone entry point: the cat's head sits behind the search box so the box hides its chin. */
+.ml-peek {
+  position: absolute;
+  right: 1.25rem;
+  bottom: calc(100% - 14px);
+  z-index: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.ml-peek-head {
+  display: block;
+  width: 80px;
+  height: auto;
+  image-rendering: pixelated;
+}
+.ml-peek:focus-visible {
+  outline: 2px solid #ffb020;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.ml-peek-hint {
+  left: auto;
+  right: calc(100% + 12px);
+  top: 4px;
+  width: max-content;
+  white-space: nowrap;
+  font-size: 10px;
+}
+.ml-peek-hint::before {
+  left: auto;
+  right: -9px;
+}
+.ml-peek-hint::after {
+  left: auto;
+  right: -15px;
+}
+.ml-sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: #ffffff;
+}
+body[data-theme='dark'] .ml-sheet {
+  background: #0f1430;
+}
+.ml-sheet::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+.ml-sheet-body {
+  position: relative;
+  padding: 2.5rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-sheet[open] {
+    animation: ml-sheet-up 0.25s ease-out;
+  }
+}
+@keyframes ml-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.ml-empty {
+  display: grid;
+  place-items: center;
+  padding: 0 1em;
+  text-align: center;
+  line-height: 1.3;
+  color: #9aa3c7;
+}
+.ml-row {
+  min-height: 0;
+}
+.ml-link {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0 0.45em;
+  border-radius: 0.4em;
+  color: #e8eaf6;
+  background: #171e42cc;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.ml-link:hover,
+.ml-link:focus-visible {
+  background: #232c5e;
+  transform: translateX(3px);
+  outline: none;
+}
+.ml-link:focus-visible {
+  box-shadow: 0 0 0 1px #ffb020;
+}
+.ml-rank {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.3em;
+  background: #2a3468;
+  font-weight: 700;
+}
+.ml-link.is-first .ml-rank {
+  background: #ffb020;
+  color: #111827;
+}
+.ml-link.is-first .ml-name {
+  color: #ffb020;
+}
+.ml-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.ml-tag {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8em;
+  color: #9aa3c7;
+}
+@keyframes ml-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ml-shimmer {
+  to {
+    background-position: -250% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-row {
+    animation: ml-row-in 0.35s ease-out both;
+    animation-delay: calc(var(--i, 0) * 0.16s);
+  }
+  .ml-shimmer {
+    animation: ml-shimmer 1.4s linear infinite;
+  }
+}
+

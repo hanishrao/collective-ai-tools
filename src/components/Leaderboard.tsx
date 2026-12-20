@@ -10,16 +10,10 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { cleanToolDescription, toolPath } from '@/lib/toolDetails';
+import { fetchLeaderboard, LEADERBOARD_ENDPOINT, type RankedTool } from '@/lib/leaderboard';
 import SEO from './SEO';
 import { Button } from './ui/button';
 
-interface RankedTool {
-  _id: string;
-  name: string;
-  description: string;
-  rank: number;
-  categories?: { _id: string; name: string }[];
-}
 type VoteValue = -1 | 0 | 1;
 type VoteMap = Record<string, VoteValue>;
 type Result =
@@ -66,21 +60,14 @@ function Rankings({ onRetry }: { onRetry: () => void }) {
   const sending = useRef(new Set<string>());
   const shownVotes = user ? votes : {};
   const [voteNotice, setVoteNotice] = useState<'signin' | 'error' | null>(null);
-  const initial = usePublicData<{ data: RankedTool[] }>('/api/ai-tools/leaderboard');
+  const initial = usePublicData<{ data: RankedTool[] }>(LEADERBOARD_ENDPOINT);
   const [result, setResult] = useState<Result>(initial ? { state: 'ready', tools: initial.data } : { state: 'loading' });
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch('/api/ai-tools/leaderboard', {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error('Leaderboard unavailable');
-        const body = await response.json();
-        if (body.metric !== 'votes' || !Array.isArray(body.data))
-          throw new Error('Invalid leaderboard');
-        if (!controller.signal.aborted)
-          setResult({ state: 'ready', tools: body.data });
+        const tools = await fetchLeaderboard(controller.signal);
+        if (!controller.signal.aborted) setResult({ state: 'ready', tools });
       } catch {
         if (!controller.signal.aborted) setResult({ state: 'error' });
       }

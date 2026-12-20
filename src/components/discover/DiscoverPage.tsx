@@ -9,6 +9,8 @@ import { Input } from '@/components/ui/input';
 import { DiscoverHero } from './DiscoverHero';
 import { SearchResults } from './SearchResults';
 import { DiscoverBrowse } from './DiscoverBrowse';
+import { MascotLeaderboard } from './MascotLeaderboard';
+import { MascotPeek } from './MascotPeek';
 import { HOME_DESCRIPTION } from '../../../ssr/site-content.mjs';
 import SavedFavorites from '../SavedFavorites';
 
@@ -36,20 +38,23 @@ export default function DiscoverPage() {
         structuredData={homeStructuredData()}
       />
       <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10">
+        <div className="min-w-0">
         <DiscoverHero />
 
-        <div className="mt-6">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-10 lg:mt-6">
+          <div className="max-w-3xl">
             <div className="relative flex w-full max-w-3xl items-center">
+              <MascotPeek />
               <Search aria-hidden="true" className="pointer-events-none absolute left-4 z-10 h-5 w-5 text-gray-400" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search tools, MCP servers, prompts, skills, repos…"
-                className="h-14 rounded-2xl border-black/10 bg-white/85 pl-12 pr-4 text-base text-gray-900 shadow-xs backdrop-blur-xl transition-shadow focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-white/10 dark:bg-white/4 dark:text-white"
+                className="relative z-[1] h-14 rounded-2xl border-black/10 bg-white/85 pl-12 pr-4 text-base text-gray-900 shadow-xs backdrop-blur-xl transition-shadow focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-white/10 dark:bg-white/4 dark:text-white"
               />
             </div>
-            <div className="ml-auto flex items-center gap-2 text-sm">
+            <div className="-mx-4 mt-3 flex items-center gap-x-2 overflow-x-auto whitespace-nowrap px-4 text-sm [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&>*]:shrink-0">
               <Link to='/leaderboard' className='inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 font-medium text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300'><Trophy aria-hidden='true' className='h-3.5 w-3.5' />Leaderboard</Link>
               <button
                 type="button"
@@ -65,22 +70,23 @@ export default function DiscoverPage() {
                 <Heart className={cn("w-3.5 h-3.5", showFavorites && "fill-current")} />
                 Saved
               </button>
+              <div aria-hidden="true" className="mx-1 h-4 w-px bg-gray-300 dark:bg-gray-700" />
+              <span className="text-gray-400 dark:text-gray-500">Popular</span>
+              {POPULAR.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => setQuery(q)}
+                  className="rounded-full px-2.5 py-1 font-medium text-gray-600 transition-colors hover:bg-black/4 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-white/6 dark:hover:text-blue-400"
+                >
+                  {q}
+                </button>
+              ))}
             </div>
           </div>
-
-          <div className="-mx-4 mt-3 flex items-center gap-x-2 overflow-x-auto whitespace-nowrap px-4 text-sm [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&>*]:shrink-0">
-            <span className="text-gray-400 dark:text-gray-500">Popular</span>
-            {POPULAR.map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => setQuery(q)}
-                className="rounded-full px-2.5 py-1 font-medium text-gray-600 transition-colors hover:bg-black/4 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-white/6 dark:hover:text-blue-400"
-              >
-                {q}
-              </button>
-            ))}
-          </div>
+        </div>
+        </div>
+        <MascotLeaderboard />
         </div>
 
         <div className="mt-6">
