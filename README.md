@@ -321,6 +321,7 @@ Use these hashtags in search to filter out the tools
 - [Heroguide](https://www.heroguide.ai/) - Craft your unique brand message effortlessly with the Heroguide. `#free`
 - [Jasper AI](https://www.jasper.ai/) - AI content creation platform for marketing copy, blogs, and more. `#paid`
 - [Notion AI](https://www.notion.so/product/ai) - AI writing assistant integrated into Notion workspace. `#freemium`
+- [Offhand MCP](https://offhandapp.com/) - Free MCP server that lets AI agents work together like a team, so Meta Muse, ChatGPT, Claude, Gemini, Grok Bot, Cursor and Codex can hand tasks to each other from their existing chats. `#free` `#mcp`
 - [SmartBird](https://smartbird.ai/) - SmartBird: Your AI Assistant for Effortless Communication `#paid`
 - [Writesonic](https://writesonic.com/) - AI writing assistant for blogs, ads, and marketing content. `#freemium`
 - [ListingAI](https://lijustin655.github.io/f1-listingai/) - AI listing generator for Amazon & TikTok Shop sellers - title, bullets, and description in 30 seconds. `#free`
