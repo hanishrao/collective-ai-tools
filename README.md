@@ -1482,6 +1482,7 @@ Use these hashtags in search to filter out the tools
 - [Chuttamalle Dance AI](https://trychuttamalle.app/) - Authorized portrait to ~15s generative dance clip; packs from $8.88. `#paid`
 - [Cling AI](https://cling-ai.com/photo-to-video) - Browser-based creative studio for AI photo-to-video animation, virtual outfit try-on, and stylized image generation. `#freemium`
 - [Clipfly](https://www.clipfly.com/) - Integrated video generation and enhancement. `#freemium`
+- [ClipReap](https://freeaiclipper.com/) - Browser-based free AI video clipper that turns long YouTube, Twitch, and podcast videos into captioned 9:16 vertical clips with full-frame layouts (no sign-up needed for 1 video/day up to 15 min; one-time packs from $4.99). `#freemium` `#video`
 - [ClipX AI](https://clipx.io/tools/ai-video-clipper) - Turns long videos and streams into short vertical clips with captions. First export free. `#freemium`
 - [Conch Video](https://hailuo.ai/) - MiniMax realistic video effects assistant. `#free`
 - [coralineai](https://coralineai.run/) - One selfie to ~10s button-eyes doll reveal; packs from $8.88. `#paid`
