@@ -424,6 +424,7 @@ Use these hashtags in search to filter out the tools
 - [EdrawMax AI](https://www.edrawsoft.com/edraw-max/) - One-stop graphical chart and office assistant. `#free`
 - [Feathery](https://ai.feathery.io/) - Users can design forms in seconds without coding or design skills. `#freemium`
 - [Figma AI](https://www.figma.com/) - AI-powered design tool with smart features for UI/UX design. `#freemium`
+- [ForgeGUI](https://forgegui.co/) - AI game asset studio for generating game thumbnails, GUI/HUD designs, icons and avatars. `#freemium` `#design`
 - [Free Canvas](https://canvas.baidu.com/) - Baidu's free-flowing creative design platform. `#free`
 - [Galileo AI](https://www.usegalileo.ai/explore) -Galileo AI is a UI generation platform for easy and fast design ideation.Generative AI for user interface design, empowering you to design beyond imagination with speed . `#freemium`
 - [GitMind](https://gitmind.com/) - Brainstorming and architecture diagram creation. `#free`
