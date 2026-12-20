@@ -205,7 +205,7 @@ export async function loadPublicPage(path, getJson) {
         path,
         'Discover AI Tools, MCP Servers, Prompts & Skills | Collective AI Tools',
         HOME_DESCRIPTION,
-        '<h1>Discover what’s actually worth using</h1><p>Search across curated tools, MCP servers, prompts, skills, and trending repos, one query, every corner of the ecosystem.</p>' +
+        '<h1>Discover AI tools actually worth using</h1><p>Tools, MCP servers, prompts, skills and trending repos in one search.</p>' +
           heading(
             'Tools',
             cards(array(tools.data), toolLink) +
