@@ -76,6 +76,7 @@ jspm_packages/
 public/*
 !public/robots.txt
 !public/sitemap-pages.xml
+!public/mascot/
 
 # Storybook build outputs
 .out
