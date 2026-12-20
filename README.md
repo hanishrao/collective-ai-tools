@@ -16,6 +16,8 @@ We're thrilled to invite you to this our open-source community dedicated in crea
 
 [![Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=419835&theme=light)](https://www.producthunt.com/posts/ai-collective-tools)
 
+**Star the repo if you find it useful.** Stars help collectiveai.tools reach more developers, which means every tool you add gets seen by more people.
+
 ## Pricing
 
 Use these hashtags in search to filter out the tools

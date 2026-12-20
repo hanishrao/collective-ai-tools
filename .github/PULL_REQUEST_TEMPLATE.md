@@ -28,5 +28,6 @@ appear on the site, since it waits on review and then a sync to the live databas
 - [ ] My code follows the style guidelines of this project
 - [ ] I have performed a self-review of my own code
 - [ ] I have commented my code, particularly in hard-to-understand areas
+- [ ] I have starred the repo (optional, but it helps the tools you add reach more people)
 
 By submitting this pull request, you confirm that you have read and agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Contributing Guidelines](CONTRIBUTING.md) of the Collective AI Tools project.
