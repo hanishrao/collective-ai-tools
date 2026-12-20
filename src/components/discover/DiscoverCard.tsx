@@ -67,45 +67,39 @@ export function DiscoverCard({ item, style, showType = true }: { item: DiscoverI
         >
           {monogram(item.title)}
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 pr-7">
           {showType && (
             <span className={cn('mb-1 inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset', accent.chip)}>
               {item.type}
             </span>
           )}
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="flex min-w-0 items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white leading-tight">
-              {link}
-              {item.verified && (
-                <span className={cn('inline-flex shrink-0 items-center', VERIFIED_COLOR)} title="Verified">
-                  <BadgeCheck aria-hidden="true" className="h-4 w-4" />
-                  <span className="sr-only">Verified</span>
-                </span>
-              )}
-            </h3>
-            <div className="flex shrink-0 items-center gap-1.5">
-              {item.meta && (
-                <span className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-[11px] font-medium text-gray-600 dark:text-gray-300 ring-1 ring-inset ring-gray-200 dark:ring-gray-700">
-                  {item.meta}
-                </span>
-              )}
-              <button
-                disabled={!canSave}
-                onClick={handleFavoriteClick}
-                className={cn(
-                  "relative z-10 p-1.5 rounded-full transition-all duration-200 focus:outline-hidden",
-                  favorited 
-                    ? "bg-yellow-100 text-yellow-500 dark:bg-yellow-900/30" 
-                    : "text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-500"
-                )}
-                aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
-              >
-                <Heart className={cn("w-4 h-4", favorited && "fill-current")} />
-              </button>
-            </div>
-          </div>
+          <h3 className="flex min-w-0 items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white leading-tight">
+            {link}
+            {item.verified && (
+              <span className={cn('inline-flex shrink-0 items-center', VERIFIED_COLOR)} title="Verified">
+                <BadgeCheck aria-hidden="true" className="h-4 w-4" />
+                <span className="sr-only">Verified</span>
+              </span>
+            )}
+          </h3>
+          {item.meta && (
+            <p className="mt-1 truncate text-xs font-medium text-gray-500 dark:text-gray-400">{item.meta}</p>
+          )}
         </div>
       </div>
+      <button
+        disabled={!canSave}
+        onClick={handleFavoriteClick}
+        className={cn(
+          'absolute right-3 top-3 z-10 p-1.5 rounded-full transition-all duration-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500',
+          favorited
+            ? 'bg-yellow-100 text-yellow-500 dark:bg-yellow-900/30'
+            : 'text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-500'
+        )}
+        aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
+      >
+        <Heart className={cn('w-4 h-4', favorited && 'fill-current')} />
+      </button>
       <p className="line-clamp-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400 mt-1">
         {item.subtitle}
       </p>
