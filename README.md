@@ -1094,6 +1094,7 @@ Use these hashtags in search to filter out the tools
 - [Noty.ai](https://noty.ai/) - Converts meeting content into executable tasks. `#free`
 - [Off Grid AI Pro](https://getoffgridai.co/pro/) - Records Google Meet and Zoom calls with no bot joining, then transcribes and summarises them on-device. Closed source. `#paid`
 - [Otter.ai](https://otter.ai/) - joins calls to automatically record/summarize. `#freemium`
+- [ReMynd](https://remyndai.com/) - macOS desktop app that gives your computer local photographic memory for you and your AI agents, with local transcription and MCP support. `#freemium`
 - [Tencent Meeting AI](https://www.tencent.com/) - Real-time meeting organization and summaries. `#free`
 - [Tingnao AI](https://tingnao.ai/) - Professional intelligent recording assistant. `#paid`
 - [Tongyi Tingwu](https://tingwu.aliyun.com/) - Alibaba Cloud office assistant for audio/video. `#free`
