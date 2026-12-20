@@ -474,6 +474,7 @@ Use these hashtags in search to filter out the tools
 - [Apidly](https://apidly.com/) - AI developer platform to build, deploy and serve AI, with a REST API, CLI and SDKs. `#paid` `#api`
 - [Archcore](https://github.com/archcore-ai/archcore) - Git-native context engineering and spec-driven development for AI coding agents. `#free` `#opensource`
 - [AskCodi](https://www.askcodi.com/) - Code generation and refactoring assistant. `#free`
+- [Atlara](https://atlara.ai/) - Local-first, OpenAI-compatible AI API: the desktop app runs open models on your own computer, and the same API serves open models plus Claude, GPT and Gemini in the cloud on one prepaid key. `#paid` `#api` `#llm`
 - [Atlas Cloud](https://www.atlascloud.ai) - AI API gateway with one API key for LLM, image, video and audio models, including an OpenAI-compatible chat completions endpoint. `#paid` `#api` `#llm`
 - [Augment Code](https://augmentcode.com/) - Industry-leading context engine for developers. `#paid`
 - [BeatAPI](https://beatapi.io/) - Provides REST and hosted MCP access to language models, image and video generation, web search, and social and SEO data. `#paid` `#api`
