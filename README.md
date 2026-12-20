@@ -881,6 +881,7 @@ Use these hashtags in search to filter out the tools
 - [Zhide Resume](https://zhideresume.com/) - Analyzes JDs to generate matching resumes. `#free`
 - [Zhitutu Resume](https://zhitutu.com/) - Professional Chinese and English templates. `#free`
 - [AI Dev Jobs](https://aidevboard.com/) - AI/ML engineering job board with 8,400+ active listings from 580 ATS sources. Free REST API + MCP server. `#free`
+- [AI Training Pay](https://www.aitrainingpay.com/) - Open AI training and data annotation jobs from 16 platforms with each role's hourly pay, plus a scam check, free API and MCP server. `#free` `#mcp`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
