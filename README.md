@@ -559,6 +559,7 @@ Use these hashtags in search to filter out the tools
 - [HopBase](https://hop-base.com/) - AI API gateway with one base URL for Claude, GPT, Gemini, DeepSeek and Qwen text models plus image and video models such as Seedream, Seedance and Kling, compatible with OpenAI, Anthropic and Gemini endpoints. `#paid` `#api` `#llm`
 - [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) - Developer-alpha Rust knowledge store with encrypted, append-only records and an MCP server for agent access through scoped, expiring grants. `#free` `#opensource`
 - [iAgent](https://ai.iagent.dev/) - Connects Codex and Claude Code to a metered API gateway with per-request usage and cost reports. `#paid` `#api` `#llm`
+- [Imagera Code](https://imagera.ai/code) - Terminal AI coding agent with Claude, GPT, Gemini and hundreds more models on one plan. `#paid`
 - [Imgcook](https://www.imgcook.com/) - Taobao design-to-code intelligent tool. `#free`
 - [Inola](https://inola.ai/) - One API for decisions, answers, and security: routine decisions for a fraction of a cent, answers backed by source quotes, and a check that stops prompt injections before your AI reads them. Permanent free plan, no card. `#free` `#api`
 - [JamGPT](https://jam.dev/) - Automated error reporting and fixing assistant. `#free`
@@ -1555,6 +1556,7 @@ Use these hashtags in search to filter out the tools
 - [Hug In Heaven AI](https://huginheaven.cc/) - Two photos to ~12-15s stairway reunion memorial short (18+); packs from $8.88. `#paid`
 - [HyperFrames Studio](https://hyperframes.studio/) - AI video editor from HeyGen: add your footage or describe a video, and it adds captions, cuts by editing the transcript, removes silences and builds titles and motion graphics, then exports MP4. `#freemium` `#video`
 - [iArt](https://www.iart.ai/) - Creates motion graphics videos from a text prompt, refined through chat edits, for logo animations, kinetic typography and explainers. `#freemium`
+- [Imagera](https://imagera.ai/) - AI studio for video, images, voice and music; Character IDs keep one face or product consistent across shots. `#paid`
 - [i2v.ai](https://i2v.ai) - Image and video generation API for developers: one endpoint and one key covering 12 image models and 16 video models, with a USD quote returned before each paid task and an optional per-task spending cap. `#paid` `#api`
 - [Invideo](https://invideo.io/) - InVideo simplifies video creation with ready-made templates. `#freemium`
 - [Invideo AI](https://invideo.io/) - Transforms ideas into shareable videos (no skills). `#free`
