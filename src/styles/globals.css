@@ -804,21 +804,29 @@ body[data-theme='dark'] .public-ssr .public-cards li { border-color: #374151; }
 .ml-figure.is-tilt .ml-sprite {
   visibility: visible;
 }
+/* Pose frames redraw the board slightly differently, so during a pose the board area keeps the loop's own
+   board pixels: base layers are clipped to the board and each pose frame has the board cut out. */
+.ml-figure:is(.is-giggle, .is-wave, .is-tilt) .ml-layer {
+  clip-path: inset(61.64% 29.54% 9.54% 22.36%);
+}
 .ml-figure.is-giggle .ml-sprite {
   left: 4.35%;
   top: 1.66%;
   width: 92.54%;
   background-position: 33.333% 0;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 65.08%, 71.44% 65.08%, 71.44% 96.34%, 19.46% 96.34%, 19.46% 65.08%);
 }
 .ml-figure.is-wave .ml-sprite {
   top: 2.56%;
   background-position: 66.666% 0;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 64.35%, 71.64% 64.35%, 71.64% 95.74%, 19.46% 95.74%, 19.46% 64.35%);
 }
 .ml-figure.is-tilt .ml-sprite {
   left: 4.35%;
   top: 2.4%;
   width: 92.54%;
   background-position: 100% 0;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 64.27%, 71.44% 64.27%, 71.44% 95.54%, 19.46% 95.54%, 19.46% 64.27%);
 }
 .ml-poke {
   position: absolute;

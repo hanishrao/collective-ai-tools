@@ -116,7 +116,7 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
             alt="Collective AI cat mascot holding the leaderboard"
             width={420}
             height={420}
-            className={cn('ml-layer', (animationShown || pose) && 'invisible')}
+            className={cn('ml-layer', animationShown && 'invisible')}
           />
           {animatedSrc && (
             <img
@@ -128,7 +128,7 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
               height={420}
               onLoad={handleAnimationLoad}
               onError={() => setPhase('still')}
-              className={cn('ml-layer absolute inset-0', (!animationShown || pose) && 'invisible')}
+              className={cn('ml-layer absolute inset-0', !animationShown && 'invisible')}
             />
           )}
           <div aria-hidden="true" className="ml-sprite" />
