@@ -96,6 +96,7 @@ Use these hashtags in search to filter out the tools
 - [3DFY](https://3dfy.ai/) - Generate high-quality 3D models, automatically, in certain object categories using text-prompts. `#paid`
 - [Alpha3D](https://www.alpha3d.io/) - Alpha3D is a revolutionary generative AI-powered platform that transforms 2D images into high-quality 3D assets at scale. `#paid`
 - [BlenderAPI](https://blenderapi.com/mcp) - Hosted remote MCP server (`https://blenderapi.com/mcp`, Streamable HTTP) that lets AI coding agents preflight, quote and render Blender .blend files with Cycles on NVIDIA GPUs, with free quotes, a hard spend cap on every render and SHA-256 verified PNG or ZIP output. `#paid` `#mcp`
+- [CarveRelief](https://carverelief.com/image-to-stl) - Convert a photo or drawing into a flat-backed relief STL for CNC carving or 3D printing. `#freemium`
 - [GET3D-Nvidia](https://nv-tlabs.github.io/GET3D/) - Generative 3D Textured Shapes from Images. `#free`
 - [Heroify](https://www.heroify.lol/) - Generate high-quality 3D graphics for landing pages. `#paid`
 - [Luphra](https://www.luphra.com/) - Prompt-to-matter: AI that turns prompts and sketches into editable 3D and physical products. `#freemium`
