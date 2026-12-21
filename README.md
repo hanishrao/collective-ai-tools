@@ -900,7 +900,7 @@ Use these hashtags in search to filter out the tools
 
 - [Cortexa](https://cortexanote.com/en/scribe/) - AI medical scribe that generates reviewable clinical notes, with a free tier for unlimited transcription and an optional clip-on recorder. `#freemium`
 - [Enlitic](https://enlitic.com/) - an AI-driven application that lets you transform big data into relevant insights that can help you make more accurate, strategic, and timely decisions. `#paid`
-- [Health Vietnam](https://healthvietnam.com/en/ai-agent) - Open multilingual evidence-based health reference featuring 16 browser-private clinical calculators, 5 installable AI agent skills, and a zero-auth Remote MCP server. `#free` `#mcp` `#opensource`
+- [Health Vietnam](https://healthvietnam.com/en/ai-agent) - Open multilingual evidence-based health reference featuring 60 browser-private clinical calculators, 52 interactive health quizzes, 5 installable AI agent skills, and a zero-auth Remote MCP server. `#free` `#mcp` `#opensource`
 - [MIRI](https://www.miri.health/) - Comprehensive Wellness Platform That Puts Experts in Your Pocket 24/7 `#free`
 - [Telo](https://telo.ferryman.app/) - iPhone and Apple Watch health dashboard with optional read-only MCP access for authorized questions about synced sleep, activity, readiness scores, and health logs. `#freemium` `#mcp`
 - [Viz.AI](https://www.viz.ai/) - Offers a wide range of features to help healthcare professionals run their operations more efficiently and accurately. `#paid`
