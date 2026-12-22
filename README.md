@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/assets/mascot.svg" alt="collectiveai.tools mascot" width="220">
+</p>
+
 # collectiveai.tools
 
 > Explore a curated selection of AI tools and resources.
