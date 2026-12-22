@@ -112,6 +112,7 @@ Use these hashtags in search to filter out the tools
 - [Omnia](https://www.theomnia.io/) - Create 3D models based on text prompts or uploaded images. `#paid`
 - [Pixela AI](https://pixela.ai/) - AI-generated game textures. Share yours with the community! `#free`
 - [Pool Planner AI](https://poolplannerai.com/) - Visualize Your Dream Pool Design `#paid`
+- [Seele AI](https://www.seeles.ai/3d-generator) - Turn a reference image or text description into a 3D game asset and edit its shape and materials. `#freemium` `#3d`
 - [Spyne](https://www.spyne.ai/) - Spyne is helping used-car dealerships and marketplaces create engaging VDPs with 360° views and images that sell better. `#paid`
 - [StudioGPT by Latent Labs](https://www.latentlabs.art/) - Reimagine Your Visual Designs with AI-Powered Creativity. `#paid`
 - [Tafi Avatar](https://www.maketafi.com/ai) - Text-to-3D Character Engine. `#paid`
