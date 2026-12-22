@@ -874,6 +874,7 @@ Use these hashtags in search to filter out the tools
 - [RespawnStack](https://respawnstack.com/) - Directory of AI tools for game developers. `#free`
 - [Scenario](https://www.scenario.com/) - AI-powered game asset generation trained on your own art style for consistent characters, items, and environments. `#freemium`
 - [SpriteAI.io](https://spriteai.io) - Creates animated 2D sprites, tilesets and game UI art with permanent commercial rights on the free plan, private projects by default and native Godot, Unity and Aseprite exports. `#freemium` `#gaming`
+- [SpriteSheetGen](https://spritesheetgen.com/) - AI 2D sprite sheet generator for Godot, Unity, and Phaser with transparent PNG, JSON, and Godot SpriteFrames export, free browser GIF/video converters, and an open-source MCP server. `#freemium` `#gaming`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
