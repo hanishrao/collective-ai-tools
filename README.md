@@ -1740,6 +1740,7 @@ Use these hashtags in search to filter out the tools
 - [Plot Factory](https://plotfactory.com/) - An online collaborative story planner that lets writers plan, organize, and write stories & fictional universes. `#paid`
 - [ProWritingAid](https://prowritingaid.com/) - Grammar, style, and fiction writing checker. 96 `#free`
 - [Qianbi AI Thesis](https://qianbi.com/) - Large text production with real data/documents. 118 `#paid`
+- [Quarry](https://thestoryshack.com/writer/ai-assisted-writing/) - Check a scene against linked character notes with an AI assistant you connect via MCP. `#freemium` `#writing`
 - [QuickWrite](https://quickwrite.ai/) - Adaptable original marketing copywriting. 138 `#paid`
 - [QuillBot](https://quillbot.com/) - An AI writing assistance, paraphrasing tool, Plagiarism Checker, Citation generator `#free`
 - [ReadPo](https://readpo.com/) - WeChat and blog creation hub for creators. 98 `#free`
