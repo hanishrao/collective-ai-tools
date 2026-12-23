@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
   BATCH_SIZE,
+  REQUEST_TIMEOUT_MS,
   chunkItems,
   syncReadme,
   toSyncPayloadItem,
@@ -38,8 +39,12 @@ describe('chunkItems', () => {
   it('splits into batches of at most BATCH_SIZE', () => {
     const items = Array.from({ length: 1327 }, (_, i) => i);
     const batches = chunkItems(items);
-    expect(BATCH_SIZE).toBe(400);
-    expect(batches.map(b => b.length)).toEqual([400, 400, 400, 127]);
+    expect(BATCH_SIZE).toBe(100);
+    expect(REQUEST_TIMEOUT_MS).toBe(120_000);
+    expect(batches.map(b => b.length)).toEqual([
+      ...Array(13).fill(100),
+      27,
+    ]);
     expect(batches.flat()).toEqual(items);
   });
 
@@ -103,13 +108,13 @@ describe('syncReadme chunking', () => {
     const fetchImpl = vi
       .fn()
       .mockResolvedValueOnce(
-        jsonResponse({ created: 400, updated: 0, unchanged: 0, warnings: [] })
+        jsonResponse({ created: 100, updated: 0, unchanged: 0, warnings: [] })
       )
       .mockResolvedValueOnce(
         jsonResponse({
           created: 10,
           updated: 5,
-          unchanged: 385,
+          unchanged: 85,
           warnings: ['one warning'],
         })
       )
@@ -117,20 +122,20 @@ describe('syncReadme chunking', () => {
         jsonResponse({ created: 0, updated: 0, unchanged: 50, warnings: 2 })
       );
 
-    const result = await syncReadme(baseEnv(readmeWithTools(850)), fetchImpl);
+    const result = await syncReadme(baseEnv(readmeWithTools(250)), fetchImpl);
 
     expect(fetchImpl).toHaveBeenCalledTimes(3);
     const payloads = fetchImpl.mock.calls.map(([, init]) =>
       JSON.parse(init.body)
     );
-    expect(payloads.map(p => p.items.length)).toEqual([400, 400, 50]);
+    expect(payloads.map(p => p.items.length)).toEqual([100, 100, 50]);
     expect(payloads.every(p => p.dryRun === false)).toBe(true);
     expect(result).toMatchObject({
-      items: 850,
+      items: 250,
       batches: 3,
-      created: 410,
+      created: 110,
       updated: 5,
-      unchanged: 435,
+      unchanged: 135,
       warnings: 3,
       skipped: false,
     });
@@ -141,7 +146,7 @@ describe('syncReadme chunking', () => {
       .fn()
       .mockResolvedValue(jsonResponse({ created: 0, updated: 0, unchanged: 0 }));
     await syncReadme(
-      { ...baseEnv(readmeWithTools(450)), SYNC_DRY_RUN: 'true' },
+      { ...baseEnv(readmeWithTools(150)), SYNC_DRY_RUN: 'true' },
       fetchImpl
     );
     const payloads = fetchImpl.mock.calls.map(([, init]) =>
@@ -154,13 +159,23 @@ describe('syncReadme chunking', () => {
   it('fails clearly naming the batch and does not continue', async () => {
     const fetchImpl = vi
       .fn()
-      .mockResolvedValueOnce(jsonResponse({ created: 400 }))
+      .mockResolvedValueOnce(jsonResponse({ created: 100 }))
       .mockResolvedValueOnce(jsonResponse({ error: 'boom' }, 500));
 
     await expect(
-      syncReadme(baseEnv(readmeWithTools(850)), fetchImpl)
+      syncReadme(baseEnv(readmeWithTools(250)), fetchImpl)
     ).rejects.toThrow(/HTTP 500 on batch 2\/3/);
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it('names the batch and hints on timeout', async () => {
+    const timeoutError = new Error('The operation was aborted due to timeout');
+    timeoutError.name = 'TimeoutError';
+    const fetchImpl = vi.fn().mockRejectedValue(timeoutError);
+    await expect(
+      syncReadme(baseEnv(readmeWithTools(150)), fetchImpl)
+    ).rejects.toThrow(/batch 1\/2.*timed out after 120s.*idempotent/s);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
   it('never logs the secret, even in error bodies', async () => {
