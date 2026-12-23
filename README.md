@@ -1236,6 +1236,7 @@ Use these hashtags in search to filter out the tools
 - [Kapi PPT](https://kapip.com/) - Reshapes the PPT design and generation workflow. `#free`
 - [Meitu AI PPT](https://ppt.meitu.com/) - Intelligent design and high-speed production. `#free`
 - [MindShow](https://www.mindshow.fun/) - Eliminates manual typesetting and design effort. `#paid`
+- [Pagora](https://trypagora.com/) - Turns PDFs, Word docs, summary spreadsheets, meeting notes, and rough PPTX drafts into slide decks for live browser presenting or editable PowerPoint export. `#freemium`
 - [Powerpresent AI](https://powerpresent.ai/) - Prompt-based professional slide creation. `#paid`
 - [Presentations.AI](https://presentations.ai/) - Saves draft time and ensures brand sync. `#free`
 - [Qingyan PPT](https://chatglm.cn/) - Intelligent PPT generator (Zhipu & AiPPT). `#free`
