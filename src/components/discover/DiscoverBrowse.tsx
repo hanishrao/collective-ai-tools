@@ -101,7 +101,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
 
   return (
     <section aria-labelledby="discover-feed-title">
-      <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300">Separate collections, no repeats</p>
           <h2 id="discover-feed-title" className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -117,7 +117,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
               aria-selected={sort === tab.key}
               onClick={() => setSort(tab.key)}
               className={cn(
-                'rounded-md px-4 py-2 text-sm font-bold transition-colors',
+                'rounded-md px-4 py-1.5 text-sm font-bold transition-colors',
                 sort === tab.key ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950' : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50',
               )}
             >
@@ -127,7 +127,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
         </div>
       </div>
 
-      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+      <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
         {FILTERS.map((item) => {
           const active = filter === item.key;
           const count = totals[item.key] ?? 0;
