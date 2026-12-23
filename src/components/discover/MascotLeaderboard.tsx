@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { Trophy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toolPath } from '@/lib/toolDetails';
 import { usePublicData } from '@/context/PublicDataContext';
@@ -8,7 +9,7 @@ import { fetchLeaderboard, LEADERBOARD_ENDPOINT, type RankedTool } from '@/lib/l
 type Result = { state: 'loading' } | { state: 'error' } | { state: 'ready'; tools: RankedTool[] };
 type Look = 'center' | 'left' | 'right';
 
-const POSTER = '/mascot/poster.webp';
+const CAT = '/mascot/cat.svg';
 const TOP_COUNT = 5;
 const BLINK_EVERY_MS = 4200;
 const LOOK_EVERY_MS = 3400;
@@ -20,10 +21,10 @@ function reducedMotion() {
 }
 
 /**
- * Calm mascot: no giggling, no shaking — ever. The cat, black board and
- * listing data are perfectly still. Only the eyes move (blink + look
- * left/right), the tail tip wags, and the cat says "Hi!" on load,
- * hover and poke.
+ * Calm mascot, no board: the cat sits on its own (eyes blink/look,
+ * tail tip wags, "Hi!" on load/hover/poke — no giggling, no shaking)
+ * and the live top 5 lives in a clean, separate leaderboard card
+ * below it. Nothing is held, nothing overlays the cat.
  */
 export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
   const initial = usePublicData<{ data: RankedTool[] }>(LEADERBOARD_ENDPOINT);
@@ -76,58 +77,68 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
   const top = result.state === 'ready' ? result.tools.slice(0, TOP_COUNT) : [];
 
   return (
-    <section aria-labelledby={inSheet ? undefined : 'mascot-leaderboard-title'} className={cn('ml w-full', inSheet ? 'mx-auto max-w-[360px]' : 'hidden lg:-mt-12 lg:-mb-8 lg:block')}>
-      <h2 id={inSheet ? undefined : 'mascot-leaderboard-title'} className="sr-only">Top voted tools</h2>
+    <section aria-labelledby={inSheet ? undefined : 'mascot-leaderboard-title'} className={cn('ml w-full', inSheet ? 'mx-auto max-w-[360px]' : 'hidden lg:block')}>
       <div className={cn('ml-figure', blinking && 'is-blink', `is-look-${look}`)}>
         <div aria-hidden="true" className="ml-backdrop" />
-        {/* Perfectly still unit: cat, black board and top-5 data never
-            transform. Only the eye band and tail tip overlays move. */}
-        <div className="ml-unit">
-          <div className="ml-stack">
-            <img
-              src={POSTER}
-              alt="Collective AI cat mascot holding the leaderboard"
-              width={420}
-              height={420}
-              className="ml-layer"
-            />
-            <div aria-hidden="true" className="ml-tail" />
-            <div aria-hidden="true" className="ml-eyes-look" />
-            <div aria-hidden="true" className="ml-eyes" />
-            <button
-              type="button"
-              aria-label="Say hi to the mascot"
-              onClick={sayHi}
-              onMouseEnter={sayHi}
-              className="ml-poke"
-            />
-            {result.state === 'loading' && (
-              <div className="ml-board ml-shimmer" role="status" aria-label="Loading top tools">
-                <p className="ml-empty">Loading top tools…</p>
-              </div>
-            )}
-            {result.state !== 'loading' && top.length === 0 && (
-              <p className="ml-board ml-empty">Leaderboard is napping, check back soon.</p>
-            )}
-            {top.length > 0 && (
-              <ol className="ml-board">
-                {top.map((tool, index) => (
-                  <li key={tool._id} className="ml-row" style={{ '--i': index } as CSSProperties}>
-                    <Link to={toolPath(tool._id)} className={cn('ml-link', index === 0 && 'is-first')}>
-                      <span aria-hidden="true" className="ml-rank">{index + 1}</span>
-                      <span className="ml-name">{tool.name}</span>
-                      {tool.categories?.[0]?.name && <span className="ml-tag">{tool.categories[0].name}</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
+        <div className="ml-stack">
+          <img
+            src={CAT}
+            alt="Collective AI cat mascot"
+            width={477}
+            height={480}
+            className="ml-layer"
+          />
+          <div aria-hidden="true" className="ml-tail" />
+          <div aria-hidden="true" className="ml-eyes-look" />
+          <div aria-hidden="true" className="ml-eyelid ml-eyelid-left" />
+          <div aria-hidden="true" className="ml-eyelid ml-eyelid-right" />
+          <button
+            type="button"
+            aria-label="Say hi to the mascot"
+            onClick={sayHi}
+            onMouseEnter={sayHi}
+            className="ml-poke"
+          />
         </div>
         {hi && (
           <Link to="/leaderboard" className="ml-say ml-hi">
             Hi! <span aria-hidden="true">→</span>
           </Link>
+        )}
+      </div>
+
+      <div className="ml-card">
+        <div className="ml-card-head">
+          <h2 id={inSheet ? undefined : 'mascot-leaderboard-title'} className="ml-card-title">
+            <Trophy aria-hidden="true" className="h-4 w-4 text-amber-500" />
+            Top voted tools
+          </h2>
+        </div>
+        {result.state === 'loading' && (
+          <div className="ml-shimmer" role="status" aria-label="Loading top tools">
+            <p className="ml-empty">Loading top tools…</p>
+          </div>
+        )}
+        {result.state !== 'loading' && top.length === 0 && (
+          <p className="ml-empty">Leaderboard is napping, check back soon.</p>
+        )}
+        {top.length > 0 && (
+          <>
+          <ol className="ml-list">
+            {top.map((tool, index) => (
+              <li key={tool._id} className="ml-row" style={{ '--i': index } as CSSProperties}>
+                <Link to={toolPath(tool._id)} className={cn('ml-link', index === 0 && 'is-first')}>
+                  <span aria-hidden="true" className="ml-rank">{index + 1}</span>
+                  <span className="ml-name">{tool.name}</span>
+                  {tool.categories?.[0]?.name && <span className="ml-tag">{tool.categories[0].name}</span>}
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <Link to="/leaderboard" className="ml-card-more">
+            See full leaderboard <span aria-hidden="true">→</span>
+          </Link>
+          </>
         )}
       </div>
     </section>

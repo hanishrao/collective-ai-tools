@@ -23,6 +23,7 @@ const precacheUrls = [
     '/favicon.svg',
     '/icons/cat-any.svg',
     '/icons/cat-maskable.svg',
+    '/mascot/cat.svg',
     '/mascot/poster.webp',
     '/mascot/sprite.webp',
   ]),

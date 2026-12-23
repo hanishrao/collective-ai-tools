@@ -27,25 +27,28 @@ it('shows the top five from the leaderboard as an ordered list of tool links', a
   expect(screen.getAllByRole('listitem')).toHaveLength(5);
   expect(screen.queryByRole('link', { name: /Six/ })).toBeNull();
   expect(screen.getByText('Cat0')).toBeInTheDocument();
-  expect(screen.getByAltText(/cat mascot holding the leaderboard/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/cat mascot/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/cat mascot/i)).toHaveAttribute('src', '/mascot/cat.svg');
   expect(screen.getByRole('link', { name: /hi/i })).toHaveAttribute('href', '/leaderboard');
 });
 
-it('keeps cat, board and data in one still unit so they cannot desync', async () => {
+it('cat holds no board: top 5 is a separate card, nothing overlays the cat', async () => {
   respond({ metric: 'votes', data: ranked });
   const { container } = setup();
   await screen.findByRole('link', { name: /One/ });
-  const unit = container.querySelector('.ml-unit');
-  expect(unit).not.toBeNull();
-  // Board data and cat image share the perfectly still unit; only the
-  // eye band and tail tip overlays move.
-  expect(unit?.contains(screen.getByRole('list'))).toBe(true);
-  expect(unit?.contains(screen.getByAltText(/cat mascot holding the leaderboard/i))).toBe(true);
-  expect(unit?.querySelector('.ml-eyes-look')).not.toBeNull();
-  expect(unit?.querySelector('.ml-tail')).not.toBeNull();
+  expect(container.querySelector('.ml-board')).toBeNull();
+  expect(container.querySelector('.ml-unit')).toBeNull();
+  const card = container.querySelector('.ml-card');
+  const figure = container.querySelector('.ml-figure');
+  expect(card?.contains(screen.getByRole('list'))).toBe(true);
+  expect(card?.contains(screen.getByAltText(/cat mascot/i))).toBe(false);
+  expect(figure?.contains(screen.getByRole('list'))).toBe(false);
+  expect(figure?.querySelector('.ml-eyes-look')).not.toBeNull();
+  expect(figure?.querySelector('.ml-tail')).not.toBeNull();
+  expect(screen.getByRole('heading', { name: /top voted tools/i })).toBeInTheDocument();
 });
 
-it('shows a napping note on the board when the leaderboard cannot load', async () => {
+it('shows a napping note in the card when the leaderboard cannot load', async () => {
   respond(null, false);
   setup();
   expect(await screen.findByText(/leaderboard is napping/i)).toBeInTheDocument();

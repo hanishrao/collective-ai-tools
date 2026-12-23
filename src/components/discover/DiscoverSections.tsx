@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { DiscoverCard } from './DiscoverCard';
-import { adaptHuggingFace, adaptTool } from './sources';
+import { adaptTool } from './sources';
 import type { DiscoverItem } from './types';
-import { fetchHuggingFaceTrending } from '@/lib/huggingFaceTrending';
 import { fetchLeaderboard } from '@/lib/leaderboard';
 
 interface Category { _id: string; name: string; slug: string }
@@ -39,8 +38,6 @@ export function DiscoverSections() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [models, setModels] = useState<DiscoverItem[]>([]);
-  const [datasets, setDatasets] = useState<DiscoverItem[]>([]);
   const [leaders, setLeaders] = useState<DiscoverItem[]>([]);
   const [free, setFree] = useState<DiscoverItem[]>([]);
 
@@ -70,12 +67,6 @@ export function DiscoverSections() {
     fetch('/api/filters', { signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j) => setCategories((j.categories ?? []).slice(0, 18)))
-      .catch(() => undefined);
-    fetchHuggingFaceTrending('models', signal)
-      .then((p) => setModels(p.items.slice(0, 5).map((i) => adaptHuggingFace(i, 'models'))))
-      .catch(() => undefined);
-    fetchHuggingFaceTrending('datasets', signal)
-      .then((p) => setDatasets(p.items.slice(0, 5).map((i) => adaptHuggingFace(i, 'datasets'))))
       .catch(() => undefined);
     fetchLeaderboard(signal)
       .then((rows) =>
@@ -122,8 +113,6 @@ export function DiscoverSections() {
       </section>
 
       <div className="grid gap-10 lg:grid-cols-2">
-        <SectionShell title="Trending models" href="/trending?tab=models"><Rows items={models} /></SectionShell>
-        <SectionShell title="Trending datasets" href="/trending?tab=datasets"><Rows items={datasets} /></SectionShell>
         <SectionShell title="Leaderboard top 5" href="/leaderboard"><Rows items={leaders} /></SectionShell>
         <SectionShell title="Free & open source" href="/tools?pricing=free"><Rows items={free} /></SectionShell>
       </div>
