@@ -12,6 +12,8 @@ import ErrorBoundary from './components/ErrorBoundary';
 import BackToTop from './components/BackToTop';
 import DiscoverPage from './components/discover/DiscoverPage';
 import FavoritesNotice from './components/FavoritesNotice';
+import PwaManager from './components/pwa/PwaManager';
+import CatLoading from './components/pwa/CatLoading';
 import { capturePageview } from './lib/analytics';
 
 // Route components are code-split so the landing bundle stays small —
@@ -50,8 +52,8 @@ const FaqPage = lazy(() => import('./components/FaqPage'));
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[50vh] items-center justify-center" role="status" aria-label="Loading page">
-      <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-amber-500" />
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <CatLoading label="Loading page" />
     </div>
   );
 }
@@ -189,6 +191,7 @@ function App() {
         </main>
         <Footer />
         <BackToTop />
+        <PwaManager />
       </div>
     </ErrorBoundary>
   );
