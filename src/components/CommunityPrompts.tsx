@@ -15,6 +15,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/utils';
+import { fabricFirst } from '../lib/promptsOrder';
 
 interface Prompt {
   _id: string;
@@ -115,9 +116,13 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
       navigate('/prompt-studio', { state: { importPattern: prompt } });
   };
 
+  // Default view: Fabric prompts pinned on top (stable, rating order kept
+  // within groups). Search/filter views keep the API order untouched.
+  const isDefaultView = activeFilter === 'all' && search.trim() === '';
   const filteredPrompts = activeFilter === 'all'
-    ? prompts
+    ? (isDefaultView ? fabricFirst(prompts) : prompts)
     : prompts.filter(p => p.source === activeFilter);
+  const fabricCount = filteredPrompts.filter(p => p.source === 'fabric').length;
 
   return (
     <section className="relative text-zinc-950 dark:text-zinc-50">
@@ -192,7 +197,10 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
         ) : (
             <>
             <p className="mb-4 text-sm text-zinc-500 dark:text-zinc-400">
-              {filteredPrompts.length} prompt{filteredPrompts.length !== 1 ? 's' : ''}, ranked by community votes
+              {filteredPrompts.length} prompt{filteredPrompts.length !== 1 ? 's' : ''}
+              {isDefaultView && fabricCount > 0
+                ? ` — Fabric first, then ranked by community votes`
+                : `, ranked by community votes`}
             </p>
             <ol
               aria-label="Community prompts ranked by votes"

@@ -49,6 +49,11 @@ const array = value => {
   if (!Array.isArray(value)) throw new Error('Invalid public data');
   return value;
 };
+// Matches the React default view: Fabric prompts first, stable within groups.
+const fabricFirst = prompts => [
+  ...prompts.filter(p => p?.source === 'fabric'),
+  ...prompts.filter(p => p?.source !== 'fabric'),
+];
 const names = value =>
   Array.isArray(value)
     ? value
@@ -292,7 +297,7 @@ export async function loadPublicPage(path, getJson, query = {}) {
         path,
         'Community AI Prompts | Collective AI Tools',
         'Discover, rate, and share AI prompts for coding, writing, and productivity.',
-        `<h1>Prompts Library</h1><p>Community prompts for coding, writing, and productivity.</p>${array(result.prompts)
+        `<h1>Prompts Library</h1><p>Community prompts for coding, writing, and productivity.</p>${fabricFirst(array(result.prompts))
           .map(prompt =>
             heading(
               prompt.title,
