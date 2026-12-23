@@ -1,20 +1,23 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { animate, createTimeline } from 'animejs';
 import { cn } from '@/lib/utils';
 import { toolPath } from '@/lib/toolDetails';
 import { usePublicData } from '@/context/PublicDataContext';
 import { fetchLeaderboard, LEADERBOARD_ENDPOINT, type RankedTool } from '@/lib/leaderboard';
-import { CodeCatMascot } from './CodeCatMascot';
 
 type Result = { state: 'loading' } | { state: 'error' } | { state: 'ready'; tools: RankedTool[] };
 type Phase = 'waiting' | 'still' | 'intro' | 'loop';
 type Pose = 'giggle' | 'wave' | 'tilt' | 'sleep';
 
-const INTRO_MS = 1600;
+const POSTER = '/mascot/poster.webp';
+const INTRO = '/mascot/intro.webp';
+const LOOP = '/mascot/loop.webp';
+const SPRITE = '/mascot/sprite.webp';
+const INTRO_MS = 5976;
 const TOP_COUNT = 5;
 const POSE_MS: Record<Pose, number> = { giggle: 1400, wave: 1200, tilt: 900, sleep: 0 };
 const SLEEP_AFTER_MS = 45000;
+const BLINK_EVERY_MS = 5500;
 const POKE_LINES = ['Psst! Vote on the full leaderboard', 'Hehe. That tickles.', 'Pricing checked. No pay-to-rank.', 'Poke again. I dare you.', 'Top 5, fresh from the index.'];
 const WAVE_EVERY_MS = 12000;
 
@@ -28,14 +31,15 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
   const initial = usePublicData<{ data: RankedTool[] }>(LEADERBOARD_ENDPOINT);
   const [result, setResult] = useState<Result>(initial ? { state: 'ready', tools: initial.data } : { state: 'loading' });
   const [phase, setPhase] = useState<Phase>('waiting');
+  const [animationShown, setAnimationShown] = useState(false);
   const [pose, setPose] = useState<Pose | null>(null);
+  const [blinking, setBlinking] = useState(false);
   const [line, setLine] = useState(0);
   const lastPoke = useRef(0);
   const section = useRef<HTMLElement>(null);
   const poseTimer = useRef<number | undefined>(undefined);
   const posing = useRef(false);
   const introTimer = useRef<number | undefined>(undefined);
-  const animated = phase === 'intro' || phase === 'loop';
 
   useEffect(() => {
     const controller = new AbortController();
@@ -46,6 +50,7 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
       .catch(() => {
         if (!controller.signal.aborted) setResult({ state: 'error' });
       });
+    new Image().src = SPRITE;
     return () => {
       controller.abort();
       window.clearTimeout(poseTimer.current);
@@ -63,73 +68,24 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
         setPhase('still');
         return;
       }
+      new Image().src = LOOP;
       setPhase('intro');
-      introTimer.current = window.setTimeout(() => setPhase('loop'), INTRO_MS);
     }, { threshold: 0.2 });
     observer.observe(element);
     return () => observer.disconnect();
   }, [inSheet]);
-
-  const part = useCallback((name: string) => section.current?.querySelector(`[data-part="${name}"]`), []);
-
-  // Intro: cat picks the board up (whole unit rises, rows stagger in), once.
-  useEffect(() => {
-    if (phase !== 'intro') return;
-    const unit = section.current?.querySelector('.ml-unit');
-    if (!unit) return;
-    const tl = createTimeline({ defaults: { ease: 'outCubic' } });
-    tl.add(unit, { translateY: [46, 0], rotate: [2.5, 0], duration: 900, ease: 'outBack(1.4)' }, 0)
-      .add(part('headGroup') as Element, { rotate: [5, 0], duration: 700 }, 150)
-      .add(part('pawR') as Element, { rotate: [-14, 0], duration: 600 }, 300);
-    return () => { tl.cancel(); };
-  }, [phase, part]);
-
-  // Idle life: breathing, ear twitches, tail sway, blinking. Board+data sit
-  // in the same wrapper and are never transformed on their own.
-  useEffect(() => {
-    if (phase !== 'loop') return;
-    const anims = [
-      animate(part('headGroup') as Element, { translateY: [0, -3], duration: 1600, alternate: true, loop: true, ease: 'inOutSine' }),
-      animate(part('tail') as Element, { rotate: [-3, 4], duration: 1400, alternate: true, loop: true, ease: 'inOutSine' }),
-      animate(part('earL') as Element, { rotate: [0, -6, 0], duration: 420, delay: 2600, loop: true, loopDelay: 3400, ease: 'inOutQuad' }),
-      animate(part('earR') as Element, { rotate: [0, 6, 0], duration: 420, delay: 4300, loop: true, loopDelay: 3900, ease: 'inOutQuad' }),
-      animate(part('eyes') as Element, { scaleY: [1, 0.08, 1], duration: 240, delay: 3000, loop: true, loopDelay: 5200, ease: 'inOutQuad' }),
-    ];
-    return () => anims.forEach(a => a.cancel());
-  }, [phase, part]);
-
-  const runPose = useCallback((next: Pose) => {
-    const unit = section.current?.querySelector('.ml-unit');
-    if (!unit) return;
-    if (next === 'giggle') {
-      // Whole unit (cat + board + data) giggles together: zero desync.
-      const tl = createTimeline();
-      tl.add(unit, { rotate: [0, -1.6, 1.4, -0.7, 0], translateY: [0, -5, 0, -2, 0], duration: 700, ease: 'inOutQuad' }, 0)
-        .add(part('headGroup') as Element, { rotate: [0, -4, 3, 0], duration: 700, ease: 'inOutQuad' }, 0)
-        .add(part('eyes') as Element, { scaleY: [1, 0.15, 1], duration: 700, ease: 'inOutQuad' }, 0);
-    } else if (next === 'wave') {
-      animate(part('pawR') as Element, { rotate: [0, -24, -8, -24, 0], duration: 1100, ease: 'inOutQuad' });
-      animate(part('headGroup') as Element, { rotate: [0, 2.5, 0], duration: 1100, ease: 'inOutQuad' });
-    } else if (next === 'tilt') {
-      // Hover: head tilt + shades drop over the eyes, then back up.
-      const tl = createTimeline();
-      tl.add(part('headGroup') as Element, { rotate: [0, 3, 0], duration: 900, ease: 'inOutQuad' }, 0)
-        .add(part('shades') as Element, { translateY: [0, 34, 34, 0], duration: 900, ease: 'inOutQuad' }, 0);
-    }
-  }, [part]);
 
   const startPose = useCallback((next: Pose, interrupt = false) => {
     if (phase === 'intro' || (posing.current && !interrupt)) return;
     window.clearTimeout(poseTimer.current);
     posing.current = true;
     setPose(next);
-    if (animated) runPose(next);
     if (next === 'sleep') return;
     poseTimer.current = window.setTimeout(() => {
       posing.current = false;
       setPose(null);
     }, POSE_MS[next]);
-  }, [phase, animated, runPose]);
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== 'loop' && phase !== 'still') return;
@@ -142,24 +98,25 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
   useEffect(() => {
     if (phase !== 'loop' && phase !== 'still') return;
     lastPoke.current = Date.now();
+    const blink = window.setInterval(() => {
+      if (document.hidden || posing.current) return;
+      setBlinking(true);
+      window.setTimeout(() => setBlinking(false), 200);
+    }, BLINK_EVERY_MS);
     const sleep = window.setInterval(() => {
       if (!document.hidden && !posing.current && Date.now() - lastPoke.current > SLEEP_AFTER_MS) startPose('sleep');
     }, 5000);
-    return () => window.clearInterval(sleep);
+    return () => { window.clearInterval(blink); window.clearInterval(sleep); };
   }, [phase, startPose]);
 
-  // Sleep: eyes shut, slow breathing. Wake restores.
-  useEffect(() => {
-    if (pose !== 'sleep' || !animated) return;
-    const eyes = animate(part('eyes') as Element, { scaleY: 0.08, duration: 400, ease: 'outQuad' });
-    const breathe = animate(part('headGroup') as Element, { scaleY: [1, 1.015], duration: 1600, alternate: true, loop: true, ease: 'inOutSine' });
-    return () => {
-      eyes.cancel();
-      breathe.cancel();
-      animate(part('eyes') as Element, { scaleY: 1, duration: 200 });
-      animate(part('headGroup') as Element, { scaleY: 1, duration: 200 });
-    };
-  }, [pose, animated, part]);
+  const handleAnimationLoad = () => {
+    setAnimationShown(true);
+    if (phase !== 'intro') return;
+    introTimer.current = window.setTimeout(() => {
+      setAnimationShown(false);
+      setPhase('loop');
+    }, INTRO_MS);
+  };
 
   const top = result.state === 'ready' ? result.tools.slice(0, TOP_COUNT) : [];
   const boardOpen = phase !== 'intro';
@@ -178,41 +135,67 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
       startPose('wave', true);
     }
   };
+  const animatedSrc = phase === 'intro' ? INTRO : phase === 'loop' ? LOOP : null;
 
   return (
     <section ref={section} aria-labelledby={inSheet ? undefined : 'mascot-leaderboard-title'} className={cn('ml w-full', inSheet ? 'mx-auto max-w-[360px]' : 'hidden lg:-mt-12 lg:-mb-8 lg:block')}>
       <h2 id={inSheet ? undefined : 'mascot-leaderboard-title'} className="sr-only">Top voted tools</h2>
-      <div className={cn('ml-figure', pose && `is-${pose}`, phase === 'still' && 'is-still', phase === 'intro' && 'is-intro')}>
+      <div className={cn('ml-figure', pose && `is-${pose}`, blinking && 'is-blink', phase === 'still' && 'is-still')}>
         <div aria-hidden="true" className="ml-backdrop" />
+        {/* One transformed unit: cat image, pose sprite, board pixels and the
+            top-5 data overlay all live inside .ml-unit, so a giggle/wave/tilt
+            transform moves board + data together pixel-identically. Desync is
+            impossible by construction — nothing board-shaped animates alone. */}
         <div className="ml-unit">
-          <div className="ml-stack">
-            <CodeCatMascot />
-            {pose === 'sleep' && <span aria-hidden="true" className="ml-zzz">Z z z</span>}
-            <button
-              type="button"
-              aria-label="Poke the mascot"
-              onClick={poke}
-              onMouseEnter={() => { wake(); startPose('tilt'); }}
-              className="ml-poke"
+        <div className="ml-stack">
+          <img
+            src={POSTER}
+            alt="Collective AI cat mascot holding the leaderboard"
+            width={420}
+            height={420}
+            className={cn('ml-layer', animationShown && 'invisible')}
+          />
+          {animatedSrc && (
+            <img
+              key={animatedSrc}
+              src={animatedSrc}
+              alt=""
+              aria-hidden="true"
+              width={420}
+              height={420}
+              onLoad={handleAnimationLoad}
+              onError={() => setPhase('still')}
+              className={cn('ml-layer absolute inset-0', !animationShown && 'invisible')}
             />
-            {boardOpen && result.state === 'loading' && <div aria-hidden="true" className="ml-board ml-shimmer" />}
-            {boardOpen && result.state !== 'loading' && top.length === 0 && (
-              <p className="ml-board ml-empty">Leaderboard is napping, check back soon.</p>
-            )}
-            {boardOpen && top.length > 0 && (
-              <ol className="ml-board">
-                {top.map((tool, index) => (
-                  <li key={tool._id} className="ml-row" style={{ '--i': index } as CSSProperties}>
-                    <Link to={toolPath(tool._id)} className={cn('ml-link', index === 0 && 'is-first')}>
-                      <span aria-hidden="true" className="ml-rank">{index + 1}</span>
-                      <span className="ml-name">{tool.name}</span>
-                      {tool.categories?.[0]?.name && <span className="ml-tag">{tool.categories[0].name}</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
+          )}
+          <div aria-hidden="true" className="ml-sprite" />
+          <div aria-hidden="true" className="ml-eyes" />
+          {pose === 'sleep' && <span aria-hidden="true" className="ml-zzz">Z z z</span>}
+          <button
+            type="button"
+            aria-label="Poke the mascot"
+            onClick={poke}
+            onMouseEnter={() => { wake(); startPose('tilt'); }}
+            className="ml-poke"
+          />
+          {boardOpen && result.state === 'loading' && <div aria-hidden="true" className="ml-board ml-shimmer" />}
+          {boardOpen && result.state !== 'loading' && top.length === 0 && (
+            <p className="ml-board ml-empty">Leaderboard is napping, check back soon.</p>
+          )}
+          {boardOpen && top.length > 0 && (
+            <ol className="ml-board">
+              {top.map((tool, index) => (
+                <li key={tool._id} className="ml-row" style={{ '--i': index } as CSSProperties}>
+                  <Link to={toolPath(tool._id)} className={cn('ml-link', index === 0 && 'is-first')}>
+                    <span aria-hidden="true" className="ml-rank">{index + 1}</span>
+                    <span className="ml-name">{tool.name}</span>
+                    {tool.categories?.[0]?.name && <span className="ml-tag">{tool.categories[0].name}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
         </div>
         {boardOpen && (
           <Link to="/leaderboard" className="ml-say">
