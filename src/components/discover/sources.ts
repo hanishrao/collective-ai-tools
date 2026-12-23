@@ -1,6 +1,14 @@
 import type { AITool, MCPServer } from '@/lib/api';
 import type { DiscoverItem, DiscoverType } from './types';
 import { toolPath } from '@/lib/toolDetails';
+import {
+  fetchHuggingFaceTrending,
+  formatParameters,
+  huggingFaceStats,
+  huggingFaceTask,
+  type HuggingFaceItem,
+  type HuggingFaceKind,
+} from '@/lib/huggingFaceTrending';
 
 type McpRaw = MCPServer;
 interface PromptRaw { _id: string; title: string; description?: string; content: string; tags?: string[]; source?: string }
@@ -22,7 +30,7 @@ export function adaptMcp(m: McpRaw): DiscoverItem {
 
 export function adaptPrompt(p: PromptRaw): DiscoverItem {
   const curated = p.source === 'anthropic' || p.source === 'fabric';
-  return { id: p._id, type: 'prompt', title: p.title, subtitle: clean(p.description ?? p.content?.slice(0, 120)), tags: p.tags ?? [], href: '/prompts', external: false, meta: p.source, ...(curated ? { verified: true } : {}) };
+  return { id: p._id, type: 'prompt', title: p.title, subtitle: clean(p.description ?? p.content?.slice(0, 120)), tags: p.tags ?? [], href: `/prompts?prompt=${encodeURIComponent(p._id)}`, external: false, meta: p.source, ...(curated ? { verified: true } : {}) };
 }
 
 export function adaptSkill(s: SkillRaw): DiscoverItem {
@@ -31,6 +39,30 @@ export function adaptSkill(s: SkillRaw): DiscoverItem {
 
 export function adaptRepo(r: RepoRaw): DiscoverItem {
   return { id: r.link, type: 'repo', title: r.title, subtitle: clean(r.description), tags: r.language && r.language !== 'Unknown' ? [r.language] : [], href: r.link, external: true, meta: r.language, category: r.language, externalUrl: r.link, stars: r.stars ? Number(String(r.stars).replace(/[^0-9.]/g, '')) || undefined : undefined };
+}
+
+export function adaptHuggingFace(item: HuggingFaceItem, kind: HuggingFaceKind): DiscoverItem {
+  const task = huggingFaceTask(item);
+  const license = item.licenses?.[0];
+  const detail = [task, item.library, formatParameters(item.parameters), license ? `license ${license}` : undefined]
+    .filter(Boolean)
+    .join(' · ');
+  const stats = huggingFaceStats(item);
+  const usefulTags = (item.tags ?? []).filter((tag) =>
+    /^(format|modality|library|size_categories):/.test(tag),
+  );
+  return {
+    id: item.id,
+    type: kind === 'models' ? 'model' : 'dataset',
+    title: item.id,
+    subtitle: [detail, stats].filter(Boolean).join(' · '),
+    tags: usefulTags,
+    href: item.url,
+    external: true,
+    meta: task ?? (kind === 'models' ? 'Hugging Face model' : 'Hugging Face dataset'),
+    category: task,
+    externalUrl: item.url,
+  };
 }
 
 async function getJson(url: string, signal: AbortSignal): Promise<any> {
@@ -55,6 +87,8 @@ export interface Source {
   type: DiscoverType;
   label: string;
   seeAllHref: string;
+  /** Fetch only when its homepage chip is selected (external CDN sources). */
+  lazy?: boolean;
   searchItems(query: string, signal: AbortSignal): Promise<DiscoverItem[]>;
   browseItems(signal: AbortSignal, sort: SortKey): Promise<BrowseResult>;
 }
@@ -126,4 +160,23 @@ export const SOURCES: Source[] = [
       return { items: all.slice(0, BROWSE_LIMIT), total: all.length };
     },
   },
+  ...(['models', 'datasets'] as const).map((kind): Source => ({
+    type: kind === 'models' ? 'model' : 'dataset',
+    label: kind === 'models' ? 'Trending Models' : 'Trending Datasets',
+    seeAllHref: `/trending?tab=${kind}`,
+    lazy: true,
+    async searchItems(q, signal) {
+      const payload = await fetchHuggingFaceTrending(kind, signal);
+      const ql = q.toLowerCase();
+      return payload.items
+        .map((item) => adaptHuggingFace(item, kind))
+        .filter((item) => item.title.toLowerCase().includes(ql) || item.subtitle.toLowerCase().includes(ql))
+        .slice(0, SEARCH_LIMIT);
+    },
+    async browseItems(signal) {
+      const payload = await fetchHuggingFaceTrending(kind, signal);
+      const all = payload.items.map((item) => adaptHuggingFace(item, kind));
+      return { items: all.slice(0, BROWSE_LIMIT), total: all.length };
+    },
+  })),
 ];

@@ -36,7 +36,7 @@ const MORE = [
   { path: '/skills', label: 'Skills', description: 'Agent skills for coding tools' },
   { path: '/prompts', label: 'Prompts Library', description: 'Community prompts' },
   { path: '/prompt-studio', label: 'Prompt Studio', description: 'Explore prompt patterns' },
-  { path: '/trending', label: 'Trending', description: 'Trending AI repositories' },
+  { path: '/trending', label: 'Trending', description: 'Trending repos, models & datasets' },
 ];
 
 const ALL_LINKS = [

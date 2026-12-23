@@ -24,4 +24,6 @@ export const TYPE_ACCENT: Record<DiscoverType, TypeAccent> = {
   prompt: AMBER,
   skill: AMBER,
   repo: AMBER,
+  model: AMBER,
+  dataset: AMBER,
 };

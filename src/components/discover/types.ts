@@ -1,4 +1,4 @@
-export type DiscoverType = 'tool' | 'mcp' | 'prompt' | 'skill' | 'repo';
+export type DiscoverType = 'tool' | 'mcp' | 'prompt' | 'skill' | 'repo' | 'model' | 'dataset';
 
 export interface DiscoverItem {
   id: string;

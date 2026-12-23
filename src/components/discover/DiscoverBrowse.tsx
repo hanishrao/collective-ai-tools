@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { DiscoverCard } from './DiscoverCard';
@@ -15,6 +15,8 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: 'prompt', label: 'Prompts' },
   { key: 'skill', label: 'Skills' },
   { key: 'repo', label: 'Repos' },
+  { key: 'model', label: 'Models' },
+  { key: 'dataset', label: 'Datasets' },
 ];
 
 const TABS: { key: SortKey; label: string }[] = [
@@ -66,28 +68,50 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
   const [sort, setSort] = useState<SortKey>('newest');
   const { isFavoriteAny } = useAllFavorites();
 
+  const requestedLazy = useRef(new Set<DiscoverType>());
+  const loadSource = useCallback((source: (typeof SOURCES)[number], sortKey: SortKey, signal: AbortSignal, isCancelled: () => boolean) => {
+    source
+      .browseItems(signal, sortKey)
+      .then(({ items, total }) => {
+        if (isCancelled()) return;
+        setGroups((prev) => ({ ...prev, [source.type]: items }));
+        setTotals((prev) => ({ ...prev, [source.type]: total }));
+      })
+      .catch(() => {
+        requestedLazy.current.delete(source.type);
+        if (isCancelled()) return;
+        setGroups((prev) => ({ ...prev, [source.type]: prev[source.type] ?? [] }));
+        setTotals((prev) => ({ ...prev, [source.type]: prev[source.type] ?? 0 }));
+      });
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
     let cancelled = false;
-    SOURCES.forEach((source) => {
-      source
-        .browseItems(controller.signal, sort)
-        .then(({ items, total }) => {
-          if (cancelled) return;
-          setGroups((prev) => ({ ...prev, [source.type]: items }));
-          setTotals((prev) => ({ ...prev, [source.type]: total }));
-        })
-        .catch(() => {
-          if (cancelled) return;
-          setGroups((prev) => ({ ...prev, [source.type]: prev[source.type] ?? [] }));
-          setTotals((prev) => ({ ...prev, [source.type]: prev[source.type] ?? 0 }));
-        });
-    });
+    SOURCES.filter((source) => !source.lazy).forEach((source) =>
+      loadSource(source, sort, controller.signal, () => cancelled),
+    );
     return () => {
       cancelled = true;
       controller.abort();
     };
-  }, [sort]);
+  }, [sort, loadSource]);
+
+  // External CDN collections (HF Models/Datasets) load only when selected.
+  useEffect(() => {
+    const source = SOURCES.find((item) => item.lazy && item.type === filter);
+    if (!source || requestedLazy.current.has(source.type)) return;
+    requestedLazy.current.add(source.type);
+    const controller = new AbortController();
+    let cancelled = false;
+    loadSource(source, sort, controller.signal, () => cancelled);
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+    // sort intentionally excluded: HF rank order does not change with feed sort.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter, loadSource]);
 
   const loadedTypes = Object.keys(groups).length;
   const initialLoading = loadedTypes === 0;
@@ -171,7 +195,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
       {!initialLoading && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
           <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-            {`${(totals[filter] ?? 0).toLocaleString()} ${filter === 'tool' ? 'tool' : filter} listings`}
+            {`${(totals[filter] ?? 0).toLocaleString()} ${filter === 'tool' ? 'tool' : filter} listings${filter === 'model' || filter === 'dataset' ? ' · Hugging Face trending via trending-collection' : ''}`}
           </p>
           <Link to={seeAll} className="font-bold text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200">
             Browse all →

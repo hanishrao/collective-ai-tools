@@ -1,5 +1,5 @@
 import { createApiClient } from './api-client.mjs';
-import { loadPublicPage, renderDocument } from './public-pages.mjs';
+import { loadPublicPage, renderDocument, trimPromptsSnapshot } from './public-pages.mjs';
 
 export function createPublicHandler({
   readTemplate,
@@ -23,7 +23,7 @@ export function createPublicHandler({
       apiOrigin,
       cacheTtlMs: 60_000,
       onData: (endpoint, data) => {
-        publicData[endpoint] = data;
+        publicData[endpoint] = trimPromptsSnapshot(endpoint, data);
       },
     });
     try {
@@ -35,7 +35,7 @@ export function createPublicHandler({
         const search = new URLSearchParams();
         // These URL parameters influence the React tree before effects run.
         // Keep them identical on the server and browser without changing canonical.
-        for (const key of ['q', 'category', 'type']) {
+        for (const key of ['q', 'category', 'type', 'prompt']) {
           if (typeof req.query?.[key] === 'string')
             search.set(key, req.query[key]);
         }
