@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Offline — Collective AI Tools</title>
     <meta name="theme-color" content="#100e0a" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
     <style>
       body { margin:0; min-height:100dvh; display:grid; place-items:center; background:#100e0a; color:#fafaf9;
         font-family:Inter,ui-sans-serif,system-ui,sans-serif; text-align:center; padding:24px; box-sizing:border-box; }
       .cat { position:relative; width:220px; margin:0 auto; }
       .cat img { width:100%; display:block; image-rendering:pixelated; }
-      .tail { position:absolute; inset:0; background:url('/mascot/poster.webp') 100%/100% no-repeat;
-        clip-path:inset(75% 10.7% 7.1% 78.6%); transform-origin:79% 92%; image-rendering:pixelated; }
+      .tail { position:absolute; inset:0; background:url('/mascot/cat.svg') 100%/100% no-repeat;
+        clip-path:inset(76% 1% 1% 66%); transform-origin:70% 88%; image-rendering:pixelated; }
       @media (prefers-reduced-motion: no-preference) {
         .tail { animation:wag 1.6s ease-in-out infinite alternate; }
         @keyframes wag { from{transform:rotate(-2.5deg)} to{transform:rotate(2.5deg)} }
@@ -28,7 +28,7 @@
   <body>
     <main>
       <div class="cat" aria-hidden="true">
-        <img src="/mascot/poster.webp" alt="" width="220" height="220" />
+        <img src="/mascot/cat.svg" alt="" width="220" height="221" />
         <span class="tail"></span>
       </div>
       <p class="label">Offline</p>

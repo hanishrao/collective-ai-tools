@@ -18,7 +18,7 @@ export default defineConfig({
       injectRegister: false,
       injectManifest: {
         globPatterns: ['**/*.{js,css,ico,png,svg,webp,html,webmanifest}'],
-        globIgnores: ['**/README.md', '**/sitemap-pages.xml'],
+        globIgnores: ['**/README.md', '**/sitemap-pages.xml', '**/favicon.ico', '**/favicon-16x16.png', '**/favicon-32x32.png', '**/icons/icon-192x192.png', '**/icons/icon-512x512.png', '**/favicon.svg', '**/icons/cat-any.svg', '**/icons/cat-maskable.svg', '**/mascot/poster.webp', '**/mascot/sprite.webp', '**/mascot/intro.webp', '**/mascot/loop.webp'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
       manifest: {
@@ -36,19 +36,19 @@ export default defineConfig({
         background_color: '#100e0a',
         categories: ['productivity', 'developer', 'utilities'],
         icons: [
-          { src: '/icons/cat-any.svg', sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any' },
-          { src: '/icons/cat-maskable.svg', sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'maskable' },
-          { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/icons/cat-any-v2.svg', sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/icons/cat-maskable-v2.svg', sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'maskable' },
+          { src: '/favicon-v2.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
         shortcuts: [
-          { name: 'AI Tools', short_name: 'Tools', url: '/tools', icons: [{ src: '/icons/cat-any.svg', sizes: '192x192', type: 'image/svg+xml' }] },
-          { name: 'MCP Servers', short_name: 'MCP', url: '/mcp-catalog', icons: [{ src: '/icons/cat-any.svg', sizes: '192x192', type: 'image/svg+xml' }] },
-          { name: 'Leaderboard', short_name: 'Leaderboard', url: '/leaderboard', icons: [{ src: '/icons/cat-any.svg', sizes: '192x192', type: 'image/svg+xml' }] },
-          { name: 'Prompts', short_name: 'Prompts', url: '/prompts', icons: [{ src: '/icons/cat-any.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+          { name: 'AI Tools', short_name: 'Tools', url: '/tools', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+          { name: 'MCP Servers', short_name: 'MCP', url: '/mcp-catalog', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+          { name: 'Leaderboard', short_name: 'Leaderboard', url: '/leaderboard', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+          { name: 'Prompts', short_name: 'Prompts', url: '/prompts', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
         ],
         screenshots: [
-          { src: '/mascot/poster.webp', sizes: '420x420', type: 'image/webp', form_factor: 'narrow', label: 'Collective AI Tools cat leaderboard' },
-          { src: '/mascot/poster.webp', sizes: '420x420', type: 'image/webp', form_factor: 'wide', label: 'Collective AI Tools cat leaderboard' },
+          { src: '/icons/cat-screenshot-narrow-v2.svg', sizes: '540x960', type: 'image/svg+xml', form_factor: 'narrow', label: 'Collective AI Tools cat' },
+          { src: '/icons/cat-screenshot-wide-v2.svg', sizes: '960x540', type: 'image/svg+xml', form_factor: 'wide', label: 'Collective AI Tools cat' },
         ],
       },
     })

@@ -7,7 +7,7 @@
    - Static assets: stale-while-revalidate.
    - Never cache auth/admin/private routes or non-GET requests. */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PRECACHE = `cat-precache-${VERSION}`;
 const PAGES = `cat-pages-${VERSION}`;
 const API = `cat-api-${VERSION}`;
@@ -20,12 +20,13 @@ const precacheUrls = [
     ...manifest.map((entry) => (typeof entry === 'string' ? entry : entry.url)),
     '/offline.html',
     '/manifest.webmanifest',
-    '/favicon.svg',
-    '/icons/cat-any.svg',
-    '/icons/cat-maskable.svg',
+    '/favicon-v2.svg',
+    '/icons/cat-any-v2.svg',
+    '/icons/cat-maskable-v2.svg',
+    '/icons/apple-touch-icon-v2.svg',
+    '/icons/cat-screenshot-narrow-v2.svg',
+    '/icons/cat-screenshot-wide-v2.svg',
     '/mascot/cat.svg',
-    '/mascot/poster.webp',
-    '/mascot/sprite.webp',
   ]),
 ];
 
