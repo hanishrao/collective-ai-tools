@@ -68,7 +68,7 @@ Parsing rules:
 - **Full sync:** if `SYNC_DIFF_BASE` is empty or all zeros (first push),
   every tool in the README is sent. Use this to backfill or repair.
 - **Batching:** the backend caps a payload at 500 items, so the script
-  sends sequential batches of 400 and aggregates
+  sends sequential batches of 100 and aggregates
   created/updated/unchanged/warnings across batches. If a batch fails,
   syncing stops and the log names the failed batch; earlier batches may
   already be applied — re-running is safe (idempotent upsert).

@@ -17,8 +17,9 @@
  *
  * Payload: POST { items, dryRun } where items are
  * { name, url, description, category, pricingTag, flags }.
- * The backend caps a payload at 500 items, so items are sent in
- * sequential batches of BATCH_SIZE; created/updated/unchanged/warnings
+ * The backend caps a payload at 500 items, but it runs on a small box,
+ * so items are sent in sequential batches of BATCH_SIZE (100) with a
+ * generous per-batch timeout; created/updated/unchanged/warnings
  * are aggregated across batches. If a batch fails, syncing stops and
  * the error names the failed batch (earlier batches may already have
  * been applied; re-running is safe because sync is idempotent upsert).
@@ -33,8 +34,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseReadmeFile } from './parse-readme-tools.mjs';
 
-const REQUEST_TIMEOUT_MS = 30_000;
-export const BATCH_SIZE = 400;
+export const REQUEST_TIMEOUT_MS = 120_000;
+export const BATCH_SIZE = 100;
 
 function redact(text, secrets) {
   let out = String(text);
@@ -119,8 +120,16 @@ export async function syncReadme(env = process.env, fetchImpl = fetch) {
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
     } catch (error) {
+      const timedOut =
+        error?.name === 'TimeoutError' ||
+        error?.name === 'AbortError' ||
+        /timeout|aborted/i.test(error?.message || '');
+      const detail = timedOut
+        ? `timed out after ${REQUEST_TIMEOUT_MS / 1000}s waiting for the backend ` +
+          `(it may still be processing; re-running is safe because sync is idempotent)`
+        : redact(error.message, [url, secret]);
       throw new Error(
-        `Sync request failed on ${label}: ${redact(error.message, [url, secret])}` +
+        `Sync request failed on ${label}: ${detail}` +
           (index > 0
             ? ` (${index} earlier batch(es) already applied; re-run to retry)`
             : '')
