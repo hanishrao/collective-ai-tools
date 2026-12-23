@@ -1,0 +1,55 @@
+name: Sync README tools
+
+# When a tool line lands on main via README.md, parse the added lines
+# and POST them to the backend sync endpoint so the site database
+# stays in step with the README. See docs/readme-sync.md.
+
+on:
+  push:
+    branches: [main]
+    paths: [README.md]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (backend validates, writes nothing)'
+        type: boolean
+        default: false
+      full_sync:
+        description: 'Sync every tool in the README, not just recent additions'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-readme
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync README tools to backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # Full history so the diff against github.event.before works.
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # No dependency install: the sync scripts use only the Node
+      # standard library.
+      - name: Sync README tools
+        env:
+          COLLECTIVE_SYNC_URL: ${{ secrets.COLLECTIVE_SYNC_URL }}
+          COLLECTIVE_SYNC_SECRET: ${{ secrets.COLLECTIVE_SYNC_SECRET }}
+          # On push: only lines added since the previous main head.
+          # On manual full sync (or first push): empty = parse everything.
+          SYNC_DIFF_BASE: ${{ inputs.full_sync && '' || github.event.before }}
+          SYNC_DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: node scripts/sync-readme.mjs
