@@ -2,7 +2,12 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { BATCH_SIZE, chunkItems, syncReadme } from './sync-readme.mjs';
+import {
+  BATCH_SIZE,
+  chunkItems,
+  syncReadme,
+  toSyncPayloadItem,
+} from './sync-readme.mjs';
 
 function readmeWithTools(count) {
   const lines = ['# collectiveai.tools', '', '## Developer Tools', ''];
@@ -40,6 +45,56 @@ describe('chunkItems', () => {
 
   it('returns no batches for no items', () => {
     expect(chunkItems([])).toEqual([]);
+  });
+});
+
+describe('toSyncPayloadItem', () => {
+  it('omits pricingTag when null, keeps it when present', () => {
+    const untagged = toSyncPayloadItem({
+      name: 'MSG91',
+      url: 'https://msg91.example.com',
+      pricingTag: null,
+      flags: [],
+    });
+    expect(untagged).not.toHaveProperty('pricingTag');
+    expect(untagged.name).toBe('MSG91');
+
+    const tagged = toSyncPayloadItem({
+      name: 'Widget',
+      url: 'https://widget.example.com',
+      pricingTag: 'free',
+      flags: [],
+    });
+    expect(tagged.pricingTag).toBe('free');
+  });
+
+  it('never sends pricingTag: null for untagged README tools', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'sync-readme-'));
+    const readmePath = path.join(dir, 'README.md');
+    writeFileSync(
+      readmePath,
+      [
+        '# collectiveai.tools',
+        '',
+        '## Developer Tools',
+        '',
+        '- [Untagged](https://untagged.example.com/) - No pricing tag here.',
+        '- [Tagged](https://tagged.example.com/) - Has a tag. `#paid`',
+      ].join('\n')
+    );
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(jsonResponse({ created: 2, warnings: [] }));
+
+    await syncReadme(baseEnv(readmePath), fetchImpl);
+
+    const payload = JSON.parse(fetchImpl.mock.calls[0][1].body);
+    const byName = Object.fromEntries(payload.items.map(i => [i.name, i]));
+    expect(byName.Untagged).not.toHaveProperty('pricingTag');
+    expect(byName.Tagged.pricingTag).toBe('paid');
+    expect(fetchImpl.mock.calls[0][1].body).not.toContain(
+      '"pricingTag":null'
+    );
   });
 });
 
