@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { DiscoverBrowse, interleave } from './DiscoverBrowse';
+import { DiscoverBrowse } from './DiscoverBrowse';
 
 const renderBrowse = () => render(<DiscoverBrowse />, { wrapper: MemoryRouter });
 
@@ -36,59 +36,62 @@ vi.mock('./DiscoverCard', () => ({ DiscoverCard: ({ item }: any) => <div>card:{i
 vi.mock('@/lib/analytics', () => ({ captureEvent: vi.fn() }));
 vi.mock('@/components/pwa/CatLoading', () => ({ default: () => <div>cat-loading</div> }));
 
-let observerCallback: IntersectionObserverCallback | null = null;
 beforeEach(() => {
-  observerCallback = null;
   vi.stubGlobal('IntersectionObserver', class {
-    constructor(cb: IntersectionObserverCallback) { observerCallback = cb; }
     observe() {}
     disconnect() {}
     unobserve() {}
   });
+  Element.prototype.scrollIntoView = vi.fn();
 });
 
-describe('interleave', () => {
-  it('round-robins collections and dedupes', () => {
-    const a = [item('tool', '1', 'A1'), item('tool', '2', 'A2')] as any[];
-    const b = [item('mcp', '1', 'B1')] as any[];
-    expect(interleave([a, b, a]).map((i) => i.title)).toEqual(['A1', 'B1', 'A2']);
-  });
-});
-
-describe('DiscoverBrowse', () => {
-  it('shows the All mixed feed by default', async () => {
+describe('DiscoverBrowse stacked sections', () => {
+  it('shows one section per type, no All mixed feed', async () => {
     renderBrowse();
     expect(await screen.findByText('card:tool:Tool New')).toBeInTheDocument();
     expect(screen.getByText('card:repo:Repo One')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('button', { name: /^All/ })).toBeNull();
+    const toolsSection = screen.getByRole('region', { name: /latest tools/i });
+    const reposSection = screen.getByRole('region', { name: /latest repos/i });
+    // Rows stay in their own section, never interleaved.
+    expect(within(toolsSection).getByText('card:tool:Tool New')).toBeInTheDocument();
+    expect(within(toolsSection).queryByText('card:repo:Repo One')).toBeNull();
+    expect(within(reposSection).getByText('card:repo:Repo One')).toBeInTheDocument();
+    expect(within(toolsSection).getByRole('link', { name: /see all tools/i })).toHaveAttribute('href', '/tools');
+    expect(within(reposSection).getByRole('link', { name: /see all repos/i })).toHaveAttribute('href', '/trending');
   });
 
-  it('filters the feed to a single type when a chip is selected', async () => {
+  it('chips jump to their section instead of filtering', async () => {
     const user = userEvent.setup();
     renderBrowse();
     await screen.findByText('card:tool:Tool New');
     await user.click(screen.getByRole('button', { name: /^Repos/ }));
-    expect(await screen.findByText('card:repo:Repo One')).toBeInTheDocument();
-    expect(screen.queryByText('card:tool:Tool New')).toBeNull();
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
+    // Both sections remain visible after the jump.
+    expect(screen.getByText('card:tool:Tool New')).toBeInTheDocument();
+    expect(screen.getByText('card:repo:Repo One')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Repos/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('re-fetches with the chosen sort when the sort control changes', async () => {
+  it('re-fetches sections with the chosen sort', async () => {
     const user = userEvent.setup();
     renderBrowse();
     await screen.findByText('card:tool:Tool New');
     await user.click(screen.getByRole('tab', { name: 'Popular' }));
     expect(await screen.findByText('card:tool:Tool One')).toBeInTheDocument();
     expect(screen.queryByText('card:tool:Tool New')).toBeNull();
+    expect(screen.getByRole('region', { name: /popular tools/i })).toBeInTheDocument();
   });
 
-  it('loads the next page when the sentinel intersects', async () => {
+  it('expands a section in place with Show more, without duplicates', async () => {
+    const user = userEvent.setup();
     renderBrowse();
     await screen.findByText('card:tool:Tool New');
-    await act(async () => {
-      observerCallback?.([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
-    });
-    expect(await screen.findByText('card:tool:Tool Page 2')).toBeInTheDocument();
-    // No duplicates of page 1.
+    const toolsSection = screen.getByRole('region', { name: /latest tools/i });
+    await user.click(within(toolsSection).getByRole('button', { name: /show more tools/i }));
+    expect(await within(toolsSection).findByText('card:tool:Tool Page 2')).toBeInTheDocument();
     expect(screen.getAllByText('card:tool:Tool New')).toHaveLength(1);
+    // Exhausted: the expand button goes away.
+    expect(within(toolsSection).queryByRole('button', { name: /show more tools/i })).toBeNull();
   });
 });

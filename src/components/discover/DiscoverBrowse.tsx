@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { DiscoverCard } from './DiscoverCard';
 import { SOURCES, adaptTool, adaptMcp, adaptPrompt, adaptSkill, adaptRepo, type SortKey } from './sources';
@@ -8,27 +9,38 @@ import type { DiscoverItem, DiscoverType } from './types';
 import { useAllFavorites } from '@/hooks/useFavorites';
 import CatLoading from '@/components/pwa/CatLoading';
 
-type Filter = 'all' | DiscoverType;
+const CHIP_LABELS: Record<DiscoverType, string> = {
+  tool: 'Tools',
+  mcp: 'MCP',
+  prompt: 'Prompts',
+  skill: 'Skills',
+  repo: 'Repos',
+  model: 'Models',
+  dataset: 'Datasets',
+};
 
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'all', label: 'All' },
-  { key: 'tool', label: 'Tools' },
-  { key: 'mcp', label: 'MCP' },
-  { key: 'prompt', label: 'Prompts' },
-  { key: 'skill', label: 'Skills' },
-  { key: 'repo', label: 'Repos' },
-  { key: 'model', label: 'Models' },
-  { key: 'dataset', label: 'Datasets' },
-];
+const SECTION_NOUNS: Record<DiscoverType, string> = {
+  tool: 'Tools',
+  mcp: 'MCP Servers',
+  prompt: 'Prompts',
+  skill: 'Skills',
+  repo: 'Repos',
+  model: 'Models',
+  dataset: 'Datasets',
+};
+
+function sectionTitle(type: DiscoverType, sort: SortKey): string {
+  // Models/Datasets come from the Hugging Face trending ranking, not dates.
+  if (type === 'model' || type === 'dataset') return `Trending ${SECTION_NOUNS[type]}`;
+  return `${sort === 'newest' ? 'Latest' : 'Popular'} ${SECTION_NOUNS[type]}`;
+}
 
 const TABS: { key: SortKey; label: string }[] = [
   { key: 'newest', label: 'Latest' },
   { key: 'popular', label: 'Popular' },
 ];
 
-const PAGE_SIZE = 20;
-const ALL_PAGE_SIZE = 6; // per source, per round: 7 sources ≈ 42 mixed rows
-const RENDER_CAP = 240;
+const SECTION_SIZE = 12;
 
 interface SourceState {
   items: DiscoverItem[];
@@ -40,34 +52,22 @@ interface SourceState {
 
 const emptyState = (): SourceState => ({ items: [], total: 0, page: 0, hasMore: true, loaded: false });
 
-/** Round-robin interleave so every collection shows in the mixed feed. */
-export function interleave(groups: DiscoverItem[][]): DiscoverItem[] {
-  const out: DiscoverItem[] = [];
-  const seen = new Set<string>();
-  const max = Math.max(0, ...groups.map((g) => g.length));
-  for (let i = 0; i < max; i++) {
-    for (const group of groups) {
-      const item = group[i];
-      if (!item) continue;
-      const key = `${item.type}:${item.id}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push(item);
-    }
-  }
-  return out;
-}
-
 function Skeletons({ count }: { count: number }) {
   return (
     <div aria-hidden="true">
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="h-[76px] animate-pulse border-b border-black/5 bg-black/[0.03] dark:border-white/5 dark:bg-white/[0.04]" />
+        <div key={index} className="h-[76px] border-b border-black/5 bg-black/[0.03] dark:border-white/5 dark:bg-white/[0.04]" />
       ))}
     </div>
   );
 }
 
+/**
+ * Homepage browse: one stacked section per type (Latest Tools, MCP,
+ * Prompts, Skills, Repos, Models, Datasets), 12 rows each with a
+ * See-all link and optional in-section "Show more". No mixed feed.
+ * Chips jump to their section.
+ */
 export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
   const tools = usePublicData<{ data: Parameters<typeof adaptTool>[0][]; pagination?: { total: number } }>('/api/ai-tools?limit=12&sort=popular');
   const mcp = usePublicData<{ data: Parameters<typeof adaptMcp>[0][]; pagination?: { total: number } }>('/api/mcp?limit=12&sort=popular');
@@ -75,7 +75,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
   const skills = usePublicData<{ data: Parameters<typeof adaptSkill>[0][] }>('/api/skills');
   const repos = usePublicData<{ data: Parameters<typeof adaptRepo>[0][] }>('/api/trending-repos');
 
-  // SSR snapshot seeds the first mixed screen; client fetch replaces it with
+  // SSR snapshot seeds the first sections; client fetch replaces them with
   // the chosen sort and adds Models/Datasets.
   const [state, setState] = useState<Partial<Record<DiscoverType, SourceState>>>(() =>
     tools
@@ -83,27 +83,25 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
           tool: { items: tools.data.map(adaptTool), total: tools.pagination?.total ?? tools.data.length, page: 1, hasMore: true, loaded: true },
           mcp: { items: (mcp?.data ?? []).map(adaptMcp), total: mcp?.pagination?.total ?? mcp?.data.length ?? 0, page: 1, hasMore: true, loaded: true },
           prompt: { items: (prompts?.prompts ?? []).map(adaptPrompt), total: prompts?.total ?? prompts?.prompts.length ?? 0, page: 1, hasMore: true, loaded: true },
-          skill: { items: (skills?.data ?? []).slice(0, 12).map(adaptSkill), total: skills?.data.length ?? 0, page: 1, hasMore: (skills?.data.length ?? 0) > 12, loaded: true },
-          repo: { items: (repos?.data ?? []).slice(0, 12).map(adaptRepo), total: repos?.data.length ?? 0, page: 1, hasMore: (repos?.data.length ?? 0) > 12, loaded: true },
+          skill: { items: (skills?.data ?? []).slice(0, SECTION_SIZE).map(adaptSkill), total: skills?.data.length ?? 0, page: 1, hasMore: (skills?.data.length ?? 0) > SECTION_SIZE, loaded: true },
+          repo: { items: (repos?.data ?? []).slice(0, SECTION_SIZE).map(adaptRepo), total: repos?.data.length ?? 0, page: 1, hasMore: (repos?.data.length ?? 0) > SECTION_SIZE, loaded: true },
         }
       : {},
   );
-  const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<SortKey>('newest');
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [initialLoading, setInitialLoading] = useState(true);
+  const [activeChip, setActiveChip] = useState<DiscoverType>('tool');
+  const [expanding, setExpanding] = useState<Partial<Record<DiscoverType, boolean>>>({});
   const { isFavoriteAny } = useAllFavorites();
   const stateRef = useRef(state);
   stateRef.current = state;
-  const loadingRef = useRef(false);
   const generationRef = useRef(0);
 
   const fetchPage = useCallback(
-    async (type: DiscoverType, page: number, limit: number, sortKey: SortKey, generation: number) => {
+    async (type: DiscoverType, page: number, sortKey: SortKey, generation: number) => {
       const source = SOURCES.find((s) => s.type === type);
       if (!source) return;
       try {
-        const { items, total, hasMore } = await source.browseItems(new AbortController().signal, sortKey, page, limit);
+        const { items, total, hasMore } = await source.browseItems(new AbortController().signal, sortKey, page, SECTION_SIZE);
         if (generation !== generationRef.current) return;
         setState((prev) => {
           const existing = page === 1 ? [] : (prev[type]?.items ?? []);
@@ -132,99 +130,65 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
     [],
   );
 
-  // (Re)load first page(s) whenever sort or filter scope changes.
+  // (Re)load every section's first 12 whenever the sort changes.
   useEffect(() => {
     const generation = ++generationRef.current;
-    setInitialLoading(true);
-    const types: DiscoverType[] =
-      filter === 'all' ? SOURCES.map((s) => s.type) : [filter];
-    const limit = filter === 'all' ? ALL_PAGE_SIZE : PAGE_SIZE;
-    // Reset only the sources we are about to reload, keeping SSR rows visible
-    // until fresh data lands (no flash of empty feed).
-    Promise.all(types.map((type) => fetchPage(type, 1, limit, sort, generation))).finally(() => {
-      if (generation === generationRef.current) setInitialLoading(false);
-    });
-  }, [filter, sort, fetchPage]);
+    void Promise.all(SOURCES.map((s) => fetchPage(s.type, 1, sort, generation)));
+  }, [sort, fetchPage]);
 
-  const activeTypes: DiscoverType[] = filter === 'all' ? SOURCES.map((s) => s.type) : [filter];
-  const hasMore = activeTypes.some((type) => state[type]?.hasMore);
-  const anyLoaded = activeTypes.some((type) => state[type]?.loaded);
+  const showMore = useCallback(
+    async (type: DiscoverType) => {
+      const current = stateRef.current[type];
+      if (!current?.loaded || !current.hasMore || expanding[type]) return;
+      setExpanding((prev) => ({ ...prev, [type]: true }));
+      try {
+        await fetchPage(type, current.page + 1, sort, generationRef.current);
+      } finally {
+        setExpanding((prev) => ({ ...prev, [type]: false }));
+      }
+    },
+    [expanding, fetchPage, sort],
+  );
 
-  const loadMore = useCallback(async () => {
-    if (loadingRef.current || initialLoading) return;
-    const types = (filter === 'all' ? SOURCES.map((s) => s.type) : [filter]).filter(
-      (type) => stateRef.current[type]?.hasMore && stateRef.current[type]?.loaded,
-    );
-    if (!types.length) return;
-    loadingRef.current = true;
-    setLoadingMore(true);
-    const generation = generationRef.current;
-    const limit = filter === 'all' ? ALL_PAGE_SIZE : PAGE_SIZE;
-    try {
-      await Promise.all(
-        types.map((type) => fetchPage(type, (stateRef.current[type]?.page ?? 1) + 1, limit, sort, generation)),
-      );
-    } finally {
-      loadingRef.current = false;
-      setLoadingMore(false);
-    }
-  }, [filter, sort, initialLoading, fetchPage]);
+  const jumpTo = useCallback((type: DiscoverType) => {
+    setActiveChip(type);
+    const node = document.getElementById(`browse-${type}`);
+    if (!node) return;
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    node.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }, []);
 
-  const sentinelRef = useRef<HTMLDivElement>(null);
+  // Scrollspy: highlight the chip of the section currently in view.
   useEffect(() => {
-    const node = sentinelRef.current;
-    if (!node || typeof IntersectionObserver === 'undefined') return;
+    if (typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) void loadMore();
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const type = entry.target.id.replace('browse-', '') as DiscoverType;
+            setActiveChip(type);
+          }
+        }
       },
-      { rootMargin: '700px 0px' },
+      { rootMargin: '-30% 0px -60% 0px' },
     );
-    observer.observe(node);
-    // Fallback for fast jumps/flings that skip past the sentinel between
-    // observer samples: load when it is above the viewport too.
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        if (node.getBoundingClientRect().top < window.innerHeight + 700) void loadMore();
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [loadMore]);
-
-  const items = useMemo(() => {
-    const list =
-      filter === 'all'
-        ? interleave(SOURCES.map((s) => state[s.type]?.items ?? []))
-        : (state[filter]?.items ?? []);
-    const filtered = showFavorites ? list.filter((item) => isFavoriteAny(item.type, item.title)) : list;
-    return filtered.slice(0, RENDER_CAP);
-  }, [filter, state, showFavorites, isFavoriteAny]);
-
-  const totalCount =
-    filter === 'all'
-      ? SOURCES.reduce((sum, s) => sum + (state[s.type]?.total ?? 0), 0)
-      : (state[filter]?.total ?? 0);
-  const seeAll = filter === 'all' ? '/tools' : (SOURCES.find((s) => s.type === filter)?.seeAllHref ?? '/tools');
-  const exhausted = anyLoaded && !hasMore && !initialLoading;
+    for (const source of SOURCES) {
+      const node = document.getElementById(`browse-${source.type}`);
+      if (node) observer.observe(node);
+    }
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section aria-labelledby="discover-feed-title">
       <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300">Everything, mixed together</p>
+          <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300">Browse by type</p>
           <h2 id="discover-feed-title" className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
             {sort === 'newest' ? 'Latest additions' : 'Popular right now'}
           </h2>
         </div>
-        <div role="tablist" aria-label="Feed order" className="inline-flex w-fit rounded-lg border border-black/10 bg-white p-1 dark:border-white/10 dark:bg-[#14120e]">
+        <div role="tablist" aria-label="Section order" className="inline-flex w-fit rounded-lg border border-black/10 bg-white p-1 dark:border-white/10 dark:bg-[#14120e]">
           {TABS.map((tab) => (
             <button
               key={tab.key}
@@ -243,17 +207,16 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
         </div>
       </div>
 
-      <div className="sticky top-14 z-30 -mx-4 mb-3 flex gap-2 overflow-x-auto bg-[#fffaf0]/92 px-4 py-2 backdrop-blur [scrollbar-width:none] dark:bg-[#100e0a]/92 sm:mx-0 sm:flex-wrap sm:px-0">
-        {FILTERS.map((item) => {
-          const active = filter === item.key;
-          const count = item.key === 'all' ? totalCount : (state[item.key]?.total ?? 0);
-          const showCount = item.key === 'all' ? totalCount > 0 : Boolean(state[item.key]?.loaded);
+      <div className="sticky top-14 z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-[#fffaf0]/92 px-4 py-2 backdrop-blur [scrollbar-width:none] dark:bg-[#100e0a]/92 sm:mx-0 sm:flex-wrap sm:px-0">
+        {SOURCES.map((source) => {
+          const active = activeChip === source.type;
+          const section = state[source.type];
           return (
             <button
-              key={item.key}
+              key={source.type}
               type="button"
               aria-pressed={active}
-              onClick={() => setFilter(item.key)}
+              onClick={() => jumpTo(source.type)}
               className={cn(
                 'inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors',
                 active
@@ -261,52 +224,80 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                   : 'border-black/10 bg-white text-zinc-600 hover:border-amber-500/50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:text-zinc-50',
               )}
             >
-              {item.label}
-              {showCount && <span className="font-mono text-[11px] tabular-nums opacity-65">{count.toLocaleString()}</span>}
+              {CHIP_LABELS[source.type]}
+              {section?.loaded && section.total > 0 && (
+                <span className="font-mono text-[11px] tabular-nums opacity-65">{section.total.toLocaleString()}</span>
+              )}
             </button>
           );
         })}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]">
-        {items.map((item, index) => (
-          <div key={`${item.type}-${item.id}`} className="[content-visibility:auto] [contain-intrinsic-size:auto_76px]">
-            <DiscoverCard
-              item={item}
-              rank={index + 1}
-              showType
-              style={{ animationDelay: `${Math.min(index, 10) * 35}ms` }}
-            />
-          </div>
-        ))}
-        {initialLoading && items.length === 0 && <Skeletons count={8} />}
-        {!initialLoading && items.length === 0 && (
-          <p className="px-4 py-16 text-center text-sm text-zinc-500 dark:text-zinc-400">Nothing to show right now. Try a search above.</p>
-        )}
-        {loadingMore && (
-          <div className="flex justify-center border-t border-black/5 py-4 dark:border-white/5">
-            <CatLoading label="Fetching more" size={56} />
-          </div>
-        )}
-        {exhausted && items.length > 0 && (
-          <p className="border-t border-black/5 px-4 py-5 text-center font-mono text-xs text-zinc-500 dark:border-white/5 dark:text-zinc-400">
-            {items.length >= RENDER_CAP
-              ? `Showing ${RENDER_CAP} rows — browse a collection for the full list.`
-              : "That's everything. The cat checked twice."}
-          </p>
-        )}
-      </div>
-      <div ref={sentinelRef} aria-hidden="true" className="h-2" />
+      <div className="space-y-12">
+        {SOURCES.map((source) => {
+          const section = state[source.type];
+          const allItems = section?.items ?? [];
+          const items = showFavorites ? allItems.filter((item) => isFavoriteAny(item.type, item.title)) : allItems;
+          const title = sectionTitle(source.type, sort);
+          return (
+            <section key={source.type} id={`browse-${source.type}`} aria-labelledby={`browse-${source.type}-title`} className="scroll-mt-32">
+              <div className="mb-3 flex items-end justify-between gap-3">
+                <h3 id={`browse-${source.type}-title`} className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+                  {title}
+                  {section?.loaded && section.total > 0 && (
+                    <span className="ml-2 align-middle font-mono text-xs font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">
+                      {section.total.toLocaleString()}
+                    </span>
+                  )}
+                </h3>
+                <Link
+                  to={source.seeAllHref}
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200"
+                >
+                  See all {CHIP_LABELS[source.type]} <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </Link>
+              </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-          {filter === 'all'
-            ? `${totalCount.toLocaleString()} listings across tools, MCP, prompts, skills, repos, models & datasets`
-            : `${totalCount.toLocaleString()} ${filter} listings${filter === 'model' || filter === 'dataset' ? ' · Hugging Face trending via trending-collection' : ''}`}
-        </p>
-        <Link to={seeAll} className="font-bold text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200">
-          Browse all →
-        </Link>
+              <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]">
+                {items.map((item, index) => (
+                  <div key={`${item.type}-${item.id}`} className="[content-visibility:auto] [contain-intrinsic-size:auto_76px]">
+                    <DiscoverCard
+                      item={item}
+                      rank={index + 1}
+                      showType={false}
+                      style={{ animationDelay: `${Math.min(index, 10) * 35}ms` }}
+                    />
+                  </div>
+                ))}
+                {!section?.loaded && items.length === 0 && <Skeletons count={4} />}
+                {section?.loaded && items.length === 0 && (
+                  <p className="px-4 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+                    Nothing here right now. <Link to={source.seeAllHref} className="font-bold text-amber-700 dark:text-amber-300">See all {CHIP_LABELS[source.type]} →</Link>
+                  </p>
+                )}
+                {expanding[source.type] && (
+                  <div className="flex justify-center border-t border-black/5 py-4 dark:border-white/5">
+                    <CatLoading label={`Fetching more ${CHIP_LABELS[source.type]}`} size={56} />
+                  </div>
+                )}
+                {section?.loaded && section.hasMore && items.length > 0 && !expanding[source.type] && (
+                  <button
+                    type="button"
+                    onClick={() => void showMore(source.type)}
+                    className="w-full border-t border-black/5 px-4 py-3.5 text-sm font-bold text-amber-700 transition-colors hover:bg-amber-50 dark:border-white/5 dark:text-amber-300 dark:hover:bg-white/5"
+                  >
+                    Show more {CHIP_LABELS[source.type]} ↓
+                  </button>
+                )}
+              </div>
+              {(source.type === 'model' || source.type === 'dataset') && (
+                <p className="mt-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  Hugging Face trending via trending-collection
+                </p>
+              )}
+            </section>
+          );
+        })}
       </div>
     </section>
   );

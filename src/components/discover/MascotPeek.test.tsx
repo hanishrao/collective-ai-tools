@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { MascotPeek } from './MascotPeek';
 
-vi.mock('./MascotLeaderboard', () => ({ MascotLeaderboard: () => <p>board content</p> }));
+vi.mock('./MascotLeaderboard', () => ({ MascotLeaderboard: () => <p>top 5 content</p> }));
 
 beforeEach(() => {
   vi.mocked(localStorage.getItem).mockReset();
@@ -22,10 +22,10 @@ const setup = () => render(<MemoryRouter><MascotPeek /></MemoryRouter>);
 it('peeks with a hint on the first visit and opens the leaderboard sheet when tapped', () => {
   setup();
   expect(screen.getByText(/hi! top 5/i)).toBeInTheDocument();
-  expect(screen.queryByText('board content')).toBeNull();
+  expect(screen.queryByText('top 5 content')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: /open the top 5 leaderboard/i }));
   expect(screen.getByRole('dialog')).toHaveAttribute('open');
-  expect(screen.getByText('board content')).toBeInTheDocument();
+  expect(screen.getByText('top 5 content')).toBeInTheDocument();
   expect(screen.queryByText(/hi! top 5/i)).toBeNull();
 });
 
@@ -35,9 +35,9 @@ it('does not show the hint again once the sheet has been opened before', () => {
   expect(screen.queryByText(/hi! top 5/i)).toBeNull();
 });
 
-it('closes the sheet from its close button and unmounts the board', () => {
+it('closes the sheet from its close button and unmounts the sheet content', () => {
   setup();
   fireEvent.click(screen.getByRole('button', { name: /open the top 5 leaderboard/i }));
   fireEvent.click(screen.getByRole('button', { name: /close/i }));
-  expect(screen.queryByText('board content')).toBeNull();
+  expect(screen.queryByText('top 5 content')).toBeNull();
 });
