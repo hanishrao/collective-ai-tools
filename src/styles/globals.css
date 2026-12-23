@@ -781,13 +781,10 @@ body[data-theme='dark'] .public-ssr .public-cards li { border-color: #3f3a30; }
   position: relative;
   aspect-ratio: 1;
 }
-/* Sync unit: cat layers, pose sprite, board pixels and the data overlay are
-   all descendants, and pose transforms apply HERE — never to the sprite or
-   board alone — so board + data move together pixel-identically. */
+/* Still unit: cat, black board and data overlay never transform.
+   Only the eye band and tail tip overlays inside move. */
 .ml-unit {
   position: relative;
-  transform-origin: 50% 88%;
-  will-change: transform;
 }
 .ml-layer {
   display: block;
@@ -796,52 +793,8 @@ body[data-theme='dark'] .public-ssr .public-cards li { border-color: #3f3a30; }
   image-rendering: pixelated;
   transition: filter 0.3s ease;
 }
-.ml-figure:hover .ml-layer,
-.ml-figure:hover .ml-sprite {
+.ml-figure:hover .ml-layer {
   filter: brightness(1.12);
-}
-/* Sprite frames draw the cat larger than the loop canvas. Each pose gets its own box, measured from its amber
-   board border, so the board lands on the loop's board pixels and the list never jumps when the pose swaps. */
-.ml-sprite {
-  position: absolute;
-  left: 4.42%;
-  top: 2.19%;
-  width: 92.18%;
-  aspect-ratio: 942 / 938;
-  background-image: url('/mascot/sprite.webp');
-  background-size: 400% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  visibility: hidden;
-}
-.ml-figure.is-giggle .ml-sprite,
-.ml-figure.is-wave .ml-sprite,
-.ml-figure.is-tilt .ml-sprite {
-  visibility: visible;
-}
-/* Pose frames redraw the board slightly differently, so during a pose the board area keeps the loop's own
-   board pixels: base layers are clipped to the board and each pose frame has the board cut out. */
-.ml-figure:is(.is-giggle, .is-wave, .is-tilt) .ml-layer {
-  clip-path: inset(61.64% 29.54% 9.54% 22.36%);
-}
-.ml-figure.is-giggle .ml-sprite {
-  left: 4.35%;
-  top: 1.66%;
-  width: 92.54%;
-  background-position: 33.333% 0;
-  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 65.08%, 71.44% 65.08%, 71.44% 96.34%, 19.46% 96.34%, 19.46% 65.08%);
-}
-.ml-figure.is-wave .ml-sprite {
-  top: 2.56%;
-  background-position: 66.666% 0;
-  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 64.35%, 71.64% 64.35%, 71.64% 95.74%, 19.46% 95.74%, 19.46% 64.35%);
-}
-.ml-figure.is-tilt .ml-sprite {
-  left: 4.35%;
-  top: 2.4%;
-  width: 92.54%;
-  background-position: 100% 0;
-  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 64.27%, 71.44% 64.27%, 71.44% 95.54%, 19.46% 95.54%, 19.46% 64.27%);
 }
 .ml-poke {
   position: absolute;
@@ -953,62 +906,7 @@ body[data-theme='dark'] .ml-backdrop::after {
 body:not([data-theme='dark']) .ml-layer {
   filter: saturate(1.06) contrast(1.03);
 }
-/* Pose frames have the board cut out; the base layer keeps the board pixels
-   (clipped above) and the data overlay sits on top. All three are inside
-   .ml-unit, so pose transforms move them as one rigid piece. */
-.ml-figure.is-sleep .ml-sprite {
-  visibility: visible;
-  left: 4.35%;
-  top: 1.66%;
-  width: 92.54%;
-  background-position: 33.333% 0;
-  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 65.08%, 71.44% 65.08%, 71.44% 96.34%, 19.46% 96.34%, 19.46% 65.08%);
-}
-.ml-figure.is-sleep .ml-layer {
-  clip-path: inset(61.64% 29.54% 9.54% 22.36%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Transforms target .ml-unit (cat + board + data as one rigid piece),
-     never the sprite/board/data alone. Angles stay small so the list
-     remains readable while it moves WITH the board. */
-  .ml-figure.is-giggle .ml-unit { animation: ml-giggle 0.35s ease-in-out 4; }
-  .ml-figure.is-wave .ml-unit { animation: ml-wave 0.4s ease-in-out 3; }
-  .ml-figure.is-tilt .ml-unit { animation: ml-tilt 0.9s ease-in-out 1; }
-  .ml-figure.is-sleep .ml-unit { animation: ml-breathe 3.2s ease-in-out infinite; }
-  .ml-zzz { animation: ml-zzz 2.4s ease-in-out infinite; }
-}
-@keyframes ml-giggle {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(-0.9deg) translateY(-0.5%); }
-  75% { transform: rotate(0.9deg) translateY(0.15%); }
-}
-@keyframes ml-wave {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-1deg) translateY(-0.35%); }
-}
-@keyframes ml-tilt {
-  0%, 100% { transform: rotate(0deg); }
-  40% { transform: rotate(1.2deg); }
-}
-@keyframes ml-breathe {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(1.006) translateY(-0.2%); }
-}
-.ml-zzz {
-  position: absolute;
-  left: 70%;
-  top: 16%;
-  z-index: 2;
-  font: 700 clamp(12px, 3.4cqw, 18px) ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #b45309;
-  pointer-events: none;
-}
-body[data-theme='dark'] .ml-zzz { color: #ffb020; }
-@keyframes ml-zzz {
-  0%, 100% { transform: translateY(0); opacity: 0.65; }
-  50% { transform: translateY(-8px); opacity: 1; }
-}
-/* Blink: closed-eye band from the giggle frame overlaid on the eyes only. */
+/* Blink: closed-eye band from the sprite frame overlaid on the eyes only. */
 .ml-eyes {
   position: absolute;
   left: 4.35%;
@@ -1024,7 +922,41 @@ body[data-theme='dark'] .ml-zzz { color: #ffb020; }
   visibility: hidden;
   pointer-events: none;
 }
-.ml-figure.is-blink:not(.is-giggle):not(.is-sleep) .ml-eyes { visibility: visible; }
+.ml-figure.is-blink .ml-eyes { visibility: visible; }
+/* Eye movement: the poster's own eye band, clipped and shifted a few
+   pixels left/right. Dark fur at the clip edges blends into the face. */
+.ml-eyes-look {
+  position: absolute;
+  inset: 0;
+  background-image: url('/mascot/poster.webp');
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  clip-path: inset(35.2% 40.5% 54.3% 20.2%);
+  pointer-events: none;
+  transition: transform 0.35s ease;
+}
+.ml-figure.is-look-left .ml-eyes-look { transform: translateX(-1%); }
+.ml-figure.is-look-right .ml-eyes-look { transform: translateX(1%); }
+/* Tail wag: only the curled tail tip (right side), clipped from the
+   poster itself and rotated gently around its base. Board untouched. */
+.ml-tail {
+  position: absolute;
+  inset: 0;
+  background-image: url('/mascot/poster.webp');
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  clip-path: inset(75% 10.7% 7.1% 78.6%);
+  transform-origin: 79% 92%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-tail { animation: ml-tail-wag 1.6s ease-in-out infinite alternate; }
+}
+@keyframes ml-tail-wag {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+.ml-hi { width: auto; }
 
 /* Phone entry point: the cat's head sits behind the search box so the box hides its chin. */
 .ml-peek {

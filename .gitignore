@@ -77,6 +77,7 @@ public/*
 !public/robots.txt
 !public/sitemap-pages.xml
 !public/mascot/
+!public/favicon.svg
 
 # Storybook build outputs
 .out
