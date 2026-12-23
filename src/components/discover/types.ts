@@ -15,6 +15,7 @@ export interface DiscoverItem {
   logoUrl?: string;
   externalUrl?: string;
   stars?: number;
+  createdAt?: string;
 }
 
 export type GroupStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error';

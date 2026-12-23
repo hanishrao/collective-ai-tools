@@ -23,23 +23,36 @@ export function createApiClient({
     if (url.origin !== new URL(apiOrigin).origin)
       throw Object.assign(new Error('Public API unavailable'), { status: 400 });
     const key = url.href;
-    if (cacheTtlMs > 0) {
-      const hit = cache.get(key);
-      if (hit && hit.expires > Date.now()) {
-        onData?.(endpoint, hit.data);
-        return hit.data;
-      }
-      cache.delete(key);
+    const stale = cacheTtlMs > 0 ? cache.get(key) : undefined;
+    if (stale && stale.expires > Date.now()) {
+      onData?.(endpoint, stale.data);
+      return stale.data;
     }
-    const response = await fetchImpl(url.href, {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(timeoutMs),
-      redirect: 'error',
-    });
-    if (!response.ok)
+    let response;
+    try {
+      response = await fetchImpl(url.href, {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(timeoutMs),
+        redirect: 'error',
+      });
+    } catch (error) {
+      // Stale-if-error: upstream rate limits (429 from shared serverless
+      // egress) must not take SSR down when we have recent public data.
+      if (stale) {
+        onData?.(endpoint, stale.data);
+        return stale.data;
+      }
+      throw error;
+    }
+    if (!response.ok) {
+      if (stale) {
+        onData?.(endpoint, stale.data);
+        return stale.data;
+      }
       throw Object.assign(new Error('Public API unavailable'), {
         status: response.status,
       });
+    }
     const data = await response.json();
     if (cacheTtlMs > 0) {
       if (cache.size >= MAX_ENTRIES) cache.delete(cache.keys().next().value);

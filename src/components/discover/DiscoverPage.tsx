@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { DiscoverHero } from './DiscoverHero';
 import { SearchResults } from './SearchResults';
 import { DiscoverBrowse } from './DiscoverBrowse';
+import { DiscoverSections } from './DiscoverSections';
 import { MascotLeaderboard } from './MascotLeaderboard';
 import { MascotPeek } from './MascotPeek';
 import { HOME_DESCRIPTION } from '../../../ssr/site-content.mjs';
@@ -108,6 +109,8 @@ export default function DiscoverPage() {
             Submit your tool <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </aside>
+
+        {!query.trim() && !showFavorites && <DiscoverSections />}
 
         <section aria-labelledby="what-is-collective" className="mt-16 grid gap-6 border-t border-black/10 pt-10 dark:border-white/10 md:grid-cols-3">
           <div>

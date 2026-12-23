@@ -34,4 +34,15 @@ describe('public API client cache', () => {
     await expect(getJson('/api/stats')).resolves.toEqual({ ok: 1 });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
+
+  it('serves stale data when upstream rate-limits after TTL expiry', async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ data: [1] }) })
+      .mockResolvedValueOnce({ ok: false, status: 429 });
+    const getJson = createApiClient({ fetchImpl, cacheTtlMs: 1 });
+    await expect(getJson('/api/stats')).resolves.toEqual({ data: [1] });
+    await new Promise(resolve => setTimeout(resolve, 5));
+    await expect(getJson('/api/stats')).resolves.toEqual({ data: [1] });
+  });
 });

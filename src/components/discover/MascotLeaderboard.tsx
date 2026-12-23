@@ -101,7 +101,11 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
               onMouseEnter={sayHi}
               className="ml-poke"
             />
-            {result.state === 'loading' && <div aria-hidden="true" className="ml-board ml-shimmer" />}
+            {result.state === 'loading' && (
+              <div className="ml-board ml-shimmer" role="status" aria-label="Loading top tools">
+                <p className="ml-empty">Loading top tools…</p>
+              </div>
+            )}
             {result.state !== 'loading' && top.length === 0 && (
               <p className="ml-board ml-empty">Leaderboard is napping, check back soon.</p>
             )}
