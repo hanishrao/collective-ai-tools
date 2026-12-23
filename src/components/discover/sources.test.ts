@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { adaptTool, adaptMcp, adaptPrompt, adaptSkill, adaptRepo } from './sources';
+import { adaptTool, adaptMcp, adaptPrompt, adaptSkill, adaptRepo, adaptHuggingFace } from './sources';
 
 describe('discover adapters', () => {
   it('adaptTool links an existing AITool to its detail page', () => {
@@ -66,5 +66,21 @@ describe('discover adapters', () => {
   it('marks curated-source prompts verified, leaves user prompts unverified', () => {
     expect(adaptPrompt({ _id: 'p', title: 'T', content: 'c', tags: [], source: 'anthropic' } as any).verified).toBe(true);
     expect(adaptPrompt({ _id: 'p', title: 'T', content: 'c', tags: [], source: 'user' } as any).verified).toBeUndefined();
+  });
+
+  it('adaptHuggingFace exposes task, license, downloads, likes, and trending score', () => {
+    const item = adaptHuggingFace({
+      rank: 1, id: 'mistralai/example', url: 'https://huggingface.co/mistralai/example',
+      downloads_30d: 29753, likes: 2439, trending_score: 2117,
+      licenses: ['other'], task: 'image-text-to-text', tags: ['en', 'license:other'],
+    }, 'models');
+    expect(item).toMatchObject({
+      type: 'model', title: 'mistralai/example', href: 'https://huggingface.co/mistralai/example',
+      external: true, meta: 'image-text-to-text',
+    });
+    expect(item.subtitle).toContain('license other');
+    expect(item.subtitle).toContain('29,753 downloads (30d)');
+    expect(item.subtitle).toContain('2,439 likes');
+    expect(item.subtitle).toContain('trending 2,117');
   });
 });

@@ -5,6 +5,7 @@ import { withUtm } from '@/lib/outbound';
 import { captureEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { useFavorites } from '@/hooks/useFavorites';
+import type { FavoriteType } from '@/lib/favoritesStore';
 import { ListingLogo } from '@/components/listing/ListingLogo';
 import { PricingBadge } from '@/components/listing/PricingBadge';
 import type { DiscoverItem } from './types';
@@ -20,7 +21,8 @@ export function DiscoverCard({
   showType?: boolean;
   rank?: number;
 }) {
-  const { isFavorite, toggleFavorite, canSave } = useFavorites(item.type);
+  const saveable = item.type !== 'model' && item.type !== 'dataset';
+  const { isFavorite, toggleFavorite, canSave } = useFavorites(saveable ? (item.type as FavoriteType) : 'repo');
   const favorited = isFavorite(item.title);
   const onClick = () => captureEvent('discover_click', { type: item.type, id: item.id, title: item.title });
   const tags = item.tags.filter(
@@ -82,6 +84,7 @@ export function DiscoverCard({
         </div>
       </div>
       <div className="relative z-10 flex shrink-0 items-center gap-1">
+        {saveable && (
         <button
           type="button"
           disabled={!canSave}
@@ -99,6 +102,7 @@ export function DiscoverCard({
         >
           <Bookmark className={cn('h-4 w-4', favorited && 'fill-current')} />
         </button>
+        )}
         <span aria-hidden="true" className="hidden items-center gap-1 text-sm font-semibold text-zinc-500 transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-300 sm:inline-flex">
           Visit <ArrowUpRight className="h-4 w-4" />
         </span>

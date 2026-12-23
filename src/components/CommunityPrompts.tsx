@@ -37,13 +37,18 @@ interface CommunityPromptsProps {
   showHeader?: boolean;
 }
 
+const PROMPT_FETCH_LIMIT = 500;
+const PAGE_SIZE = 50;
+
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500';
 
 const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }) => {
   const { user } = useAuth();
-  const initial = usePublicData<{ prompts: Prompt[] }>('/api/prompts?limit=50&sort=rating');
+  const initial = usePublicData<{ prompts: Prompt[]; total?: number }>(`/api/prompts?limit=${PROMPT_FETCH_LIMIT}&sort=rating`);
   const [prompts, setPrompts] = useState<Prompt[]>(initial?.prompts ?? []);
+  const [total, setTotal] = useState(initial?.total ?? initial?.prompts.length ?? 0);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [loading, setLoading] = useState(!initial);
   const [search, setSearch] = useState('');
   const [copyId, setCopyId] = useState<string | null>(null);
@@ -53,14 +58,17 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
     try {
       setLoading(!initial);
       const query = new URLSearchParams({
-        limit: '50',
+        limit: String(PROMPT_FETCH_LIMIT),
         sort: 'rating'
       });
       if (search) query.append('search', search);
 
       const res = await fetch(`/api/prompts?${query.toString()}`);
       const data = await res.json();
-      if (data.prompts) setPrompts(data.prompts);
+      if (data.prompts) {
+        setPrompts(data.prompts);
+        setTotal(typeof data.total === 'number' ? data.total : data.prompts.length);
+      }
     } catch (err) {
 
       console.error('Failed to fetch prompts:', err);
@@ -123,6 +131,12 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
     ? (isDefaultView ? fabricFirst(prompts) : prompts)
     : prompts.filter(p => p.source === activeFilter);
   const fabricCount = filteredPrompts.filter(p => p.source === 'fabric').length;
+  const visiblePrompts = filteredPrompts.slice(0, visibleCount);
+  const displayCount = isDefaultView ? Math.max(total, filteredPrompts.length) : filteredPrompts.length;
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [search, activeFilter]);
 
   return (
     <section className="relative text-zinc-950 dark:text-zinc-50">
@@ -197,7 +211,7 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
         ) : (
             <>
             <p className="mb-4 text-sm text-zinc-500 dark:text-zinc-400">
-              {filteredPrompts.length} prompt{filteredPrompts.length !== 1 ? 's' : ''}
+              {displayCount.toLocaleString()} prompt{displayCount !== 1 ? 's' : ''}
               {isDefaultView && fabricCount > 0
                 ? ` — Fabric first, then ranked by community votes`
                 : `, ranked by community votes`}
@@ -206,7 +220,7 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
               aria-label="Community prompts ranked by votes"
               className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900"
             >
-                {filteredPrompts.map((prompt, index) => (
+                {visiblePrompts.map((prompt, index) => (
                     <li
                         key={prompt._id}
                         className="group flex cursor-pointer items-start gap-3 p-4 transition-colors hover:bg-amber-400/10 sm:gap-5 sm:p-5"
@@ -293,6 +307,20 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
                     </li>
                 ))}
             </ol>
+            {visibleCount < filteredPrompts.length && (
+              <div className="mt-6 text-center">
+                <p className="mb-3 text-sm text-zinc-500 dark:text-zinc-400">
+                  Showing {visiblePrompts.length.toLocaleString()} of {filteredPrompts.length.toLocaleString()}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  className={cn('inline-flex h-11 items-center rounded-md border border-zinc-300 bg-white px-5 text-sm font-black text-zinc-950 transition-colors hover:border-amber-500 hover:bg-amber-400/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50', focusRing)}
+                >
+                  Show more prompts
+                </button>
+              </div>
+            )}
             </>
         )}
       </div>

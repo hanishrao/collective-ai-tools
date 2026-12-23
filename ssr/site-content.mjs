@@ -40,8 +40,8 @@ export const PAGES = [
   },
   {
     path: '/trending',
-    name: 'Trending Repositories',
-    description: 'Trending AI repositories on GitHub.',
+    name: 'Trending Repos, Models & Datasets',
+    description: 'Daily trending AI repositories on GitHub plus Hugging Face models and datasets ranked by trending score, downloads, and likes.',
   },
   {
     path: '/leaderboard',

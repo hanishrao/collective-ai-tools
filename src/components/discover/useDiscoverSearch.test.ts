@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useDiscoverSearch } from './useDiscoverSearch';
+import { clearHuggingFaceCacheForTests } from '@/lib/huggingFaceTrending';
 
 const fetchMock = vi.mocked(global.fetch);
 
@@ -9,6 +10,7 @@ function ok(json: any) {
 }
 
 beforeEach(() => {
+  clearHuggingFaceCacheForTests();
   fetchMock.mockReset();
   fetchMock.mockImplementation((input: any) => {
     const url = String(input);
@@ -17,6 +19,7 @@ beforeEach(() => {
     if (url.includes('/api/prompts')) return ok({ prompts: [{ _id: 'p1', title: 'P', content: 'c', tags: [] }] });
     if (url.includes('/api/skills')) return ok({ data: [{ id: 's1', name: 'S', description: 'd', repo: 'https://r', tags: [] }] });
     if (url.includes('/api/trending-repos')) return ok({ data: [{ title: 'langchain-repo', link: 'https://g', description: 'd', language: 'Python' }] });
+    if (url.includes('huggingface/daily/')) return ok({ items: [{ rank: 1, id: 'org/langchain-model', url: 'https://huggingface.co/org/langchain-model', task: 'text-generation' }] });
     return ok({});
   });
 });
