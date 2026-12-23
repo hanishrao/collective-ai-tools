@@ -172,6 +172,7 @@ Use these hashtags in search to filter out the tools
 - [AI Transcription by Riverside](https://riverside.fm/transcription) - Video and audio transcription `#free`
 - [Audiogen](https://www.audiogen.co/) - Elevate Your Creations with AI-Generated Sounds `#freemium`
 - [CrystalSound](https://crystalsound.ai/) - Experience noise-free audio with AI. `#freemium`
+- [Cue by Sophon](https://heycue.io/) - Local-first AI meeting notes, live transcription, and voice dictation app for macOS and Windows with on-device Gemma 4 support (featured in Google DeepMind Gemmaverse). `#freemium` `#transcription`
 - [Diktatorial Suite](https://diktatorial.com) - Audio mastering and music enhancer with text prompts. `#freemium`
 - [Dubverse](https://dubverse.ai/text-to-speech/) - AI-powered text-to-speech with Dubverse is accurate, real, and fast! Type, paste, or upload a document & convert text to speech for free. `#freemium`
 - [ElevenLabs](https://elevenlabs.io/) - AI-powered text-to-speech and voice cloning technology. `#freemium`
