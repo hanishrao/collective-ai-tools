@@ -17,6 +17,11 @@
  *
  * Payload: POST { items, dryRun } where items are
  * { name, url, description, category, pricingTag, flags }.
+ * The backend caps a payload at 500 items, so items are sent in
+ * sequential batches of BATCH_SIZE; created/updated/unchanged/warnings
+ * are aggregated across batches. If a batch fails, syncing stops and
+ * the error names the failed batch (earlier batches may already have
+ * been applied; re-running is safe because sync is idempotent upsert).
  *
  * The secret and the endpoint URL are never logged. Exits non-zero on
  * missing configuration, network failure, or a non-2xx response.
@@ -29,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { parseReadmeFile } from './parse-readme-tools.mjs';
 
 const REQUEST_TIMEOUT_MS = 30_000;
+export const BATCH_SIZE = 400;
 
 function redact(text, secrets) {
   let out = String(text);
@@ -36,6 +42,21 @@ function redact(text, secrets) {
     if (secret) out = out.split(secret).join('[redacted]');
   }
   return out;
+}
+
+export function chunkItems(items, size = BATCH_SIZE) {
+  const batches = [];
+  for (let i = 0; i < items.length; i += size) {
+    batches.push(items.slice(i, i + size));
+  }
+  return batches;
+}
+
+// Backend counts may arrive as numbers or as arrays of entries.
+function countOf(value) {
+  if (Array.isArray(value)) return value.length;
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
 export async function syncReadme(env = process.env, fetchImpl = fetch) {
@@ -70,43 +91,82 @@ export async function syncReadme(env = process.env, fetchImpl = fetch) {
     return { items: 0, warnings: warnings.length, dryRun, skipped: true };
   }
 
-  let response;
-  try {
-    response = await fetchImpl(url, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-sync-secret': secret,
-      },
-      body: JSON.stringify({ items, dryRun }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-  } catch (error) {
-    throw new Error(
-      `Sync request failed: ${redact(error.message, [url, secret])}`
+  const batches = chunkItems(items);
+  const totals = { created: 0, updated: 0, unchanged: 0, warnings: 0 };
+  const backendWarnings = [];
+
+  for (let index = 0; index < batches.length; index += 1) {
+    const batch = batches[index];
+    const label = `batch ${index + 1}/${batches.length} (${batch.length} item(s))`;
+
+    let response;
+    try {
+      response = await fetchImpl(url, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-sync-secret': secret,
+        },
+        body: JSON.stringify({ items: batch, dryRun }),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+    } catch (error) {
+      throw new Error(
+        `Sync request failed on ${label}: ${redact(error.message, [url, secret])}` +
+          (index > 0
+            ? ` (${index} earlier batch(es) already applied; re-run to retry)`
+            : '')
+      );
+    }
+
+    const bodyText = await response.text().catch(() => '');
+    if (!response.ok) {
+      throw new Error(
+        `Sync endpoint returned HTTP ${response.status} on ${label}: ${redact(bodyText.slice(0, 500), [url, secret])}` +
+          (index > 0
+            ? ` (${index} earlier batch(es) already applied; re-run to retry)`
+            : '')
+      );
+    }
+
+    let result = null;
+    try {
+      result = JSON.parse(bodyText);
+    } catch {
+      // Non-JSON success body; counts stay at zero for this batch.
+    }
+    if (result && typeof result === 'object') {
+      totals.created += countOf(result.created);
+      totals.updated += countOf(result.updated);
+      totals.unchanged += countOf(result.unchanged);
+      totals.warnings += countOf(result.warnings);
+      if (Array.isArray(result.warnings)) {
+        backendWarnings.push(...result.warnings);
+      }
+    }
+    console.log(
+      `Synced ${label}, HTTP ${response.status}, dryRun=${dryRun}`
     );
   }
 
-  const bodyText = await response.text().catch(() => '');
-  if (!response.ok) {
-    throw new Error(
-      `Sync endpoint returned HTTP ${response.status}: ${redact(bodyText.slice(0, 500), [url, secret])}`
-    );
-  }
-
-  let summary = bodyText.slice(0, 500);
-  try {
-    summary = JSON.stringify(JSON.parse(bodyText));
-  } catch {
-    // Non-JSON success body; print as-is (truncated, redacted).
-  }
   console.log(
-    `Synced ${items.length} tool(s), HTTP ${response.status}, dryRun=${dryRun}` +
-      (summary ? `, response: ${redact(summary, [url, secret])}` : '')
+    `Synced ${items.length} tool(s) in ${batches.length} batch(es), dryRun=${dryRun}, ` +
+      `created=${totals.created}, updated=${totals.updated}, ` +
+      `unchanged=${totals.unchanged}, backendWarnings=${totals.warnings}`
   );
+  for (const warning of backendWarnings) {
+    const text =
+      typeof warning === 'string' ? warning : JSON.stringify(warning);
+    console.log(`  backend warning: ${redact(text, [url, secret])}`);
+  }
+
   return {
     items: items.length,
-    warnings: warnings.length,
+    batches: batches.length,
+    created: totals.created,
+    updated: totals.updated,
+    unchanged: totals.unchanged,
+    warnings: warnings.length + totals.warnings,
     dryRun,
     skipped: false,
   };

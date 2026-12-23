@@ -67,6 +67,11 @@ Parsing rules:
   count as added, so fixing a description or pricing tag re-syncs it.
 - **Full sync:** if `SYNC_DIFF_BASE` is empty or all zeros (first push),
   every tool in the README is sent. Use this to backfill or repair.
+- **Batching:** the backend caps a payload at 500 items, so the script
+  sends sequential batches of 400 and aggregates
+  created/updated/unchanged/warnings across batches. If a batch fails,
+  syncing stops and the log names the failed batch; earlier batches may
+  already be applied — re-running is safe (idempotent upsert).
 - **Nothing new:** if a README push adds no tool lines (formatting,
   TOC reorder), the script prints "No tool lines to sync" and does not
   POST — an empty payload must never look like "delete everything".
