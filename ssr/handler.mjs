@@ -21,6 +21,7 @@ export function createPublicHandler({
     const getJson = createApiClient({
       fetchImpl,
       apiOrigin,
+      cacheTtlMs: 60_000,
       onData: (endpoint, data) => {
         publicData[endpoint] = data;
       },

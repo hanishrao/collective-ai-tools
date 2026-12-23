@@ -42,7 +42,7 @@ const MCPCatalog: React.FC = () => {
 
   // Data States
   const [categories, setCategories] = useState<FilterOption[]>([]);
-  const initial = usePublicData<{ data: MCPServer[]; pagination?: { total: number } }>('/api/mcp?limit=5000');
+  const initial = usePublicData<{ data: MCPServer[]; pagination?: { total: number } }>('/api/mcp?limit=20');
   const [displayedServers, setDisplayedServers] = useState<MCPServer[]>(initial?.data.slice(0, 20) ?? []);
   const [loading, setLoading] = useState(!initial);
   
