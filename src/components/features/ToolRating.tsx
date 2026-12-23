@@ -47,7 +47,8 @@ const ToolRating = memo<ToolRatingProps>(({
         <button
           key={starRating}
           type="button"
-          className="focus:outline-hidden focus:ring-2 focus:ring-blue-500 rounded"
+          className="rounded p-0.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500"
+          aria-pressed={rating === starRating}
           onClick={() => handleRatingClick(starRating)}
           onMouseEnter={() => handleMouseEnter(starRating)}
           onMouseLeave={handleMouseLeave}
@@ -57,13 +58,13 @@ const ToolRating = memo<ToolRatingProps>(({
             className={cn(
               'w-4 h-4 transition-colors',
               starRating <= (hoveredRating || rating)
-                ? 'text-yellow-400 fill-current'
-                : 'text-gray-300 hover:text-yellow-200'
+                ? 'fill-amber-400 text-amber-500'
+                : 'text-zinc-300 hover:text-amber-400 dark:text-zinc-600 dark:hover:text-amber-300'
             )}
           />
         </button>
       ))}
-      <span className="text-sm text-gray-500 ml-2">
+      <span className="ml-2 font-mono text-xs font-semibold text-zinc-500 dark:text-zinc-400">
         {rating > 0 ? `${rating}/5` : 'Rate this tool'}
       </span>
     </div>

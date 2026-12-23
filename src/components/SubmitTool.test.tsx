@@ -55,10 +55,13 @@ describe('SubmitTool', () => {
     } as Response);
   });
 
-  it('asks anonymous visitors to sign in', async () => {
+  it('lets anonymous visitors fill the form with a preview, gating only submit', async () => {
     mockedUseAuth.mockReturnValue(authValue(null));
     await renderSubmit();
-    expect(screen.getByText('Sign in to Submit')).toBeInTheDocument();
+    expect(screen.getByLabelText('Listing preview')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Sign in to submit' })
+    ).toBeInTheDocument();
   });
 
   it('renders the submit form for signed-in users', async () => {

@@ -43,7 +43,7 @@ const ToolFilters: React.FC<ToolFiltersProps> = ({
       <div className="flex flex-col sm:flex-row gap-3">
         {/* Search Input */}
         <div className="flex-1 relative">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-amber-700 dark:text-amber-300">
             <Search className="h-5 w-5" />
           </div>
           <input
@@ -51,7 +51,8 @@ const ToolFilters: React.FC<ToolFiltersProps> = ({
             placeholder="Search for a tool..."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-white text-gray-900 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-200 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
+            aria-label="Search for a tool"
+            className="block w-full rounded-xl border border-black/10 bg-white py-3 pl-10 pr-3 text-zinc-950 shadow-[3px_3px_0_rgb(23_19_10/0.06)] transition-colors duration-200 placeholder:text-zinc-400 hover:border-amber-500/60 focus:border-amber-500 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-50 dark:shadow-[3px_3px_0_rgb(255_176_32/0.14)] dark:placeholder:text-zinc-500 dark:hover:border-amber-400/60 dark:focus:border-amber-400"
           />
         </div>
 
@@ -75,12 +76,14 @@ const ToolFilters: React.FC<ToolFiltersProps> = ({
 
           {/* Favorites Toggle */}
           <button
+            type="button"
+            aria-pressed={showFavorites}
             onClick={onToggleFavorites}
             className={`
-              inline-flex items-center justify-center px-4 py-3 border rounded-xl font-medium transition-all duration-200 whitespace-nowrap
-              ${showFavorites 
-                ? 'bg-amber-500 border-amber-500 text-white hover:bg-amber-600' 
-                : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700'
+              inline-flex items-center justify-center whitespace-nowrap rounded-xl border px-4 py-3 font-semibold transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500
+              ${showFavorites
+                ? 'border-zinc-950 bg-zinc-950 text-amber-300 shadow-[2px_2px_0_#ffb020] hover:bg-zinc-900 dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300'
+                : 'border-black/10 bg-white text-zinc-700 hover:border-amber-500/60 hover:bg-amber-50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-200 dark:hover:border-amber-400/60 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50'
               }
             `}
             title={showFavorites ? 'Show all tools' : 'Show only favorites'}
@@ -99,8 +102,9 @@ const ToolFilters: React.FC<ToolFiltersProps> = ({
           {/* Clear Button */}
           {(searchTerm || selectedCategory || showFavorites || activeTags.size > 0) && (
             <button
+              type="button"
               onClick={onClearFilters}
-              className="inline-flex items-center justify-center px-4 py-3 border border-gray-200 rounded-xl bg-white text-gray-600 font-medium hover:bg-gray-50 transition-all duration-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 whitespace-nowrap"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-black/10 bg-white px-4 py-3 font-semibold text-zinc-700 transition-colors duration-200 hover:border-amber-500/60 hover:bg-amber-50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-200 dark:hover:border-amber-400/60 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500"
               title="Clear all filters"
             >
               <X className="w-5 h-5 sm:mr-2" />
@@ -112,19 +116,21 @@ const ToolFilters: React.FC<ToolFiltersProps> = ({
 
       {/* Tags Section */}
       <div className="space-y-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 ml-1">
+        <h3 className="pixel-label ml-1 text-[11px] font-black text-zinc-500 dark:text-zinc-400">
           Quick Filters
         </h3>
         <div className="flex flex-wrap gap-2 items-center">
           {quickTags.map((tag) => (
             <button
+              type="button"
+              aria-pressed={activeTags.has(tag.name)}
               key={tag.name}
               onClick={() => onToggleTag(tag.name)}
               className={`
-                px-3.5 py-1.5 text-[13px] font-medium rounded-full border transition-all duration-200
+                rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500
                 ${activeTags.has(tag.name)
-                  ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/20'
-                  : 'bg-gray-100 border-transparent text-gray-600 hover:bg-gray-200 hover:-translate-y-px dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                  ? 'border-zinc-950 bg-zinc-950 text-amber-300 shadow-[2px_2px_0_#ffb020] dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)]'
+                  : 'border-black/10 bg-white text-zinc-700 hover:border-amber-500 hover:bg-amber-50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-200 dark:hover:border-amber-400 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50'
                 }
               `}
             >
@@ -135,12 +141,14 @@ const ToolFilters: React.FC<ToolFiltersProps> = ({
 
           {hasRemainingTags && (
             <button
+              type="button"
+              aria-expanded={showAllTags}
               onClick={() => setShowAllTags(!showAllTags)}
               className={`
-                px-3.5 py-1.5 text-[13px] font-medium rounded-full border border-dashed transition-all duration-200
+                rounded-full border border-dashed px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500
                 ${showAllTags
-                  ? 'bg-blue-50 border-blue-600 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400'
-                  : 'bg-transparent border-gray-300 text-gray-500 hover:bg-gray-50 hover:border-blue-400 hover:text-blue-500 dark:border-gray-700 dark:hover:bg-gray-800'
+                  ? 'border-amber-600 bg-amber-100 text-amber-900 dark:border-amber-400 dark:bg-amber-400/15 dark:text-amber-200'
+                  : 'border-black/20 bg-transparent text-zinc-600 hover:border-amber-500 hover:bg-amber-50 hover:text-amber-800 dark:border-white/20 dark:text-zinc-300 dark:hover:border-amber-400 dark:hover:bg-amber-400/10 dark:hover:text-amber-200'
                 }
               `}
             >
@@ -151,22 +159,24 @@ const ToolFilters: React.FC<ToolFiltersProps> = ({
 
         {/* Expanded Tags */}
         {showAllTags && hasRemainingTags && (
-          <div className="mt-4 p-6 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-2xl animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="mt-4 rounded-2xl border border-black/10 bg-[#fbf8ef] p-6 shadow-[3px_3px_0_rgb(23_19_10/0.06)] animate-in fade-in slide-in-from-top-2 duration-300 dark:border-white/10 dark:bg-[#100e0a] dark:shadow-[3px_3px_0_rgb(255_176_32/0.14)]">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
               {remainingTags.map((tag) => (
                 <button
+                  type="button"
+                  aria-pressed={activeTags.has(tag.name)}
                   key={tag.name}
                   onClick={() => onToggleTag(tag.name)}
                   className={`
-                    flex items-center justify-between px-3 py-2 text-xs font-medium rounded-lg border transition-all duration-200 w-full
+                    flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500
                     ${activeTags.has(tag.name)
-                      ? 'bg-blue-50 border-blue-600 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400'
-                      : 'bg-white border-gray-200 text-gray-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:bg-gray-900 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800'
+                      ? 'border-amber-600 bg-amber-100 text-amber-900 dark:border-amber-400 dark:bg-amber-400/15 dark:text-amber-200'
+                      : 'border-black/10 bg-white text-zinc-700 hover:border-amber-500 hover:bg-amber-50 hover:text-amber-800 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:border-amber-400 dark:hover:bg-amber-400/10 dark:hover:text-amber-200'
                     }
                   `}
                 >
                   <span className="truncate mr-2">{tag.name}</span>
-                  <span className="opacity-50 text-[10px]">{tag.count}</span>
+                  <span className="font-mono text-[10px] tabular-nums opacity-60">{tag.count}</span>
                 </button>
               ))}
             </div>

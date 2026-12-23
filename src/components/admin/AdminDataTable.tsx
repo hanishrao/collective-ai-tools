@@ -61,29 +61,29 @@ export default function AdminDataTable({
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{title}</h2>
-        <Button onClick={onAdd} className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
+        <h2 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">{title}</h2>
+        <Button onClick={onAdd} className="bg-zinc-950 text-amber-300 shadow-[2px_2px_0_#ffb020] hover:bg-zinc-900 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300 gap-2">
           <Plus className="h-4 w-4" />
           Add New
         </Button>
       </div>
 
-      <div className="flex items-center gap-3 bg-white dark:bg-gray-800 p-2 rounded-lg border border-gray-200 dark:border-gray-700">
-        <Search className="h-4 w-4 text-gray-500 ml-2" />
+      <div className="flex items-center gap-3 rounded-xl border border-black/10 bg-white p-2 shadow-[3px_3px_0_rgb(23_19_10/0.06)] focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/40 dark:border-white/10 dark:bg-[#14120e] dark:shadow-[3px_3px_0_rgb(255_176_32/0.14)]">
+        <Search className="ml-2 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
         <Input 
           placeholder="Search..." 
           value={searchQuery}
           onChange={handleSearch}
-          className="border-0 focus-visible:ring-0 bg-transparent"
+          className="border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
       </div>
 
       <Card>
         <CardContent className="p-0">
             {isLoading ? (
-                <div className="p-12 text-center text-gray-500">Loading data...</div>
+                <div className="p-12 text-center text-sm font-medium text-zinc-500 dark:text-zinc-400" role="status">Loading data...</div>
             ) : data.length === 0 ? (
-                <div className="p-12 text-center text-gray-500">No records found.</div>
+                <div className="p-12 text-center text-sm font-medium text-zinc-500 dark:text-zinc-400">No records found.</div>
             ) : (
                 <div className="overflow-x-auto">
                     <Table>
@@ -92,7 +92,7 @@ export default function AdminDataTable({
                                 {columns.map((col) => (
                                     <TableHead 
                                         key={col.key} 
-                                        className={col.sortable ? "cursor-pointer select-none" : ""}
+                                        className={col.sortable ? "cursor-pointer select-none hover:text-amber-700 dark:hover:text-amber-300" : ""}
                                         onClick={() => col.sortable && onSort(col.key)}
                                     >
                                         <div className="flex items-center gap-1">
@@ -120,7 +120,7 @@ export default function AdminDataTable({
                                                 {onEdit && (
                                                     <button
                                                         onClick={() => onEdit(row)}
-                                                        className="p-1.5 rounded-md text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
+                                                        className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-amber-100/70 hover:text-amber-700 dark:hover:bg-amber-400/15 dark:hover:text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500"
                                                         title="Edit"
                                                     >
                                                         <Pencil className="h-3.5 w-3.5" />
@@ -129,7 +129,7 @@ export default function AdminDataTable({
                                                 {onDelete && (
                                                     <button
                                                         onClick={() => onDelete(row)}
-                                                        className="p-1.5 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors"
+                                                        className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500"
                                                         title="Delete"
                                                     >
                                                         <Trash2 className="h-3.5 w-3.5" />
@@ -150,7 +150,7 @@ export default function AdminDataTable({
       {/* Pagination Controls */}
       {!isLoading && data.length > 0 && (
           <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-zinc-500 dark:text-zinc-400">
                   Showing {(pagination.page - 1) * pagination.limit + 1} to {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} results
               </div>
               <div className="flex items-center gap-2">
@@ -162,7 +162,7 @@ export default function AdminDataTable({
                   >
                       <ChevronLeft className="h-4 w-4" />
                   </Button>
-                  <span className="text-sm font-medium">
+                  <span className="text-sm font-medium tabular-nums text-zinc-700 dark:text-zinc-300">
                       Page {pagination.page} of {pagination.pages}
                   </span>
                   <Button 

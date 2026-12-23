@@ -16,7 +16,7 @@ export default function PatternStudio() {
   const { settings, library, run, modals, createNew } = usePatternStudio();
 
   return (
-    <div className='min-h-screen bg-background text-foreground font-sans flex flex-col md:flex-row'>
+    <div className='flex min-h-screen flex-col bg-[#fbf8ef] font-sans text-zinc-950 dark:bg-[#100e0a] dark:text-zinc-50 md:flex-row'>
       <SEO title="Prompt Studio | Collective AI Tools" description="Explore prompt patterns for your AI workflows." url="https://collectiveai.tools/prompt-studio" />
       <MobileNav
         mobileTab={library.mobileTab}

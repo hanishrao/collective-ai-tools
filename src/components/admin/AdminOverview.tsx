@@ -33,36 +33,36 @@ export default function AdminOverview() {
     fetchStats();
   }, []);
 
-  if (loading) return <div>Loading stats...</div>;
+  if (loading) return <div className="text-sm font-medium text-zinc-500 dark:text-zinc-400" role="status">Loading stats...</div>;
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
+      <h1 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">Dashboard Overview</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard 
           title="Total Users" 
           value={stats?.users || 0} 
           icon={Users} 
-          color="blue" 
+          color="amber" 
         />
         <StatsCard 
           title="Pending Submissions" 
           value={stats?.submissions || 0} 
           icon={FileText} 
-          color="yellow" 
+          color="zinc" 
         />
         <StatsCard 
           title="Active Tools" 
           value={stats?.tools || 0} 
           icon={Wrench} 
-          color="green" 
+          color="amber" 
         />
         <StatsCard 
           title="MCP Servers" 
           value={stats?.servers || 0} 
           icon={Code} 
-          color="purple" 
+          color="zinc" 
         />
       </div>
 
@@ -73,20 +73,18 @@ export default function AdminOverview() {
 
 function StatsCard({ title, value, icon: Icon, color }: any) {
     const colorClasses: any = {
-        blue: "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
-        yellow: "bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400",
-        green: "bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400",
-        purple: "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400",
+        amber: "bg-zinc-950 text-amber-300 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)]",
+        zinc: "bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200",
     };
 
     return (
         <Card>
             <CardContent className="p-6 flex items-center justify-between">
                 <div>
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">{title}</p>
-                    <h3 className="text-3xl font-bold text-gray-900 dark:text-white">{value}</h3>
+                    <p className="pixel-label mb-1 text-[11px] font-black text-zinc-500 dark:text-zinc-400">{title}</p>
+                    <h3 className="text-3xl font-black tabular-nums text-zinc-950 dark:text-zinc-50">{value}</h3>
                 </div>
-                <div className={`p-3 rounded-xl ${colorClasses[color]}`}>
+                <div className={`rounded-lg p-3 ${colorClasses[color]}`}>
                     <Icon className="h-6 w-6" />
                 </div>
             </CardContent>

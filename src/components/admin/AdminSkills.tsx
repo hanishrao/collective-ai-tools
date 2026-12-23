@@ -24,13 +24,13 @@ interface SkillSubmission {
 }
 
 const categoryColors: Record<string, string> = {
-  coding: 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
+  coding: 'border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/15 dark:text-amber-200',
   security: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300',
-  design: 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300',
-  automation: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
-  productivity: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
-  infrastructure: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300',
-  performance: 'bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-300',
+  design: 'border-black/15 bg-zinc-100 text-zinc-700 dark:border-white/15 dark:bg-white/10 dark:text-zinc-200',
+  automation: 'border-zinc-950 bg-zinc-950 text-amber-300 dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950',
+  productivity: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200',
+  infrastructure: 'border-black/10 bg-white text-zinc-700 dark:border-white/10 dark:bg-[#1a1711] dark:text-zinc-200',
+  performance: 'border-amber-400 bg-amber-400/20 text-amber-900 dark:border-amber-400/50 dark:bg-amber-400/20 dark:text-amber-100',
 };
 
 export default function AdminSkills() {
@@ -96,7 +96,7 @@ export default function AdminSkills() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-amber-600 dark:text-amber-300" />
       </div>
     );
   }
@@ -104,10 +104,10 @@ export default function AdminSkills() {
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <Puzzle className="h-6 w-6 text-violet-600" />
+        <Puzzle className="h-6 w-6 text-amber-700 dark:text-amber-300" />
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Skill Submissions</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <h1 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">Skill Submissions</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Review and approve agent skills submitted by the community
           </p>
         </div>
@@ -121,9 +121,9 @@ export default function AdminSkills() {
 
       {submissions.length === 0 ? (
         <Card className="p-12 text-center">
-          <Puzzle className="h-12 w-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No pending submissions</h3>
-          <p className="text-gray-500 dark:text-gray-400">All caught up! New skill submissions will appear here.</p>
+          <Puzzle className="mx-auto mb-4 h-12 w-12 text-amber-500/70 dark:text-amber-300/70" />
+          <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 mb-2">No pending submissions</h3>
+          <p className="text-zinc-500 dark:text-zinc-400">All caught up! New skill submissions will appear here.</p>
         </Card>
       ) : (
         <div className="space-y-4">
@@ -132,14 +132,14 @@ export default function AdminSkills() {
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white truncate">
+                    <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 truncate">
                       {s.name}
                     </h3>
                     <Badge variant="outline" className={`text-xs ${categoryColors[s.category] || ''}`}>
                       {s.category}
                     </Badge>
                   </div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400">
                     by {s.author}
                     {s.submittedBy && (
                       <span className="ml-2 text-xs">
@@ -148,13 +148,13 @@ export default function AdminSkills() {
                     )}
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-400">
+                <div className="flex items-center gap-2 text-sm text-zinc-400">
                   <Star className="h-4 w-4 text-amber-500" />
                   <span>{s.stars.toLocaleString()}</span>
                 </div>
               </div>
 
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3 line-clamp-2">
                 {s.description}
               </p>
 
@@ -162,7 +162,7 @@ export default function AdminSkills() {
                 {s.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-[10px] font-medium"
+                    className="inline-flex items-center px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10 text-zinc-600 dark:text-zinc-400 text-[10px] font-medium"
                   >
                     <Tag className="h-2.5 w-2.5 mr-1" />
                     {tag}
@@ -174,14 +174,14 @@ export default function AdminSkills() {
                 {s.compatibleAgents.map((agent) => (
                   <span
                     key={agent}
-                    className="inline-flex items-center px-2 py-0.5 rounded-full bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300 text-[10px] font-medium"
+                    className="inline-flex items-center rounded-full border border-amber-300/70 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"
                   >
                     {agent}
                   </span>
                 ))}
               </div>
 
-              <code className="block text-xs font-mono bg-gray-50 dark:bg-gray-800 p-2 rounded-lg text-gray-600 dark:text-gray-400 mb-4 truncate">
+              <code className="mb-4 block truncate rounded-lg border border-black/8 bg-[#fbf8ef] p-2 font-mono text-xs text-zinc-700 dark:border-white/8 dark:bg-[#100e0a] dark:text-zinc-300">
                 {s.installCommand}
               </code>
 
@@ -190,7 +190,7 @@ export default function AdminSkills() {
                   href={s.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs text-amber-700 dark:text-amber-300 hover:underline"
                 >
                   <ExternalLink className="h-3 w-3" />
                   {s.repo.replace('https://github.com/', '')}

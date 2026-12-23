@@ -7,14 +7,13 @@ import PageHeader from './PageHeader';
 const TrendingPage: React.FC = () => {
   return (
     <>
-      <SEO 
+      <SEO
         title="Trending AI Repos | Collective AI Tools"
         description="Discover the hottest AI projects and libraries on GitHub, updated daily."
       />
-      
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-12 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          
+
+      <div className="min-h-screen bg-[#fbf8ef] px-4 pb-20 pt-12 text-zinc-950 dark:bg-[#100e0a] dark:text-zinc-50 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl">
           <PageHeader
             title="Trending AI Repositories"
             description="Stay ahead of the curve with daily trending AI libraries and tools."
@@ -22,10 +21,7 @@ const TrendingPage: React.FC = () => {
             accent="amber"
           />
 
-          <div className="max-w-5xl mx-auto">
-              <TrendingRepos />
-          </div>
-
+          <TrendingRepos />
         </div>
       </div>
     </>

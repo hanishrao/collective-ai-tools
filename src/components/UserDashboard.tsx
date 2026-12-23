@@ -27,7 +27,15 @@ type DashboardData = {
   }[];
 };
 const control =
-  'rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700';
+  'rounded-md border border-black/15 bg-white px-4 py-2 text-sm font-bold text-zinc-700 transition-colors hover:border-amber-500 hover:bg-amber-50 hover:text-zinc-950 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-[#14120e] dark:text-zinc-200 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50';
+const statusBadge: Record<Status, string> = {
+  pending:
+    'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-200',
+  approved:
+    'border-zinc-950 bg-zinc-950 text-amber-300 dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950',
+  rejected:
+    'border-black/15 bg-white text-zinc-600 dark:border-white/15 dark:bg-transparent dark:text-zinc-300',
+};
 const names = {
   pending: 'Pending review',
   approved: 'Approved',
@@ -40,7 +48,7 @@ export default function UserDashboard() {
   const location = useLocation();
   if (loading)
     return (
-      <p role='status' className='p-8 text-gray-600 dark:text-gray-300'>
+      <p role='status' className='p-8 font-medium text-zinc-600 dark:text-zinc-300'>
         Loading your account…
       </p>
     );
@@ -66,7 +74,7 @@ function DashboardSession({
   const [attempt, setAttempt] = useState(0);
   const filter = tab === 'apps' ? 'approved' : status;
   return (
-    <section className='mx-auto max-w-6xl space-y-7 px-4 py-12 sm:px-6'>
+    <section className='mx-auto max-w-6xl space-y-7 px-4 py-10 sm:px-6 sm:py-12'>
       <SEO
         title='My dashboard | Collective AI Tools'
         description='Manage your submissions, listing engagement, and saved collections.'
@@ -75,19 +83,20 @@ function DashboardSession({
       />
       <header className='flex flex-wrap items-start justify-between gap-4'>
         <div>
-          <p className='text-sm text-gray-600 dark:text-gray-400'>
+          <p className='pixel-label mb-3 inline-flex items-center gap-2 rounded-[3px] bg-zinc-950 px-2.5 py-1 text-[11px] font-black text-amber-300 dark:bg-amber-400 dark:text-zinc-950'>
+            <span aria-hidden='true' className='h-1.5 w-1.5 bg-amber-400 dark:bg-zinc-950' />
             Welcome, {name}
           </p>
-          <h1 className='mt-2 text-3xl font-bold text-gray-900 dark:text-white'>
+          <h1 className='text-4xl font-black tracking-tight text-zinc-950 dark:text-zinc-50'>
             My dashboard
           </h1>
-          <p className='mt-2 text-gray-600 dark:text-gray-400'>
+          <p className='mt-2 leading-relaxed text-zinc-600 dark:text-zinc-400'>
             Your submissions, published listings, and saved collections.
           </p>
         </div>
         <Link
           to='/submit'
-          className='rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700'
+          className='rounded-md px-4 py-2.5 text-sm font-bold transition-transform hover:-translate-y-px focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 bg-zinc-950 text-amber-300 shadow-[3px_3px_0_#ffb020] dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)]'
         >
           Submit a tool
         </Link>
@@ -97,7 +106,7 @@ function DashboardSession({
           <button
             key={value}
             aria-pressed={tab === value}
-            className={`${control} aria-pressed:border-blue-500 aria-pressed:text-blue-600 dark:aria-pressed:text-blue-300`}
+            className={`${control} aria-pressed:border-zinc-950 aria-pressed:bg-zinc-950 aria-pressed:text-amber-300 dark:aria-pressed:border-amber-400 dark:aria-pressed:bg-amber-400 dark:aria-pressed:text-zinc-950`}
             onClick={() => {
               setTab(value);
               setPage(1);
@@ -113,7 +122,7 @@ function DashboardSession({
         <>
           <div className='flex flex-wrap items-center justify-between gap-3'>
             {tab === 'submissions' ? (
-              <label className='flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300'>
+              <label className='flex flex-wrap items-center gap-2 text-sm font-bold text-zinc-700 dark:text-zinc-200'>
                 Submission status
                 <select
                   value={status}
@@ -130,7 +139,7 @@ function DashboardSession({
                 </select>
               </label>
             ) : (
-              <p className='text-sm text-gray-600 dark:text-gray-400'>
+              <p className='text-sm text-zinc-600 dark:text-zinc-400'>
                 Listings published from your approved submissions.
               </p>
             )}
@@ -208,7 +217,7 @@ function DashboardResults({
     return (
       <div
         role='alert'
-        className='space-y-3 rounded-xl border border-red-300 p-5 text-red-700 dark:text-red-300'
+        className='space-y-3 rounded-xl border border-red-300 bg-red-50 p-5 font-medium text-red-700 dark:border-red-400/40 dark:bg-red-400/10 dark:text-red-300'
       >
         <p>{error}</p>
         <button className={control} onClick={onRetry}>
@@ -218,7 +227,7 @@ function DashboardResults({
     );
   if (!data)
     return (
-      <p role='status' className='text-gray-600 dark:text-gray-300'>
+      <p role='status' className='font-medium text-zinc-600 dark:text-zinc-300'>
         Loading your submissions…
       </p>
     );
@@ -231,18 +240,34 @@ function DashboardResults({
         {(['total', 'pending', 'approved', 'rejected'] as const).map(key => (
           <div
             key={key}
-            className='rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800'
+            className={`p-4 rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)] ${
+              key === 'total'
+                ? 'border-zinc-950 bg-zinc-950 dark:border-amber-400 dark:bg-amber-400'
+                : ''
+            }`}
           >
-            <dt className='text-sm text-gray-600 dark:text-gray-400'>
+            <dt
+              className={`text-sm font-medium ${
+                key === 'total'
+                  ? 'text-amber-200 dark:text-zinc-800'
+                  : 'text-zinc-600 dark:text-zinc-400'
+              }`}
+            >
               {key === 'total' ? 'Total submissions' : names[key]}
             </dt>
-            <dd className='mt-2 text-2xl font-bold text-gray-900 dark:text-white'>
+            <dd
+              className={`mt-2 text-3xl font-black tabular-nums tracking-tight ${
+                key === 'total'
+                  ? 'text-amber-300 dark:text-zinc-950'
+                  : 'text-zinc-950 dark:text-zinc-50'
+              }`}
+            >
               {data.summary[key]}
             </dd>
           </div>
         ))}
       </dl>
-      <div className='rounded-xl bg-blue-50 p-4 text-sm leading-relaxed text-gray-700 dark:bg-blue-950/40 dark:text-gray-300'>
+      <div className='rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-zinc-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-zinc-200'>
         Performance measures engagement on this directory, not app usage,
         signups, or revenue. Views are recorded totals, not unique visitors.
         Outbound clicks cover tracked website/source links from this update
@@ -250,7 +275,7 @@ function DashboardResults({
         suppressed.
       </div>
       {!data.submissions.length ? (
-        <div className='rounded-xl border border-gray-200 p-6 text-gray-600 dark:border-gray-700 dark:text-gray-400'>
+        <div className='rounded-xl border border-dashed border-black/20 p-6 text-zinc-600 dark:border-white/20 dark:text-zinc-400'>
           <p>
             {apps
               ? 'No approved apps yet.'
@@ -260,7 +285,7 @@ function DashboardResults({
           </p>
           <Link
             to='/submit'
-            className='mt-3 inline-block text-blue-600 underline dark:text-blue-400'
+            className='mt-3 inline-block font-bold text-amber-700 underline underline-offset-4 hover:text-amber-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-300 dark:hover:text-amber-200'
           >
             Submit your first tool
           </Link>
@@ -270,19 +295,21 @@ function DashboardResults({
           {data.submissions.map(submission => (
             <article
               key={submission.id}
-              className='space-y-4 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800'
+              className='space-y-4 p-5 rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]'
             >
               <header className='flex flex-wrap items-start justify-between gap-3'>
                 <div className='min-w-0'>
-                  <p className='text-xs text-gray-600 dark:text-gray-400'>
+                  <p className='font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400'>
                     {types[submission.type]} · Submitted{' '}
                     {new Date(submission.submittedAt).toLocaleDateString()}
                   </p>
-                  <h2 className='mt-1 break-words text-xl font-semibold text-gray-900 dark:text-white'>
+                  <h2 className='mt-1 break-words text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50'>
                     {submission.listing?.name || submission.name}
                   </h2>
                 </div>
-                <span className='rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200'>
+                <span
+                  className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${statusBadge[submission.status]}`}
+                >
                   {names[submission.status]}
                 </span>
               </header>
@@ -290,34 +317,34 @@ function DashboardResults({
                 <>
                   <dl className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
                     <div>
-                      <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                      <dt className='text-sm font-medium text-zinc-600 dark:text-zinc-400'>
                         Listing views
                       </dt>
-                      <dd className='mt-1 text-xl font-semibold text-gray-900 dark:text-white'>
+                      <dd className='mt-1 text-xl font-black tabular-nums tracking-tight text-zinc-950 dark:text-zinc-50'>
                         {submission.type === 'client' ? 'Not tracked' : submission.listing.views.toLocaleString()}
                       </dd>
                     </div>
                     <div>
-                      <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                      <dt className='text-sm font-medium text-zinc-600 dark:text-zinc-400'>
                         Outbound clicks
                       </dt>
-                      <dd className='mt-1 text-xl font-semibold text-gray-900 dark:text-white'>
+                      <dd className='mt-1 text-xl font-black tabular-nums tracking-tight text-zinc-950 dark:text-zinc-50'>
                         {submission.listing.websiteClicks.toLocaleString()}
                       </dd>
                     </div>
                     <div>
-                      <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                      <dt className='text-sm font-medium text-zinc-600 dark:text-zinc-400'>
                         Reviews
                       </dt>
-                      <dd className='mt-1 text-xl font-semibold text-gray-900 dark:text-white'>
+                      <dd className='mt-1 text-xl font-black tabular-nums tracking-tight text-zinc-950 dark:text-zinc-50'>
                         {submission.listing.reviewCount.toLocaleString()}
                       </dd>
                     </div>
                     <div>
-                      <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                      <dt className='text-sm font-medium text-zinc-600 dark:text-zinc-400'>
                         Average rating
                       </dt>
-                      <dd className='mt-1 text-xl font-semibold text-gray-900 dark:text-white'>
+                      <dd className='mt-1 text-xl font-black tabular-nums tracking-tight text-zinc-950 dark:text-zinc-50'>
                         {submission.listing.averageRating === null
                           ? 'Not rated'
                           : `${submission.listing.averageRating.toFixed(1)} / 5`}
@@ -326,13 +353,13 @@ function DashboardResults({
                   </dl>
                   <Link
                     to={submission.listing.path}
-                    className='inline-block text-sm font-medium text-blue-600 underline dark:text-blue-400'
+                    className='inline-block text-sm font-bold text-amber-700 underline underline-offset-4 hover:text-amber-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-300 dark:hover:text-amber-200'
                   >
                     View listing
                   </Link>
                 </>
               ) : (
-                <p className='text-sm text-gray-600 dark:text-gray-400'>
+                <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
                   {submission.status === 'pending'
                     ? 'Your submission is awaiting moderator review.'
                     : submission.status === 'rejected'
@@ -348,7 +375,7 @@ function DashboardResults({
       )}
       <nav
         aria-label='Submission pages'
-        className='flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600 dark:text-gray-300'
+        className='flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-600 dark:text-zinc-300'
       >
         <p>
           {data.pagination.total} matching submissions · Page {page} of{' '}

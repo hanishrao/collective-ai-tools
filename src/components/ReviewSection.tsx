@@ -97,11 +97,13 @@ function Reviews({ targetId, targetType }: ReviewProps) {
 
   return (
     <div className='space-y-5'>
-      <h2 className='text-xl font-semibold text-gray-900 dark:text-white'>
+      <h2 className='flex items-center gap-2 text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50'>
+        <span aria-hidden='true' className='h-5 w-1 rounded-full bg-amber-400' />
         Reviews & ratings
       </h2>
       {result && !loadError && (
-        <p className='text-sm text-gray-600 dark:text-gray-300'>
+        <p className='flex items-center gap-1.5 font-mono text-sm font-semibold text-zinc-600 dark:text-zinc-300'>
+          <Star aria-hidden='true' className='h-4 w-4 fill-amber-400 text-amber-500' />
           {result.count
             ? `${result.average?.toFixed(1)} out of 5 · ${result.count} ${result.count === 1 ? 'review' : 'reviews'}`
             : 'No ratings yet'}
@@ -110,10 +112,10 @@ function Reviews({ targetId, targetType }: ReviewProps) {
       {user ? (
         <form
           onSubmit={submit}
-          className='space-y-4 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800'
+          className='space-y-4 rounded-lg border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#14120e]'
         >
           <fieldset disabled={submitting}>
-            <legend className='mb-2 text-sm font-medium'>Your rating</legend>
+            <legend className='mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400'>Your rating</legend>
             <div className='flex gap-2'>
               {[1, 2, 3, 4, 5].map(value => (
                 <button
@@ -122,16 +124,16 @@ function Reviews({ targetId, targetType }: ReviewProps) {
                   aria-label={`${value} ${value === 1 ? 'star' : 'stars'}`}
                   aria-pressed={rating === value}
                   onClick={() => setRating(value)}
-                  className='rounded p-1 focus-visible:outline-2 focus-visible:outline-blue-500'
+                  className='rounded-md p-1 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500'
                 >
                   <Star
-                    className={`h-6 w-6 ${value <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400'}`}
+                    className={`h-6 w-6 ${value <= rating ? 'fill-amber-400 text-amber-500' : 'text-zinc-300 dark:text-zinc-600'}`}
                   />
                 </button>
               ))}
             </div>
           </fieldset>
-          <label className='block text-sm font-medium'>
+          <label className='block text-sm font-semibold text-zinc-800 dark:text-zinc-200'>
             Your experience
             <textarea
               value={comment}
@@ -140,13 +142,17 @@ function Reviews({ targetId, targetType }: ReviewProps) {
               disabled={submitting}
               rows={3}
               placeholder='What did you use it for? What worked, and what did not?'
-              className='mt-2 w-full rounded-lg border border-gray-300 bg-transparent p-3 dark:border-gray-600'
+              className='mt-2 w-full rounded-md border border-black/15 bg-white p-3 font-normal text-zinc-900 placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-white/15 dark:bg-[#100e0a] dark:text-zinc-100 dark:placeholder:text-zinc-500'
             />
           </label>
-          <p className='text-xs text-gray-600 dark:text-gray-400'>
+          <p className='text-xs text-zinc-600 dark:text-zinc-400'>
             One review per account. Saving again updates your previous review.
           </p>
-          <Button type='submit' disabled={submitting || !rating}>
+          <Button
+            type='submit'
+            disabled={submitting || !rating}
+            className='font-bold shadow-[3px_3px_0_rgb(23_19_10/0.9)] dark:shadow-[3px_3px_0_rgb(255_176_32/0.35)]'
+          >
             {submitting ? 'Saving…' : 'Save review'}
           </Button>
           {submitError && (
@@ -157,17 +163,17 @@ function Reviews({ targetId, targetType }: ReviewProps) {
           {saved && (
             <p
               role='status'
-              className='text-sm text-green-700 dark:text-green-400'
+              className='text-sm font-semibold text-emerald-700 dark:text-emerald-400'
             >
               Your review has been saved.
             </p>
           )}
         </form>
       ) : (
-        <p className='rounded-xl bg-blue-50 p-4 text-sm dark:bg-blue-900/20'>
+        <p className='rounded-lg border border-amber-500/40 bg-amber-50 p-4 text-sm text-zinc-700 dark:bg-amber-400/5 dark:text-zinc-300'>
           <Link
             to='/login'
-            className='text-blue-600 underline dark:text-blue-400'
+            className='font-semibold text-amber-700 underline decoration-amber-500/60 underline-offset-2 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200'
           >
             Sign in
           </Link>{' '}
@@ -175,7 +181,7 @@ function Reviews({ targetId, targetType }: ReviewProps) {
         </p>
       )}
       {loading ? (
-        <p role='status'>Loading reviews…</p>
+        <p role='status' className='text-zinc-600 dark:text-zinc-400'>Loading reviews…</p>
       ) : loadError ? (
         <div>
           <p role='alert' className='mb-2 text-red-600'>
@@ -183,13 +189,14 @@ function Reviews({ targetId, targetType }: ReviewProps) {
           </p>
           <Button
             variant='outline'
+            className='border-black/15 bg-white hover:border-amber-500 hover:bg-amber-50 dark:border-white/15 dark:bg-[#14120e] dark:hover:bg-amber-400/10'
             onClick={() => setRefresh(value => value + 1)}
           >
             Retry reviews
           </Button>
         </div>
       ) : !result?.reviews.length ? (
-        <p className='text-sm text-gray-600 dark:text-gray-400'>
+        <p className='text-sm text-zinc-600 dark:text-zinc-400'>
           No reviews yet. Share your experience.
         </p>
       ) : (
@@ -197,26 +204,26 @@ function Reviews({ targetId, targetType }: ReviewProps) {
           {result.reviews.map(review => (
             <article
               key={review._id}
-              className='space-y-2 rounded-xl border border-gray-200 p-5 dark:border-gray-700'
+              className='space-y-2 rounded-lg border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#14120e]'
             >
               <div className='flex flex-wrap justify-between gap-2'>
-                <h3 className='font-medium'>
+                <h3 className='font-bold text-zinc-950 dark:text-zinc-50'>
                   {review.user?.name || 'Former member'}
                 </h3>
                 <span
                   aria-label={`${review.rating} out of 5 stars`}
-                  className='text-sm'
+                  className='inline-flex items-center gap-1 rounded-[3px] border border-amber-600/40 bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-black text-amber-950 dark:border-amber-400/40 dark:bg-amber-400/15 dark:text-amber-200'
                 >
                   ★ {review.rating}/5
                 </span>
               </div>
               <time
                 dateTime={review.createdAt}
-                className='block text-xs text-gray-600 dark:text-gray-400'
+                className='block font-mono text-xs text-zinc-500 dark:text-zinc-400'
               >
                 {new Date(review.createdAt).toLocaleDateString()}
               </time>
-              <p className='whitespace-pre-wrap break-words text-sm text-gray-600 dark:text-gray-300'>
+              <p className='whitespace-pre-wrap break-words text-sm text-zinc-600 dark:text-zinc-300'>
                 {review.comment}
               </p>
             </article>
@@ -225,16 +232,18 @@ function Reviews({ targetId, targetType }: ReviewProps) {
             <div className='flex items-center gap-3'>
               <Button
                 variant='outline'
+                className='border-black/15 bg-white hover:border-amber-500 hover:bg-amber-50 dark:border-white/15 dark:bg-[#14120e] dark:hover:bg-amber-400/10'
                 disabled={page === 1}
                 onClick={() => setPage(value => value - 1)}
               >
                 Previous reviews
               </Button>
-              <span className='text-sm'>
+              <span className='font-mono text-sm text-zinc-600 dark:text-zinc-400'>
                 Page {page} of {result.totalPages}
               </span>
               <Button
                 variant='outline'
+                className='border-black/15 bg-white hover:border-amber-500 hover:bg-amber-50 dark:border-white/15 dark:bg-[#14120e] dark:hover:bg-amber-400/10'
                 disabled={page >= result.totalPages}
                 onClick={() => setPage(value => value + 1)}
               >

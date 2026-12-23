@@ -138,11 +138,11 @@ export default function AdminAITools() {
       label: 'Categories',
       render: (row: AdminAITool) => {
         const cats = (row as any).categories;
-        if (!cats?.length) return <span className="text-gray-400 italic text-sm">—</span>;
+        if (!cats?.length) return <span className="text-sm italic text-zinc-400 dark:text-zinc-500">—</span>;
         return (
           <div className="flex flex-wrap gap-1">
             {cats.map((c: any) => (
-              <span key={c._id ?? c} className="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-medium">
+              <span key={c._id ?? c} className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-400/15 text-amber-800 dark:text-amber-200 text-xs font-medium">
                 {c.name ?? c}
               </span>
             ))}
@@ -154,7 +154,7 @@ export default function AdminAITools() {
       key: 'url',
       label: 'Link',
       render: (row: AdminAITool) => (
-        <a href={row.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-500">
+        <a href={row.url} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-md p-1 text-amber-700 transition-colors hover:bg-amber-50 hover:text-amber-800 dark:text-amber-300 dark:hover:bg-amber-400/10 dark:hover:text-amber-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500">
           <ExternalLink className="h-4 w-4" />
         </a>
       ),

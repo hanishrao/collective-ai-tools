@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { usePublicData } from '@/context/PublicDataContext';
 import { Link } from 'react-router-dom';
 import { withUtm } from '@/lib/outbound';
-import { sanitizeUrl } from '@/lib/security';
+import { sanitizeUrl } from '@/lib/sanitizeUrl';
 import {
   Search,
   Star,
@@ -63,23 +63,8 @@ const categoryIcons: Record<string, React.FC<{ className?: string }>> = {
   performance: Zap,
 };
 
-const categoryColors: Record<string, string> = {
-  coding: 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
-  security: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300',
-  design: 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300',
-  automation: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
-  productivity: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
-  infrastructure: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300',
-  performance: 'bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-300',
-};
-
-const agentColors: Record<string, string> = {
-  'Claude Code': 'bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300',
-  OpenCode: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300',
-  Cursor: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300',
-  Copilot: 'bg-gray-100 text-gray-700 dark:bg-gray-500/20 dark:text-gray-300',
-  GPT: 'bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300',
-};
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500';
 
 function formatStars(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
@@ -147,48 +132,52 @@ const SkillsMarketplace: React.FC = () => {
   const hasFilters = search || activeCategory;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-12 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#fbf8ef] px-4 pb-20 pt-12 text-zinc-950 dark:bg-[#100e0a] dark:text-zinc-50 sm:px-6 lg:px-8">
       <SEO title="Agent Skills Marketplace | Collective AI Tools" description="Discover agent skills for AI coding tools and development workflows." url="https://collectiveai.tools/skills" />
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-5xl">
         <PageHeader
           title="Skills Marketplace"
           description="Discover and install agent skills to supercharge your AI coding workflow."
           icon={Puzzle}
-          accent="violet"
+          accent="amber"
         />
 
         {/* Search + Filters */}
-        <div className="max-w-5xl mx-auto mb-8">
-          <div className="flex flex-col sm:flex-row gap-3 mb-4">
+        <div className="mb-8">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
               <input
                 type="text"
+                aria-label="Search skills"
                 placeholder="Search skills, authors, tags..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500"
+                className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-950 placeholder-zinc-400 focus:border-amber-500 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
               />
             </div>
             {hasFilters && (
               <button
+                type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50 ${focusRing}`}
               >
-                <X className="h-4 w-4" />
+                <X aria-hidden="true" className="h-4 w-4" />
                 Clear
               </button>
             )}
           </div>
 
           {/* Category Chips */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter skills by category">
             <button
+              type="button"
+              aria-pressed={!activeCategory}
               onClick={() => setActiveCategory(null)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${focusRing} ${
                 !activeCategory
-                  ? 'bg-violet-600 text-white'
-                  : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-violet-300 dark:hover:border-violet-600'
+                  ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950'
+                  : 'border border-zinc-200 bg-white text-zinc-600 hover:border-amber-500 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50'
               }`}
             >
               All Skills
@@ -198,14 +187,16 @@ const SkillsMarketplace: React.FC = () => {
               return (
                 <button
                   key={cat.id}
+                  type="button"
+                  aria-pressed={activeCategory === cat.id}
                   onClick={() =>
                     setActiveCategory(activeCategory === cat.id ? null : cat.id)
                   }
                   title={cat.description}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${focusRing} ${
                     activeCategory === cat.id
-                      ? 'bg-violet-600 text-white'
-                      : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-violet-300 dark:hover:border-violet-600'
+                      ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950'
+                      : 'border border-zinc-200 bg-white text-zinc-600 hover:border-amber-500 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50'
                   }`}
                 >
                   <Icon className="h-3 w-3" />
@@ -217,32 +208,27 @@ const SkillsMarketplace: React.FC = () => {
         </div>
 
         {/* Results */}
-        <div className="max-w-7xl mx-auto">
+        <div>
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div role="status" aria-label="Loading skills" className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
               {[...Array(6)].map((_, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 p-6 animate-pulse"
-                >
-                  <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-3" />
-                  <div className="h-4 bg-gray-100 dark:bg-gray-700 rounded w-full mb-2" />
-                  <div className="h-4 bg-gray-100 dark:bg-gray-700 rounded w-2/3 mb-4" />
-                  <div className="flex gap-2 mb-4">
-                    <div className="h-6 bg-gray-100 dark:bg-gray-700 rounded-full w-16" />
-                    <div className="h-6 bg-gray-100 dark:bg-gray-700 rounded-full w-20" />
+                <div key={i} className="flex animate-pulse items-start gap-5 p-5">
+                  <div className="h-4 w-8 rounded bg-zinc-200 dark:bg-zinc-800" />
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-2 h-5 w-1/3 rounded bg-zinc-200 dark:bg-zinc-800" />
+                    <div className="mb-3 h-4 w-2/3 rounded bg-zinc-100 dark:bg-zinc-800" />
+                    <div className="h-9 w-56 max-w-full rounded-md bg-zinc-100 dark:bg-zinc-800" />
                   </div>
-                  <div className="h-9 bg-gray-100 dark:bg-gray-700 rounded-lg w-full" />
                 </div>
               ))}
             </div>
           ) : skills.length === 0 ? (
-            <div className="text-center py-16">
-              <Puzzle className="h-12 w-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+            <div className="rounded-xl border border-dashed border-zinc-300 bg-white px-6 py-16 text-center dark:border-zinc-800 dark:bg-zinc-900">
+              <Puzzle aria-hidden="true" className="mx-auto mb-4 h-12 w-12 text-zinc-300 dark:text-zinc-700" />
+              <h3 className="mb-2 text-lg font-bold text-zinc-950 dark:text-zinc-50">
                 No skills found
               </h3>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-zinc-500 dark:text-zinc-400">
                 {hasFilters
                   ? 'Try adjusting your search or filters.'
                   : 'Check back soon for new skills.'}
@@ -250,144 +236,149 @@ const SkillsMarketplace: React.FC = () => {
             </div>
           ) : (
             <>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+              <p className="mb-4 text-sm text-zinc-500 dark:text-zinc-400">
                 {skills.length} skill{skills.length !== 1 ? 's' : ''} found
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {skills.map((skill) => {
+              <ol
+                aria-label="Agent skills"
+                className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900"
+              >
+                {skills.map((skill, index) => {
                   const CategoryIcon = categoryIcons[skill.category] || Code;
                   return (
-                    <div
+                    <li
                       key={skill.id}
-                      className="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 hover:border-violet-300 dark:hover:border-violet-600 hover:shadow-lg transition-all duration-300 p-6"
+                      className="group flex items-start gap-3 p-4 transition-colors hover:bg-amber-400/10 sm:gap-5 sm:p-5"
                     >
-                      {/* Header */}
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="shrink-0 p-2 rounded-lg bg-violet-50 dark:bg-violet-500/10">
-                            <CategoryIcon className="h-4 w-4 text-violet-600 dark:text-violet-400" />
+                      <span
+                        aria-label={`Rank ${index + 1}`}
+                        className={`w-8 shrink-0 pt-1 text-center font-mono text-sm font-black tabular-nums ${
+                          index < 3 ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400 dark:text-zinc-500'
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span className="shrink-0 rounded-md bg-zinc-950 p-2 text-amber-400 dark:bg-amber-400 dark:text-zinc-950">
+                              <CategoryIcon className="h-4 w-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <h3 className="truncate text-base font-bold text-zinc-950 dark:text-zinc-50">
+                                {skill.name}
+                              </h3>
+                              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                                by {skill.author}
+                                {skill.isOfficial && (
+                                  <span className="ml-1.5 inline-flex items-center rounded-[3px] bg-amber-400 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-950">
+                                    Official
+                                  </span>
+                                )}
+                              </p>
+                            </div>
                           </div>
-                          <div className="min-w-0">
-                            <h3 className="font-bold text-gray-900 dark:text-white text-base truncate">
-                              {skill.name}
-                            </h3>
-                            <p className="text-xs text-gray-500 dark:text-gray-400">
-                              by {skill.author}
-                              {skill.isOfficial && (
-                                <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 text-[10px] font-medium">
-                                  Official
-                                </span>
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 shrink-0">
-                          <Star className="h-3.5 w-3.5 text-amber-500" />
-                          <span className="font-medium text-gray-700 dark:text-gray-300 text-xs">
+                          <span className="flex shrink-0 items-center gap-1.5 text-xs font-bold tabular-nums text-zinc-700 dark:text-zinc-200">
+                            <Star aria-hidden="true" className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
                             {formatStars(skill.stars)}
+                            <span className="sr-only">stars</span>
                           </span>
                         </div>
-                      </div>
 
-                      {/* Description */}
-                      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4 line-clamp-2">
-                        {skill.description}
-                      </p>
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                          {skill.description}
+                        </p>
 
-                      {/* Tags */}
-                      <div className="flex flex-wrap gap-1.5 mb-3">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium ${categoryColors[skill.category] || 'bg-gray-100 text-gray-700'}`}
-                        >
-                          {categories.find((c) => c.id === skill.category)?.name || skill.category}
-                        </span>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-[10px] font-medium">
-                          {skill.sourceLang}
-                        </span>
-                        {skill.tags.slice(0, 3).map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-50 dark:bg-gray-700/50 text-gray-500 dark:text-gray-500 text-[10px] font-medium"
-                          >
-                            {tag}
+                        {/* Category, language, tags & compatible agents */}
+                        <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <span className="font-bold text-amber-700 dark:text-amber-300">
+                            {categories.find((c) => c.id === skill.category)?.name || skill.category}
                           </span>
-                        ))}
-                      </div>
-
-                      {/* Compatible Agents */}
-                      <div className="flex flex-wrap gap-1 mb-4">
-                        {skill.compatibleAgents.slice(0, 4).map((agent) => (
-                          <span
-                            key={agent}
-                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium ${agentColors[agent] || 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400'}`}
-                          >
-                            {agent}
-                          </span>
-                        ))}
-                        {skill.compatibleAgents.length > 4 && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] text-gray-400">
-                            +{skill.compatibleAgents.length - 4}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Actions */}
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() =>
-                            handleCopy(skill.id, skill.installCommand)
-                          }
-                          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
-                        >
-                          {copiedId === skill.id ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" />
-                              Copied
-                            </>
-                          ) : (
-                            <>
-                              <Terminal className="h-3.5 w-3.5" />
-                              {skill.installCommand.length > 45
-                                ? `${skill.installCommand.slice(0, 42)}...`
-                                : skill.installCommand}
-                            </>
+                          <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-700">·</span>
+                          <span>{skill.sourceLang}</span>
+                          {skill.tags.slice(0, 3).map((tag) => (
+                            <span key={tag}>#{tag}</span>
+                          ))}
+                          {skill.compatibleAgents.slice(0, 4).map((agent) => (
+                            <span
+                              key={agent}
+                              className="inline-flex items-center rounded-full border border-zinc-200 bg-[#fbf8ef] px-2 py-0.5 font-sans text-[10px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                            >
+                              {agent}
+                            </span>
+                          ))}
+                          {skill.compatibleAgents.length > 4 && (
+                            <span>+{skill.compatibleAgents.length - 4}</span>
                           )}
-                        </button>
-                        <a
-                          href={withUtm(sanitizeUrl(skill.repo))}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-                        >
-                          <GitFork className="h-3.5 w-3.5" />
-                          Repo
-                        </a>
+                        </p>
+
+                        {/* Actions: copy install command is primary */}
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            aria-label={`Copy install command for ${skill.name}`}
+                            title={skill.installCommand}
+                            onClick={() =>
+                              handleCopy(skill.id, skill.installCommand)
+                            }
+                            className={`inline-flex h-9 max-w-full items-center justify-center gap-1.5 rounded-md bg-amber-400 px-3.5 font-mono text-xs font-bold text-zinc-950 transition-colors hover:bg-amber-500 ${focusRing}`}
+                          >
+                            {copiedId === skill.id ? (
+                              <>
+                                <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Terminal aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                                <span className="truncate">
+                                  {skill.installCommand.length > 45
+                                    ? `${skill.installCommand.slice(0, 42)}...`
+                                    : skill.installCommand}
+                                </span>
+                              </>
+                            )}
+                          </button>
+                          <a
+                            href={withUtm(sanitizeUrl(skill.repo))}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${skill.name} repository`}
+                            className={`inline-flex h-9 items-center justify-center gap-1 rounded-md border border-zinc-200 px-3 text-xs font-bold text-zinc-600 transition-colors hover:border-amber-500 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-zinc-50 ${focusRing}`}
+                          >
+                            <GitFork aria-hidden="true" className="h-3.5 w-3.5" />
+                            Repo
+                          </a>
+                        </div>
                       </div>
-                    </div>
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
             </>
           )}
         </div>
 
         {/* Bottom CTA */}
-        <div className="max-w-5xl mx-auto mt-16">
-          <div className="rounded-2xl border border-violet-200 dark:border-violet-500/20 bg-linear-to-br from-violet-50/80 to-indigo-50/80 dark:from-violet-500/5 dark:to-indigo-500/5 p-8 text-center">
-            <Terminal className="h-10 w-10 text-violet-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+        <div className="mt-16">
+          <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center shadow-[4px_4px_0_rgb(255_176_32/0.35)] dark:border-zinc-800 dark:bg-zinc-900">
+            <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-zinc-950 text-amber-400 dark:bg-amber-400 dark:text-zinc-950">
+              <Terminal aria-hidden="true" className="h-6 w-6" />
+            </span>
+            <h2 className="mb-3 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
               Have a skill to share?
             </h2>
-            <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-lg mx-auto">
+            <p className="mx-auto mb-6 max-w-lg text-zinc-500 dark:text-zinc-400">
               Submit your agent skills to the marketplace. The community can
               discover, install, and build on your work.
             </p>
             <Link
               to="/submit"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-violet-600 text-white rounded-xl font-bold text-base hover:bg-violet-700 transition-colors shadow-lg shadow-violet-500/25"
+              className={`inline-flex items-center gap-2 rounded-md bg-amber-400 px-6 py-3 text-base font-black text-zinc-950 transition-colors hover:bg-amber-500 ${focusRing}`}
             >
               Submit a Skill
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
         </div>

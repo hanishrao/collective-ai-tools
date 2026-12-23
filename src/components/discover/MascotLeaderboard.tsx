@@ -7,7 +7,7 @@ import { fetchLeaderboard, LEADERBOARD_ENDPOINT, type RankedTool } from '@/lib/l
 
 type Result = { state: 'loading' } | { state: 'error' } | { state: 'ready'; tools: RankedTool[] };
 type Phase = 'waiting' | 'still' | 'intro' | 'loop';
-type Pose = 'giggle' | 'wave' | 'tilt';
+type Pose = 'giggle' | 'wave' | 'tilt' | 'sleep';
 
 const POSTER = '/mascot/poster.webp';
 const INTRO = '/mascot/intro.webp';
@@ -15,7 +15,10 @@ const LOOP = '/mascot/loop.webp';
 const SPRITE = '/mascot/sprite.webp';
 const INTRO_MS = 5976;
 const TOP_COUNT = 5;
-const POSE_MS: Record<Pose, number> = { giggle: 1400, wave: 1200, tilt: 900 };
+const POSE_MS: Record<Pose, number> = { giggle: 1400, wave: 1200, tilt: 900, sleep: 0 };
+const SLEEP_AFTER_MS = 45000;
+const BLINK_EVERY_MS = 5500;
+const POKE_LINES = ['Psst! Vote on the full leaderboard', 'Hehe. That tickles.', 'Pricing checked. No pay-to-rank.', 'Poke again. I dare you.', 'Top 5, fresh from the index.'];
 const WAVE_EVERY_MS = 12000;
 
 function canAnimate(anyWidth: boolean) {
@@ -30,6 +33,9 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
   const [phase, setPhase] = useState<Phase>('waiting');
   const [animationShown, setAnimationShown] = useState(false);
   const [pose, setPose] = useState<Pose | null>(null);
+  const [blinking, setBlinking] = useState(false);
+  const [line, setLine] = useState(0);
+  const lastPoke = useRef(0);
   const section = useRef<HTMLElement>(null);
   const poseTimer = useRef<number | undefined>(undefined);
   const posing = useRef(false);
@@ -74,6 +80,7 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
     window.clearTimeout(poseTimer.current);
     posing.current = true;
     setPose(next);
+    if (next === 'sleep') return;
     poseTimer.current = window.setTimeout(() => {
       posing.current = false;
       setPose(null);
@@ -86,6 +93,20 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
       if (!document.hidden) startPose('wave');
     }, WAVE_EVERY_MS);
     return () => window.clearInterval(id);
+  }, [phase, startPose]);
+
+  useEffect(() => {
+    if (phase !== 'loop' && phase !== 'still') return;
+    lastPoke.current = Date.now();
+    const blink = window.setInterval(() => {
+      if (document.hidden || posing.current) return;
+      setBlinking(true);
+      window.setTimeout(() => setBlinking(false), 200);
+    }, BLINK_EVERY_MS);
+    const sleep = window.setInterval(() => {
+      if (!document.hidden && !posing.current && Date.now() - lastPoke.current > SLEEP_AFTER_MS) startPose('sleep');
+    }, 5000);
+    return () => { window.clearInterval(blink); window.clearInterval(sleep); };
   }, [phase, startPose]);
 
   const handleAnimationLoad = () => {
@@ -102,14 +123,25 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
 
   const poke = () => {
     if (phase === 'intro') return;
+    lastPoke.current = Date.now();
+    setLine(current => (current + 1) % POKE_LINES.length);
     startPose('giggle', true);
+  };
+  const wake = () => {
+    lastPoke.current = Date.now();
+    if (pose === 'sleep') {
+      posing.current = false;
+      setPose(null);
+      startPose('wave', true);
+    }
   };
   const animatedSrc = phase === 'intro' ? INTRO : phase === 'loop' ? LOOP : null;
 
   return (
     <section ref={section} aria-labelledby={inSheet ? undefined : 'mascot-leaderboard-title'} className={cn('ml w-full', inSheet ? 'mx-auto max-w-[360px]' : 'hidden lg:-mt-12 lg:-mb-8 lg:block')}>
       <h2 id={inSheet ? undefined : 'mascot-leaderboard-title'} className="sr-only">Top voted tools</h2>
-      <div className={cn('ml-figure', pose && `is-${pose}`, phase === 'still' && 'is-still')}>
+      <div className={cn('ml-figure', pose && `is-${pose}`, blinking && 'is-blink', phase === 'still' && 'is-still')}>
+        <div aria-hidden="true" className="ml-backdrop" />
         <div className="ml-stack">
           <img
             src={POSTER}
@@ -132,11 +164,13 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
             />
           )}
           <div aria-hidden="true" className="ml-sprite" />
+          <div aria-hidden="true" className="ml-eyes" />
+          {pose === 'sleep' && <span aria-hidden="true" className="ml-zzz">Z z z</span>}
           <button
             type="button"
             aria-label="Poke the mascot"
             onClick={poke}
-            onMouseEnter={() => startPose('tilt')}
+            onMouseEnter={() => { wake(); startPose('tilt'); }}
             className="ml-poke"
           />
           {boardOpen && result.state === 'loading' && <div aria-hidden="true" className="ml-board ml-shimmer" />}
@@ -159,7 +193,7 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
         </div>
         {boardOpen && (
           <Link to="/leaderboard" className="ml-say">
-            Psst! Vote on the full leaderboard <span aria-hidden="true">→</span>
+            {pose === 'sleep' ? '…zzz. Vote anyway' : POKE_LINES[line]} <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>
