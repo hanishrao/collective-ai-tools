@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://collectiveai.tools/</loc></url>
+  <url><loc>https://collectiveai.tools/tools</loc></url>
+  <url><loc>https://collectiveai.tools/mcp-catalog</loc></url>
+  <url><loc>https://collectiveai.tools/leaderboard</loc></url>
+  <url><loc>https://collectiveai.tools/prompts</loc></url>
+  <url><loc>https://collectiveai.tools/skills</loc></url>
+  <url><loc>https://collectiveai.tools/trending</loc></url>
+  <url><loc>https://collectiveai.tools/prompt-studio</loc></url>
   <url><loc>https://collectiveai.tools/about</loc></url>
   <url><loc>https://collectiveai.tools/faq</loc></url>
+  <url><loc>https://collectiveai.tools/submit</loc></url>
 </urlset>

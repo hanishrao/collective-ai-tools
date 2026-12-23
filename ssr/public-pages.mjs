@@ -8,7 +8,9 @@ import {
   FAQ_TITLE,
   GITHUB_URL,
   HOME_DESCRIPTION,
+  OG_IMAGE_URL,
   PAGES,
+  SITE_NAME,
   SITE,
 } from './site-content.mjs';
 import {
@@ -140,7 +142,7 @@ function failure(path, status) {
   };
 }
 
-export async function loadPublicPage(path, getJson) {
+export async function loadPublicPage(path, getJson, query = {}) {
   if (!isPublicPath(path)) return failure('/', 404);
   try {
     if (path.startsWith('/tools/')) {
@@ -194,18 +196,25 @@ export async function loadPublicPage(path, getJson) {
     if (path === '/about') return aboutPage();
     if (path === '/faq') return faqPage();
     if (path === '/') {
-      const [tools, mcp, prompts, skills, repos] = await Promise.all([
+      const [tools, mcp, prompts, skills, repos, stats] = await Promise.all([
         getJson('/api/ai-tools?limit=12&sort=popular'),
         getJson('/api/mcp?limit=12&sort=popular').catch(() => null),
         getJson('/api/prompts?limit=12&sort=rating').catch(() => null),
         getJson('/api/skills').catch(() => null),
         getJson('/api/trending-repos').catch(() => null),
+        getJson('/api/stats').catch(() => null),
       ]);
+      const counts =
+        typeof stats?.aiTools === 'number' && typeof stats?.mcpServers === 'number'
+          ? `<p>The index currently lists ${stats.aiTools.toLocaleString('en-US')} AI tools and ${stats.mcpServers.toLocaleString('en-US')} MCP servers.</p>`
+          : '';
       return page(
         path,
-        'Discover AI Tools, MCP Servers, Prompts & Skills | Collective AI Tools',
+        'Collective AI Tools — Open Index of AI Tools & MCP Servers',
         HOME_DESCRIPTION,
-        '<h1>Discover AI tools actually worth using</h1><p>Tools, MCP servers, prompts, skills and trending repos in one search.</p>' +
+        '<h1>Find AI tools actually worth using</h1><p>Collective AI Tools is the open index of AI tools and MCP servers. Pricing tags are checked during community review, and rank is never for sale.</p>' +
+          counts +
+          heading('What pricing checked means', '<p>Contributors declare Free, Freemium, Paid, or Open Source, and reviewers check the tag against the live product before merge. Confirm current plans with the provider.</p>') +
           heading(
             'Tools',
             cards(array(tools.data), toolLink) +
@@ -222,19 +231,46 @@ export async function loadPublicPage(path, getJson) {
     }
     if (path === '/tools' || path === '/mcp-catalog') {
       const isTool = path === '/tools';
+      const category =
+        isTool && typeof query.category === 'string' ? query.category.trim() : '';
       const result = await getJson(
         isTool ? '/api/ai-tools?limit=5000' : '/api/mcp?limit=5000'
       );
-      const title = isTool ? 'AI Tools Directory' : 'MCP Catalog';
-      const description = isTool
-        ? 'Browse community-curated AI tools for productivity, creativity, and development.'
-        : 'Discover Model Context Protocol servers for your AI workflows.';
+      const allItems = array(result.data);
+      const items = category
+        ? allItems.filter(item =>
+            (item.categories ?? []).some(
+              entry => (typeof entry === 'string' ? entry : entry?.name) === category
+            )
+          )
+        : allItems;
+      if (category && items.length === 0) return failure(path, 404);
+      const pagePath = category
+        ? `/tools?category=${encodeURIComponent(category)}`
+        : path;
+      const title = category
+        ? `${category} AI Tools`
+        : isTool
+          ? 'AI Tools Directory'
+          : 'MCP Servers Catalog';
+      const description = category
+        ? `Browse ${items.length} ${category} AI tools with pricing tiers checked during community review. No pay-to-rank.`
+        : isTool
+          ? 'Browse the open index of AI tools by category and pricing tier. Community curated, pricing checked, no pay-to-rank.'
+          : 'Browse Model Context Protocol servers and clients for Claude, Cursor, Codex, and other AI agents, with authors, categories, and GitHub stars.';
       return page(
-        path,
+        pagePath,
         `${title} | Collective AI Tools`,
         description,
-        `<h1>${title}</h1><p>${description}</p>${cards(array(result.data), isTool ? toolLink : mcpLink)}`,
-        listStructuredData(isTool ? 'Tools' : 'MCP Catalog', path)
+        `<h1>${escape(title)}</h1><p>${escape(description)}</p>${cards(items, isTool ? toolLink : mcpLink)}`,
+        listStructuredData(
+          title,
+          pagePath,
+          items.slice(0, 100).map(item => ({
+            name: item.name,
+            path: isTool ? toolLink(item) : mcpLink(item),
+          }))
+        )
       );
     }
     if (path === '/prompts') {
@@ -243,7 +279,7 @@ export async function loadPublicPage(path, getJson) {
         path,
         'Community AI Prompts | Collective AI Tools',
         'Discover, rate, and share AI prompts for coding, writing, and productivity.',
-        `<h1>Prompts Library</h1>${array(result.prompts)
+        `<h1>Prompts Library</h1><p>Community prompts for coding, writing, and productivity.</p>${array(result.prompts)
           .map(prompt =>
             heading(
               prompt.title,
@@ -259,7 +295,12 @@ export async function loadPublicPage(path, getJson) {
         path,
         'Agent Skills Marketplace | Collective AI Tools',
         'Discover agent skills for AI coding tools and development workflows.',
-        `<h1>Agent Skills Marketplace</h1>${cards(array(result.data), item => safeUrl(item.repo))}`
+        `<h1>Agent Skills Marketplace</h1><p>Agent skills for AI coding tools and development workflows.</p>${cards(array(result.data), item => safeUrl(item.repo))}`,
+        listStructuredData(
+          'Agent Skills Marketplace',
+          path,
+          array(result.data).slice(0, 100).map(item => ({ name: item.name, url: safeUrl(item.repo) }))
+        )
       );
     }
     if (path === '/trending') {
@@ -268,7 +309,12 @@ export async function loadPublicPage(path, getJson) {
         path,
         'Trending AI Repositories | Collective AI Tools',
         'Explore trending AI repositories on GitHub.',
-        `<h1>Trending AI Repositories</h1>${cards(array(result.data), item => safeUrl(item.link))}`
+        `<h1>Trending AI Repositories</h1><p>Trending AI repositories on GitHub.</p>${cards(array(result.data), item => safeUrl(item.link))}`,
+        listStructuredData(
+          'Trending AI Repositories',
+          path,
+          array(result.data).slice(0, 100).map(item => ({ name: item.name ?? item.title, url: safeUrl(item.link) }))
+        )
       );
     }
     if (path === '/leaderboard') {
@@ -278,12 +324,17 @@ export async function loadPublicPage(path, getJson) {
       const tools = array(result.data);
       return page(
         path,
-        'Top Voted AI Tools | Collective AI Tools',
-        'Discover AI tools ranked by community votes.',
-        '<h1>Top voted tools</h1><p>Ranked by community votes. Sign in to cast yours.</p>' +
+        'AI Tools Leaderboard — Community Votes, No Pay-to-Rank | Collective AI Tools',
+        'AI tools ranked by signed-in community votes. No pay-to-rank, no seeded scores, vote totals intentionally hidden.',
+        '<h1>Top voted tools</h1><p>Ranked by signed-in community votes. Rank is never for sale and vote totals are intentionally hidden. Sign in to cast yours.</p>' +
           (tools.length
             ? `<ol>${tools.map(tool => `<li>Rank ${escape(tool.rank)}: <a href="${escape(toolLink(tool))}">${escape(tool.name)}</a><p>${escape(clean(tool.description))}</p></li>`).join('')}</ol>`
-            : '<h2>The leaderboard is warming up</h2><p>Tools will appear once people start voting.</p>')
+            : '<h2>The leaderboard is warming up</h2><p>Tools will appear once people start voting.</p>'),
+        listStructuredData(
+          'AI Tools Leaderboard',
+          path,
+          tools.map(tool => ({ name: tool.name, path: toolLink(tool), rank: tool.rank }))
+        )
       );
     }
     return page(
@@ -310,7 +361,7 @@ export function renderDocument(template, data) {
   )
     throw new Error('Invalid app shell');
   const url = SITE + data.path;
-  const metadata = `<title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><link rel="canonical" href="${escape(url)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:url" content="${escape(url)}"><meta property="twitter:title" content="${escape(data.title)}"><meta property="twitter:description" content="${escape(data.description)}"><meta property="twitter:url" content="${escape(url)}"><meta name="robots" content="${data.status === 200 ? 'index, follow' : 'noindex, follow'}">`;
+  const metadata = `<title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><link rel="canonical" href="${escape(url)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${escape(SITE_NAME)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta property="og:image:alt" content="Collective AI Tools — open index of AI tools and MCP servers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(data.title)}"><meta name="twitter:description" content="${escape(data.description)}"><meta name="twitter:url" content="${escape(url)}"><meta name="twitter:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta name="robots" content="${data.status === 200 ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow'}">`;
   const entities =
     data.status === 200
       ? [...[data.structuredData ?? []].flat(), organizationJsonLd()]
@@ -322,12 +373,12 @@ export function renderDocument(template, data) {
     )
     .join('');
   const nav =
-    '<header><a href="/">Collective AI Tools</a><nav aria-label="Public navigation"><a href="/tools">Tools</a><a href="/mcp-catalog">MCP Catalog</a><a href="/prompts">Prompts</a><a href="/skills">Skills</a><a href="/leaderboard">Leaderboard</a><a href="/about">About</a><a href="/faq">FAQ</a></nav></header>';
+    '<header><a href="/">Collective AI Tools</a><nav aria-label="Public navigation"><a href="/tools">Tools</a><a href="/mcp-catalog">MCP Catalog</a><a href="/prompts">Prompts</a><a href="/skills">Skills</a><a href="/leaderboard">Leaderboard</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/submit">Submit</a></nav></header>';
   return template
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
     .replace(
-      /<meta\b[^>]*(?:name|property)=["'](?:description|robots|googlebot|bingbot|og:title|og:description|og:url|twitter:title|twitter:description|twitter:url)["'][^>]*>/gi,
+      /<meta\b[^>]*(?:name|property)=["'](?:description|robots|googlebot|bingbot|og:type|og:site_name|og:title|og:description|og:url|og:image|og:image:alt|twitter:card|twitter:title|twitter:description|twitter:url|twitter:image)["'][^>]*>/gi,
       ''
     )
     .replace('</head>', () => `${metadata}${schema}</head>`)

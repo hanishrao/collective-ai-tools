@@ -28,7 +28,7 @@ export function createPublicHandler({
     try {
       const [template, page] = await Promise.all([
         readTemplate(),
-        loadPublicPage(path, getJson),
+        loadPublicPage(path, getJson, req.query ?? {}),
       ]);
       if (renderApp && page.status === 200) {
         const search = new URLSearchParams();

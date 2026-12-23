@@ -73,15 +73,15 @@
     },
     {
       "source": "/sitemap.xml",
-      "destination": "https://app.collectiveai.tools/api/sitemap.xml"
+      "destination": "/api/render-text?kind=sitemap"
     },
     {
       "source": "/ai-data.json",
-      "destination": "https://app.collectiveai.tools/api/ai-data"
+      "destination": "/api/render-text?kind=ai-data"
     },
     {
       "source": "/ai-manifest.json",
-      "destination": "https://app.collectiveai.tools/api/ai-manifest"
+      "destination": "/api/render-text?kind=ai-manifest"
     },
     {
       "source": "/(.*)",

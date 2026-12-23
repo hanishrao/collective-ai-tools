@@ -6,6 +6,10 @@ export interface RankedTool {
   description: string;
   rank: number;
   categories?: { _id: string; name: string }[];
+  url?: string;
+  website?: string;
+  logoUrl?: string;
+  pricing?: { _id?: string; name: string; slug?: string }[];
 }
 
 export async function fetchLeaderboard(signal: AbortSignal): Promise<RankedTool[]> {

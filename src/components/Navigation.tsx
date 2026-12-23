@@ -4,330 +4,323 @@
  * Collective AI Tools (https://collectiveai.tools)
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Bookmark, ChevronDown, Coffee, Github, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '../context/AuthContext';
-import { LogOut, Menu, Coffee, Github, X, Wrench, Terminal, Database, GitBranch,
-  MessageSquare, Brain, Puzzle, Trophy,
-} from 'lucide-react';
 
 interface NavigationProps {
   currentPath: string;
 }
 
+const PRIMARY = [
+  { path: '/tools', label: 'Tools' },
+  { path: '/mcp-catalog', label: 'MCP Servers' },
+  { path: '/leaderboard', label: 'Leaderboard' },
+];
+
+const CATEGORIES = [
+  'Developer Tools',
+  'Image Generator',
+  'Video',
+  'Writing',
+  'Marketing',
+  'Productivity',
+  'Finance',
+  'Education',
+];
+
+const MORE = [
+  { path: '/skills', label: 'Skills', description: 'Agent skills for coding tools' },
+  { path: '/prompts', label: 'Prompts Library', description: 'Community prompts' },
+  { path: '/prompt-studio', label: 'Prompt Studio', description: 'Explore prompt patterns' },
+  { path: '/trending', label: 'Trending', description: 'Trending AI repositories' },
+];
+
+const ALL_LINKS = [
+  { path: '/', label: 'Home' },
+  ...PRIMARY,
+  ...MORE,
+];
+
+function Logo() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400">
+        <img src="/mascot/poster.webp" alt="" width={36} height={36} className="h-full w-full object-cover [image-rendering:pixelated]" />
+      </span>
+      <span className="leading-none">
+        <span className="block text-[15px] font-black tracking-tight text-zinc-950 dark:text-zinc-50">Collective AI</span>
+        <span className="mt-0.5 block font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-amber-700 dark:text-amber-300">Tools index</span>
+      </span>
+    </span>
+  );
+}
+
 const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'categories' | 'more' | null>(null);
   const [prevPath, setPrevPath] = useState(currentPath);
+  const headerRef = useRef<HTMLElement>(null);
 
-  // Close mobile menu when the route changes — adjust during render instead of
-  // in an effect, avoiding an extra render pass.
   if (currentPath !== prevPath) {
     setPrevPath(currentPath);
     setIsMobileMenuOpen(false);
+    setOpenMenu(null);
   }
 
-  // Prevent scrolling when mobile menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : 'unset';
+    return () => {
       document.body.style.overflow = 'unset';
-    }
+    };
   }, [isMobileMenuOpen]);
-  
-  const navItems = [
-    {
-      path: '/',
-      label: 'Home',
-      description: 'The ultimate ecosystem for AI builders',
-      icon: null
-    },
-    {
-      path: '/tools',
-      label: 'Tools',
-      description: 'Curated AI tools from around the web',
-      icon: Wrench
-    },
-    {
-      path: '/leaderboard',
-      label: 'Leaderboard',
-      description: 'Top voted AI tools',
-      icon: Trophy
-    },
-    {
-      path: '/mcp-catalog',
-      label: 'MCP Catalog',
-      description: 'Discover Model Context Protocol servers',
-      icon: Database
-    },
-    {
-      path: '/prompts',
-      label: 'Prompts Library',
-      description: 'Community Prompt Library',
-      icon: MessageSquare
-    },
-    {
-      path: '/prompt-studio',
-      label: 'Prompt Studio',
-      description: 'Augment your AI workflows with Patterns',
-      icon: Terminal
-    },
-    {
-      path: '/trending',
-      label: 'Trending',
-      description: 'Hottest AI repositories on GitHub',
-      icon: GitBranch
-    },
-    {
-      path: '/skills',
-      label: 'Skills',
-      description: 'Agent skills marketplace for AI coding tools',
-      icon: Puzzle
-    },
-    {
-      url: 'https://ck.collectiveai.tools/',
-      label: 'ContextKit',
-      description: 'Generate AI context for your dev stack',
-      icon: Brain
-    },
-  ];
 
-  const handleLogout = async () => {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (currentPath !== '/') navigate('/');
+        window.setTimeout(() => {
+          document.querySelector<HTMLInputElement>('[data-global-search]')?.focus();
+        }, currentPath === '/' ? 0 : 80);
+      }
+      if (event.key === 'Escape') {
+        setOpenMenu(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [currentPath, navigate]);
+
+  const toggleTheme = () => {
+    const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.body.dataset.theme = next;
     try {
-      await logout();
-    } catch (error) {
-      console.error('Logout failed', error);
+      localStorage.setItem('theme', next);
+    } catch {
+      // Theme still applies for this session when storage is blocked.
     }
   };
 
+  const navLinkClass = (path: string) =>
+    cn(
+      'rounded-md px-3 py-2 text-sm font-semibold transition-colors',
+      currentPath === path
+        ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950'
+        : 'text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50',
+    );
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm supports-backdrop-filter:bg-white/60 dark:supports-backdrop-filter:bg-gray-900/60">
-      <div className="w-full px-4 sm:px-6 lg:px-8 py-3">
-        {/* Universal Header Bar */}
-        <div className="flex items-center justify-between">
-            {/* Left: Menu Button & Logo */}
-            <div className="flex items-center gap-3">
-              <button 
-                onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 -ml-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-                aria-label="Open menu"
-              >
-                <Menu className="w-6 h-6" />
-              </button>
-              
-              <Link to="/" className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-linear-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold text-xl">
-                    C
-                </div>
-                <h1 className="text-lg font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    Collective AI
-                </h1>
-              </Link>
-            </div>
+    <header ref={headerRef} className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#fbf8ef]/95 backdrop-blur dark:border-white/10 dark:bg-[#100e0a]/95">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="-ml-2 rounded-md p-2 text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8 lg:hidden"
+          aria-label="Open menu"
+        >
+          <Menu className="h-6 w-6" />
+        </button>
 
-            {/* Right: Actions */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <Link 
-                to={user ? "/submit" : "/login"} 
-                state={!user ? { from: '/submit' } : undefined}
-                className="text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-xs"
-              >
-                Submit your App
-              </Link>
+        <Link to="/" aria-label="Collective AI Tools home" className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-amber-500">
+          <Logo />
+        </Link>
 
-              <button 
-                className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
-                onClick={() => {
-                  const body = document.body;
-                  const isDark = body.dataset.theme === 'dark';
-                  body.dataset.theme = isDark ? 'light' : 'dark';
-                  localStorage.setItem('theme', isDark ? 'light' : 'dark');
-                }}
-                title="Toggle theme"
-              >
-                <svg className="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                </svg>
-                <svg className="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                </svg>
-              </button>
+        <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 lg:flex">
+          {PRIMARY.map((item) => (
+            <Link key={item.path} to={item.path} aria-current={currentPath === item.path ? 'page' : undefined} className={navLinkClass(item.path)}>
+              {item.label}
+            </Link>
+          ))}
 
-              {/* Desktop Auth/Avatar - hidden on small screens */}
-              <div className="hidden md:flex items-center gap-4 border-l border-gray-200 dark:border-gray-700 pl-4 ml-1">
-                {user && (
-                  <div className="flex items-center gap-3 ml-2">
-                    <Link to="/dashboard" className="text-sm font-medium text-blue-600 dark:text-blue-400">My dashboard</Link>
-                    {user.avatar ? (
-                      <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 shadow-xs" title={user.name} />
-                    ) : (
-                      <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold border border-blue-200 dark:border-blue-800 shadow-xs" title={user.name}>
-                        {user.name.charAt(0).toUpperCase()}
-                      </div>
-                    )}
-                    {user.role === 'admin' && (
-                      <Link to="/admin" className="text-xs font-medium text-blue-600 hover:text-blue-500">Admin</Link>
-                    )}
-                    <button onClick={handleLogout} className="text-gray-500 hover:text-red-500 transition-colors" title="Log out">
-                      <LogOut className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
+          <div className="relative">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={openMenu === 'categories'}
+              onClick={() => setOpenMenu(openMenu === 'categories' ? null : 'categories')}
+              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50"
+            >
+              Categories <ChevronDown aria-hidden="true" className="h-4 w-4" />
+            </button>
+            {openMenu === 'categories' && (
+              <div role="menu" className="absolute left-0 top-full mt-2 w-60 rounded-xl border border-black/10 bg-white p-2 shadow-[4px_4px_0_rgb(255_176_32/0.45)] dark:border-white/10 dark:bg-[#1a1711]">
+                {CATEGORIES.map((category) => (
+                  <Link
+                    key={category}
+                    role="menuitem"
+                    to={`/tools?category=${encodeURIComponent(category)}`}
+                    className="block rounded-md px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-amber-50 hover:text-zinc-950 dark:text-zinc-200 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50"
+                  >
+                    {category}
+                  </Link>
+                ))}
+                <Link role="menuitem" to="/tools" className="mt-1 block rounded-md border-t border-black/8 px-3 py-2 text-sm font-bold text-amber-700 dark:border-white/10 dark:text-amber-300">
+                  All categories →
+                </Link>
               </div>
+            )}
+          </div>
+
+          <div className="relative">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={openMenu === 'more'}
+              onClick={() => setOpenMenu(openMenu === 'more' ? null : 'more')}
+              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50"
+            >
+              More <ChevronDown aria-hidden="true" className="h-4 w-4" />
+            </button>
+            {openMenu === 'more' && (
+              <div role="menu" className="absolute left-0 top-full mt-2 w-72 rounded-xl border border-black/10 bg-white p-2 shadow-[4px_4px_0_rgb(255_176_32/0.45)] dark:border-white/10 dark:bg-[#1a1711]">
+                {MORE.map((item) => (
+                  <Link key={item.path} role="menuitem" to={item.path} className="block rounded-md px-3 py-2 hover:bg-amber-50 dark:hover:bg-amber-400/10">
+                    <span className="block text-sm font-bold text-zinc-900 dark:text-zinc-50">{item.label}</span>
+                    <span className="block text-xs text-zinc-500 dark:text-zinc-400">{item.description}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (currentPath !== '/') navigate('/');
+              window.setTimeout(() => document.querySelector<HTMLInputElement>('[data-global-search]')?.focus(), currentPath === '/' ? 0 : 80);
+            }}
+            className="hidden items-center gap-2 rounded-md border border-black/10 bg-white px-2.5 py-1.5 font-mono text-xs text-zinc-500 hover:border-amber-500/60 dark:border-white/10 dark:bg-[#1a1711] dark:text-zinc-400 md:inline-flex"
+            aria-label="Search (Control K)"
+          >
+            <Search aria-hidden="true" className="h-3.5 w-3.5" /> Ctrl K
+          </button>
+          <Link to="/?saved=1" className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8 sm:inline-flex">
+            <Bookmark aria-hidden="true" className="h-4 w-4" /> Saved
+          </Link>
+          <Link
+            to={user ? '/submit' : '/login'}
+            state={!user ? { from: '/submit' } : undefined}
+            className="rounded-md bg-zinc-950 px-3 py-2 text-xs font-bold text-amber-300 shadow-[2px_2px_0_#ffb020] transition-transform hover:-translate-y-px dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] sm:px-4 sm:text-sm"
+          >
+            Submit tool
+          </Link>
+          <button type="button" onClick={toggleTheme} className="rounded-md p-2 text-zinc-600 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/8" aria-label="Toggle theme" title="Toggle theme">
+            <Sun aria-hidden="true" className="h-5 w-5 dark:hidden" />
+            <Moon aria-hidden="true" className="hidden h-5 w-5 dark:block" />
+          </button>
+
+          {user && (
+            <div className="hidden items-center gap-2 border-l border-black/10 pl-3 dark:border-white/10 md:flex">
+              <Link to="/dashboard" className="text-sm font-semibold text-amber-700 dark:text-amber-300">Dashboard</Link>
+              {user.avatar ? (
+                <img src={user.avatar} alt={user.name} className="h-8 w-8 rounded-full border border-black/10 object-cover dark:border-white/10" title={user.name} />
+              ) : (
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200" title={user.name}>
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+              )}
+              {user.role === 'admin' && <Link to="/admin" className="text-xs font-bold text-amber-700 dark:text-amber-300">Admin</Link>}
+              <button type="button" onClick={() => void logout().catch(() => undefined)} className="p-1.5 text-zinc-500 hover:text-red-600" title="Log out" aria-label="Log out">
+                <LogOut className="h-4 w-4" />
+              </button>
             </div>
+          )}
         </div>
       </div>
 
-      {/* Sidebar (Portaled to body) */}
-      {isMobileMenuOpen && createPortal(
-        <>
-          {/* Sidebar Overlay */}
-          {isMobileMenuOpen && (
-            <div 
-              className="fixed inset-0 z-60 bg-black/50 backdrop-blur-xs transition-opacity"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-          )}
-
-          {/* Sidebar Drawer */}
-          <div className={cn(
-              "fixed top-0 left-0 z-70 h-full w-[280px] bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 transform transition-transform duration-300 ease-in-out overflow-y-auto shadow-2xl",
-              isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-          )}>
-               <div className="p-4 flex flex-col h-full">
-                  {/* Drawer Header */}
-                  <div className="flex items-center justify-between mb-6">
-                      <Link to="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="w-8 h-8 rounded-lg bg-linear-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold text-xl">
-                              C
-                          </div>
-                          <span className="text-lg font-bold text-gray-900 dark:text-white">Collective AI</span>
-                      </Link>
-                      <button 
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className="p-2 -mr-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
-                      >
-                          <X className="w-5 h-5" />
-                      </button>
-                  </div>
-
-                  {/* Submit Action */}
-                  <Link
-                      to={user ? "/submit" : "/login"}
-                      state={!user ? { from: '/submit' } : undefined}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-2 w-full p-3 bg-blue-600 text-white rounded-xl font-medium shadow-lg hover:bg-blue-700 transition-colors mb-6"
-                  >
-                      <span>Submit your App</span>
+      {isMobileMenuOpen &&
+        createPortal(
+          <>
+            <div className="fixed inset-0 z-[60] bg-black/55" onClick={() => setIsMobileMenuOpen(false)} />
+            <div className="fixed left-0 top-0 z-[70] h-full w-[300px] overflow-y-auto border-r border-black/10 bg-[#fbf8ef] shadow-2xl dark:border-white/10 dark:bg-[#100e0a]">
+              <div className="flex min-h-full flex-col p-4">
+                <div className="mb-6 flex items-center justify-between">
+                  <Link to="/" onClick={() => setIsMobileMenuOpen(false)} aria-label="Collective AI Tools home">
+                    <Logo />
                   </Link>
-
-                  {/* Navigation Links */}
-                  <div className="flex-1 space-y-1">
-                      <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 pl-3">Menu</div>
-                      {navItems.map((item) => (
-                          item.url ? (
-                            <a
-                              key={item.url}
-                              href={item.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-                            >
-                              <span>{item.label}</span>
-                            </a>
-                          ) : item.path ? (
-                            <Link
-                              key={item.path}
-                              to={item.path}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className={cn(
-                                "flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                                currentPath === item.path
-                                  ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400"
-                                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-                              )}
-                            >
-                              <span>{item.label}</span>
-                              {currentPath === item.path && <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />}
-                            </Link>
-                          ) : null
-                      ))}
-                  </div>
-
-                  {/* Footer Actions */}
-                   <div className="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-4">
-                       {/* Links */}
-                      <div className="grid grid-cols-2 gap-2">
-                          <a 
-                              href="https://github.com/hanishrao/collective-ai-tools"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center justify-center gap-2 p-2 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-medium hover:bg-gray-100 dark:hover:bg-gray-700"
-                          >
-                              <Github className="w-4 h-4" /> Contribute
-                          </a>
-                           <a 
-                              href="https://ko-fi.com/hanish"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center justify-center gap-2 p-2 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-medium hover:bg-gray-100 dark:hover:bg-gray-700"
-                          >
-                              <Coffee className="w-4 h-4" /> Donate
-                          </a>
-                      </div>
-                      
-                      {/* User Profile */}
-                      {user ? (
-                          <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
-                              <div className="flex items-center gap-3">
-                                  {user.avatar ? (
-                                    <img src={user.avatar} alt={user.name} className="w-9 h-9 rounded-full shadow-xs" />
-                                  ) : (
-                                    <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold shadow-xs">
-                                      {user.name.charAt(0).toUpperCase()}
-                                    </div>
-                                  )}
-                                  <div className="flex flex-col">
-                                      <span className="text-sm font-medium text-gray-900 dark:text-white">{user.name}</span>
-                                      <span className="text-xs text-gray-500">{user.role === 'admin' ? 'Administrator' : 'Member'}</span>
-                                      <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="mt-1 text-sm font-medium text-blue-600 dark:text-blue-400">My dashboard</Link>
-                                  </div>
-                              </div>
-                               <button
-                                  onClick={handleLogout}
-                                  className="p-2 text-gray-400 hover:text-red-500 transition-colors"
-                              >
-                                  <LogOut className="w-5 h-5" />
-                              </button>
-                          </div>
-                      ) : (
-                           <div className="flex flex-col gap-2">
-                              <Link 
-                                  to="/login"
-                                  onClick={() => setIsMobileMenuOpen(false)}
-                                  className="flex items-center justify-center w-full p-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-                              >
-                                  Log in
-                              </Link>
-                               <Link 
-                                  to="/register"
-                                  onClick={() => setIsMobileMenuOpen(false)}
-                                  className="flex items-center justify-center w-full p-2.5 text-sm font-medium text-white bg-gray-900 dark:bg-gray-700 rounded-lg hover:opacity-90"
-                              >
-                                  Sign up
-                              </Link>
-                          </div>
+                  <button type="button" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md p-2 text-zinc-600 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/8" aria-label="Close menu">
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+                <Link
+                  to={user ? '/submit' : '/login'}
+                  state={!user ? { from: '/submit' } : undefined}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="mb-6 flex items-center justify-center rounded-lg bg-zinc-950 p-3 font-bold text-amber-300 shadow-[3px_3px_0_#ffb020] dark:bg-amber-400 dark:text-zinc-950"
+                >
+                  Submit tool
+                </Link>
+                <nav aria-label="Mobile" className="flex-1 space-y-1">
+                  <p className="pixel-label mb-2 pl-3 text-[11px] font-black text-zinc-400">Menu</p>
+                  {ALL_LINKS.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      aria-current={currentPath === item.path ? 'page' : undefined}
+                      className={cn(
+                        'flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold',
+                        currentPath === item.path ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950' : 'text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8',
                       )}
-                   </div>
-               </div>
-          </div>
-        </>,
-        document.body
-      )}
+                    >
+                      {item.label}
+                      {currentPath === item.path && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 dark:bg-zinc-950" />}
+                    </Link>
+                  ))}
+                  <p className="pixel-label mb-2 mt-6 pl-3 text-[11px] font-black text-zinc-400">Categories</p>
+                  {CATEGORIES.map((category) => (
+                    <Link key={category} to={`/tools?category=${encodeURIComponent(category)}`} onClick={() => setIsMobileMenuOpen(false)} className="block rounded-md px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8">
+                      {category}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="space-y-4 border-t border-black/10 pt-5 dark:border-white/10">
+                  <div className="grid grid-cols-2 gap-2">
+                    <a href="https://github.com/hanishrao/collective-ai-tools" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-md bg-black/5 p-2 text-xs font-bold text-zinc-700 dark:bg-white/8 dark:text-zinc-200">
+                      <Github className="h-4 w-4" /> Contribute
+                    </a>
+                    <a href="https://ko-fi.com/hanish" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-md bg-black/5 p-2 text-xs font-bold text-zinc-700 dark:bg-white/8 dark:text-zinc-200">
+                      <Coffee className="h-4 w-4" /> Donate
+                    </a>
+                  </div>
+                  {user ? (
+                    <div className="flex items-center justify-between rounded-lg bg-black/5 p-3 dark:bg-white/8">
+                      <div>
+                        <p className="text-sm font-bold text-zinc-900 dark:text-zinc-50">{user.name}</p>
+                        <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-semibold text-amber-700 dark:text-amber-300">My dashboard</Link>
+                      </div>
+                      <button type="button" onClick={() => void logout().catch(() => undefined)} className="p-2 text-zinc-500 hover:text-red-600" aria-label="Log out">
+                        <LogOut className="h-5 w-5" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md bg-black/5 p-2.5 text-center text-sm font-bold text-zinc-800 dark:bg-white/8 dark:text-zinc-100">Log in</Link>
+                      <Link to="/register" onClick={() => setIsMobileMenuOpen(false)} className="rounded-md bg-zinc-950 p-2.5 text-center text-sm font-bold text-amber-300 dark:bg-amber-400 dark:text-zinc-950">Sign up</Link>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </>,
+          document.body,
+        )}
     </header>
   );
 };

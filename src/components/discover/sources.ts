@@ -4,7 +4,7 @@ import { toolPath } from '@/lib/toolDetails';
 
 type McpRaw = MCPServer;
 interface PromptRaw { _id: string; title: string; description?: string; content: string; tags?: string[]; source?: string }
-interface SkillRaw { id: string; name: string; description: string; repo: string; tags?: string[]; category?: string; stars?: number; isOfficial?: boolean }
+interface SkillRaw { id: string; name: string; description: string; repo: string; tags?: string[]; category?: string; stars?: number; isOfficial?: boolean; logoUrl?: string }
 interface RepoRaw { title: string; link: string; description: string; language?: string; stars?: string }
 
 function clean(text?: string): string {
@@ -12,12 +12,12 @@ function clean(text?: string): string {
 }
 
 export function adaptTool(t: AITool): DiscoverItem {
-  return { id: t._id, type: 'tool', title: t.name, subtitle: clean(t.description), tags: t.tags ?? [], href: toolPath(t._id), external: false, meta: t.pricing?.[0]?.name ?? t.categories?.[0]?.name };
+  return { id: t._id, type: 'tool', title: t.name, subtitle: clean(t.description), tags: t.tags ?? [], href: toolPath(t._id), external: false, meta: t.categories?.[0]?.name, pricing: t.pricing?.[0]?.name, category: t.categories?.[0]?.name, logoUrl: t.logoUrl, externalUrl: t.website ?? t.url };
 }
 
 export function adaptMcp(m: McpRaw): DiscoverItem {
   const slug = m.id ?? m._id;
-  return { id: slug, type: 'mcp', title: m.name, subtitle: clean(m.description), tags: m.tags ?? [], href: `/mcp-catalog/${slug}`, external: false, meta: m.stars ? `★ ${m.stars}` : undefined, ...(m.isOfficial ? { verified: true } : {}) };
+  return { id: slug, type: 'mcp', title: m.name, subtitle: clean(m.description), tags: m.tags ?? [], href: `/mcp-catalog/${slug}`, external: false, meta: m.categories?.[0]?.name, category: m.categories?.[0]?.name, logoUrl: m.logoUrl, externalUrl: m.githubUrl ?? m.url, stars: m.stars, ...(m.isOfficial ? { verified: true } : {}) };
 }
 
 export function adaptPrompt(p: PromptRaw): DiscoverItem {
@@ -26,11 +26,11 @@ export function adaptPrompt(p: PromptRaw): DiscoverItem {
 }
 
 export function adaptSkill(s: SkillRaw): DiscoverItem {
-  return { id: s.id, type: 'skill', title: s.name, subtitle: clean(s.description), tags: s.tags ?? [], href: s.repo, external: true, meta: s.category, ...(s.isOfficial ? { verified: true } : {}) };
+  return { id: s.id, type: 'skill', title: s.name, subtitle: clean(s.description), tags: s.tags ?? [], href: s.repo, external: true, meta: s.category, category: s.category, logoUrl: s.logoUrl, externalUrl: s.repo, stars: s.stars, ...(s.isOfficial ? { verified: true } : {}) };
 }
 
 export function adaptRepo(r: RepoRaw): DiscoverItem {
-  return { id: r.link, type: 'repo', title: r.title, subtitle: clean(r.description), tags: r.language && r.language !== 'Unknown' ? [r.language] : [], href: r.link, external: true, meta: r.stars && r.stars !== '0' ? `★ ${r.stars}` : undefined };
+  return { id: r.link, type: 'repo', title: r.title, subtitle: clean(r.description), tags: r.language && r.language !== 'Unknown' ? [r.language] : [], href: r.link, external: true, meta: r.language, category: r.language, externalUrl: r.link, stars: r.stars ? Number(String(r.stars).replace(/[^0-9.]/g, '')) || undefined : undefined };
 }
 
 async function getJson(url: string, signal: AbortSignal): Promise<any> {

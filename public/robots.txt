@@ -1,4 +1,5 @@
 # LLM-readable summary of this site: https://collectiveai.tools/llms.txt
+# Search and user-initiated retrieval are welcome; model-training crawlers are not.
 
 User-agent: *
 Disallow: /api/
@@ -17,26 +18,16 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
-
-User-agent: GPTBot
-Disallow: /api/
-Allow: /api/ai-tools$
-Allow: /api/ai-tools?
-Allow: /api/ai-tools/
-Allow: /api/mcp$
-Allow: /api/mcp?
-Allow: /api/prompts$
-Allow: /api/prompts?
-Allow: /api/skills$
-Allow: /api/skills?
-Allow: /api/trending-repos$
-Allow: /api/trending-repos?
-Allow: /api/filters$
-Allow: /api/stats$
-Allow: /api/reviews/
-Allow: /api/badge/
-Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
 User-agent: OAI-SearchBot
 Disallow: /api/
@@ -55,7 +46,16 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
 User-agent: ChatGPT-User
 Disallow: /api/
@@ -74,26 +74,16 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
-
-User-agent: ClaudeBot
-Disallow: /api/
-Allow: /api/ai-tools$
-Allow: /api/ai-tools?
-Allow: /api/ai-tools/
-Allow: /api/mcp$
-Allow: /api/mcp?
-Allow: /api/prompts$
-Allow: /api/prompts?
-Allow: /api/skills$
-Allow: /api/skills?
-Allow: /api/trending-repos$
-Allow: /api/trending-repos?
-Allow: /api/filters$
-Allow: /api/stats$
-Allow: /api/reviews/
-Allow: /api/badge/
-Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
 User-agent: Claude-SearchBot
 Disallow: /api/
@@ -112,7 +102,16 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
 User-agent: Claude-User
 Disallow: /api/
@@ -131,7 +130,16 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
 User-agent: PerplexityBot
 Disallow: /api/
@@ -150,7 +158,16 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
 User-agent: Perplexity-User
 Disallow: /api/
@@ -169,45 +186,16 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
-
-User-agent: Google-Extended
-Disallow: /api/
-Allow: /api/ai-tools$
-Allow: /api/ai-tools?
-Allow: /api/ai-tools/
-Allow: /api/mcp$
-Allow: /api/mcp?
-Allow: /api/prompts$
-Allow: /api/prompts?
-Allow: /api/skills$
-Allow: /api/skills?
-Allow: /api/trending-repos$
-Allow: /api/trending-repos?
-Allow: /api/filters$
-Allow: /api/stats$
-Allow: /api/reviews/
-Allow: /api/badge/
-Allow: /
-
-User-agent: Applebot-Extended
-Disallow: /api/
-Allow: /api/ai-tools$
-Allow: /api/ai-tools?
-Allow: /api/ai-tools/
-Allow: /api/mcp$
-Allow: /api/mcp?
-Allow: /api/prompts$
-Allow: /api/prompts?
-Allow: /api/skills$
-Allow: /api/skills?
-Allow: /api/trending-repos$
-Allow: /api/trending-repos?
-Allow: /api/filters$
-Allow: /api/stats$
-Allow: /api/reviews/
-Allow: /api/badge/
-Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
 User-agent: Bingbot
 Disallow: /api/
@@ -226,9 +214,18 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
 
-User-agent: CCBot
+User-agent: Googlebot
 Disallow: /api/
 Allow: /api/ai-tools$
 Allow: /api/ai-tools?
@@ -245,7 +242,44 @@ Allow: /api/filters$
 Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /ai-data.json$
+Allow: /ai-manifest.json$
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /compare/
+
+User-agent: GPTBot
+# Training crawler: use llms.txt / public pages via search or user retrieval instead.
+Disallow: /
+
+User-agent: ClaudeBot
+# Training crawler: use llms.txt / public pages via search or user retrieval instead.
+Disallow: /
+
+User-agent: CCBot
+# Training crawler: use llms.txt / public pages via search or user retrieval instead.
+Disallow: /
+
+User-agent: Google-Extended
+# Training crawler: use llms.txt / public pages via search or user retrieval instead.
+Disallow: /
+
+User-agent: Applebot-Extended
+# Training crawler: use llms.txt / public pages via search or user retrieval instead.
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+# Training crawler: use llms.txt / public pages via search or user retrieval instead.
+Disallow: /
+
+User-agent: Bytespider
+# Training crawler: use llms.txt / public pages via search or user retrieval instead.
+Disallow: /
 
 Sitemap: https://collectiveai.tools/sitemap.xml
 Sitemap: https://collectiveai.tools/sitemap-pages.xml

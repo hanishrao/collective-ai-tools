@@ -1,12 +1,15 @@
 import React from 'react';
+import { ArrowUpRight, Bookmark, Scale } from 'lucide-react';
 import { Tool } from '../../types/tools';
-import { Heart, ExternalLink, Scale } from 'lucide-react';
 import { withUtm } from '@/lib/outbound';
 import { toolPath } from '@/lib/toolDetails';
-
+import { ListingLogo } from '@/components/listing/ListingLogo';
+import { PricingBadge } from '@/components/listing/PricingBadge';
+import { cn } from '@/lib/utils';
 
 interface ToolCardProps {
   tool: Tool;
+  rank?: number;
   isFavorite: boolean;
   canSave?: boolean;
   onToggleFavorite: (tool: Tool) => void;
@@ -15,107 +18,80 @@ interface ToolCardProps {
   onCompareToggle?: (tool: Tool) => void;
 }
 
-const ToolCard: React.FC<ToolCardProps> = ({ 
-  tool, 
+const ToolCard: React.FC<ToolCardProps> = ({
+  tool,
+  rank,
   isFavorite,
   canSave = true,
-  onToggleFavorite, 
+  onToggleFavorite,
   onTrackClick,
   isComparing = false,
-  onCompareToggle
-}) => {
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    onToggleFavorite(tool);
-  };
-
-  const handleCardClick = () => {
-    onTrackClick(tool);
-  };
-
-  return (
-    <a
-      href={tool._id ? toolPath(tool._id) : withUtm(tool.url)}
-      target={tool._id ? undefined : '_blank'}
-      rel="noopener noreferrer"
-      className="group block h-full"
-      onClick={handleCardClick}
-    >
-      <div className="bg-white dark:bg-[#020817] border border-gray-200 dark:border-gray-700 rounded-xl p-5 h-full flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg relative">
-        <div className="flex items-start justify-between mb-3 gap-2">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex-1 wrap-break-word">
+  onCompareToggle,
+}) => (
+  <article className="group relative flex min-h-[76px] items-center gap-3 border-b border-black/8 bg-white px-3 py-3 transition-colors last:border-b-0 hover:bg-amber-50/70 dark:border-white/8 dark:bg-[#14120e] dark:hover:bg-amber-400/5 sm:gap-4 sm:px-4">
+    {rank !== undefined && (
+      <span aria-label={`Rank ${rank}`} className={cn('w-8 shrink-0 text-center font-mono text-sm font-black tabular-nums', rank <= 3 ? 'text-amber-600 dark:text-amber-300' : 'text-zinc-400 dark:text-zinc-500')}>
+        {String(rank).padStart(2, '0')}
+      </span>
+    )}
+    <ListingLogo title={tool.name} logoUrl={tool.logoUrl} url={tool.url} />
+    <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <h3 className="min-w-0 text-[15px] font-bold leading-tight text-zinc-950 dark:text-zinc-50">
+          <a
+            href={tool._id ? toolPath(tool._id) : withUtm(tool.url)}
+            target={tool._id ? undefined : '_blank'}
+            rel="noopener noreferrer"
+            onClick={() => onTrackClick(tool)}
+            className="truncate after:absolute after:inset-0 focus:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-amber-500"
+          >
             {tool.name}
-          </h3>
-            <div className="flex gap-2">
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onCompareToggle?.(tool);
-                }}
-                className={`
-                  p-2.5 rounded-lg border transition-all duration-200 z-10
-                  ${isComparing 
-                    ? 'bg-blue-100 border-blue-400 dark:bg-blue-900/30 dark:border-blue-600' 
-                    : 'bg-white/90 border-gray-200 dark:bg-gray-800/90 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
-                  }
-                `}
-                title={isComparing ? "Remove from comparison" : "Add to comparison"}
-              >
-                <Scale 
-                  className={`w-4 h-4 ${isComparing ? 'text-blue-600' : 'text-gray-400 dark:text-gray-500'}`} 
-                />
-              </button>
-              <button
-                disabled={!canSave}
-                onClick={handleFavoriteClick}
-                className={`
-                  p-2.5 rounded-lg border transition-all duration-200 z-10
-                  ${isFavorite 
-                    ? 'bg-yellow-100 border-yellow-400 dark:bg-yellow-900/30 dark:border-yellow-600' 
-                    : 'bg-white/90 border-gray-200 dark:bg-gray-800/90 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
-                  }
-                `}
-                aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
-              >
-                <Heart 
-                  className={`w-4 h-4 ${isFavorite ? 'fill-yellow-500 text-yellow-500' : 'text-gray-400 dark:text-gray-500'}`} 
-                />
-              </button>
-            </div>
-          </div>
-
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 grow">
-          {tool.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {tool.tags.slice(0, 3).map((tag, i) => (
-            <span key={i} className="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-medium px-2 py-1 rounded-md">
-              {tag}
-            </span>
-          ))}
-          {tool.tags.length > 3 && (
-            <span className="bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-xs font-medium px-2 py-1 rounded-md">
-              +{tool.tags.length - 3}
-            </span>
-          )}
-        </div>
-
-        <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-800">
-          <div className="flex items-center gap-2">
-            {/* View count removed */}
-          </div>
-          
-          <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
-            {tool._id ? 'View details' : 'Visit Tool'}
-            <ExternalLink className="w-3.5 h-3.5" />
-          </div>
-        </div>
+          </a>
+        </h3>
+        <PricingBadge pricing={tool.pricing} />
       </div>
-    </a>
-  );
-};
+      <p className="mt-0.5 line-clamp-1 text-sm text-zinc-600 dark:text-zinc-400">{tool.description}</p>
+      <div className="mt-1 flex min-w-0 flex-wrap gap-x-2 font-mono text-[11px] text-zinc-500">
+        {tool.category && <span className="truncate">{tool.category}</span>}
+        {tool.tags.filter((tag) => tag.toLowerCase() !== tool.pricing?.toLowerCase()).slice(0, 2).map((tag) => (
+          <span key={tag} className="hidden truncate sm:inline">#{tag}</span>
+        ))}
+      </div>
+    </div>
+    <div className="relative z-10 flex shrink-0 items-center gap-1">
+      <button
+        type="button"
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          onCompareToggle?.(tool);
+        }}
+        className={cn('rounded-md p-2 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500', isComparing ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'text-zinc-400 hover:bg-black/5 hover:text-zinc-800 dark:hover:bg-white/8 dark:hover:text-zinc-100')}
+        title={isComparing ? 'Remove from comparison' : 'Add to comparison'}
+        aria-label={`${isComparing ? 'Remove' : 'Add'} ${tool.name} ${isComparing ? 'from' : 'to'} comparison`}
+        aria-pressed={isComparing}
+      >
+        <Scale className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        disabled={!canSave}
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          onToggleFavorite(tool);
+        }}
+        className={cn('rounded-md p-2 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-40', isFavorite ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'text-zinc-400 hover:bg-black/5 hover:text-zinc-800 dark:hover:bg-white/8 dark:hover:text-zinc-100')}
+        aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        aria-pressed={isFavorite}
+      >
+        <Bookmark className={cn('h-4 w-4', isFavorite && 'fill-current')} />
+      </button>
+      <span aria-hidden="true" className="hidden items-center gap-1 text-sm font-semibold text-zinc-500 group-hover:text-amber-700 dark:group-hover:text-amber-300 sm:inline-flex">
+        {tool._id ? 'Details' : 'Visit'} <ArrowUpRight className="h-4 w-4" />
+      </span>
+    </div>
+  </article>
+);
 
 export default ToolCard;

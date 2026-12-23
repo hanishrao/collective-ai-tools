@@ -51,7 +51,7 @@ const FaqPage = lazy(() => import('./components/FaqPage'));
 function RouteFallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600" />
+      <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-amber-500" />
     </div>
   );
 }
@@ -80,7 +80,7 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
+      <div className="min-h-screen bg-[#fbf8ef] text-zinc-950 dark:bg-[#100e0a] dark:text-zinc-50 flex flex-col">
         <Navigation currentPath={location.pathname} />
         <FavoritesNotice />
         <main className="flex-1">

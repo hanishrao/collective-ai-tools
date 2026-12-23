@@ -40,7 +40,8 @@ export const organizationJsonLd = () => ({
   name: SITE_NAME,
   url: SITE,
   logo: LOGO_URL,
-  sameAs: [GITHUB_URL],
+  sameAs: [GITHUB_URL, 'https://t.me/collectiveaitools'],
+  description: HOME_DESCRIPTION,
 });
 
 export const websiteJsonLd = () => ({
@@ -86,7 +87,9 @@ export const softwareApplicationJsonLd = (tool, path) =>
     description: clean(tool.description),
     url: SITE + path,
     applicationCategory: categoryNames(tool.categories),
-    sameAs: safeHttpUrl(tool.website || tool.url),
+    image: safeHttpUrl(tool.logoUrl || tool.ogImageUrl),
+    sameAs: safeHttpUrl(tool.website || tool.githubUrl || tool.url),
+    isAccessibleForFree: isFree(tool.pricing) ? true : undefined,
     offers: isFree(tool.pricing)
       ? { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
       : undefined,
@@ -111,15 +114,43 @@ export const aboutPageJsonLd = () => ({
   mainEntity: organizationJsonLd(),
 });
 
+export const itemListJsonLd = (name, path, items = []) =>
+  omitEmpty({
+    '@context': CONTEXT,
+    '@type': 'CollectionPage',
+    name,
+    url: SITE + path,
+    mainEntity: items.length
+      ? {
+          '@type': 'ItemList',
+          numberOfItems: items.length,
+          itemListElement: items.slice(0, 100).map((item, index) =>
+            omitEmpty({
+              '@type': 'ListItem',
+              position: item.rank ?? index + 1,
+              name: item.name ?? item.title,
+              url: item.path ? SITE + item.path : safeHttpUrl(item.url),
+            })
+          ),
+        }
+      : undefined,
+  });
+
+// Organization is appended by the renderer/client SEO shell on every page.
 export const homeStructuredData = () => [websiteJsonLd()];
 
-export const listStructuredData = (name, path) => [
-  breadcrumbJsonLd([{ name, path }]),
+export const listStructuredData = (name, path, items = []) => [
+  itemListJsonLd(name, path, items),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name, path },
+  ]),
 ];
 
 export const toolStructuredData = (tool, path) => [
   softwareApplicationJsonLd(tool, path),
   breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
     { name: 'Tools', path: '/tools' },
     { name: tool.name, path },
   ]),
@@ -128,6 +159,7 @@ export const toolStructuredData = (tool, path) => [
 export const mcpStructuredData = (server, path) => [
   softwareApplicationJsonLd(server, path),
   breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
     { name: 'MCP Catalog', path: '/mcp-catalog' },
     { name: server.name, path },
   ]),
