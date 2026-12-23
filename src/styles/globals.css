@@ -781,23 +781,68 @@ body[data-theme='dark'] .public-ssr .public-cards li { border-color: #3f3a30; }
   position: relative;
   aspect-ratio: 1;
 }
-/* Code cat: pixel-traced SVG parts (CodeCatMascot) animated by Anime.js.
-   Cat + vector board + live data live in .ml-unit, one transformed wrapper,
-   so giggle/intro move everything together — board/data can never desync. */
-.ml-unit { transform-origin: 50% 88%; will-change: transform; }
-.ml-cat { display: block; width: 100%; height: auto; }
-.ml-part { transform-box: fill-box; }
-.ml-part-headGroup { transform-origin: 50% 78%; }
-.ml-part-earL { transform-origin: 78% 92%; }
-.ml-part-earR { transform-origin: 22% 92%; }
-.ml-part-eyes { transform-origin: 50% 50%; }
-.ml-part-tail { transform-origin: 12% 88%; }
-.ml-part-pawR { transform-origin: 18% 22%; }
-.ml-part-pawL { transform-origin: 82% 22%; }
-.ml-board-bg { fill: #141038; }
-.ml-board-edge { stroke: rgb(255 176 32 / 0.55); stroke-width: 2.5; }
-body:not([data-theme='dark']) .ml-cat { filter: saturate(1.05) contrast(1.02) drop-shadow(0 6px 14px rgb(80 50 0 / 0.18)); }
-body[data-theme='dark'] .ml-cat { filter: drop-shadow(0 0 18px rgb(255 176 32 / 0.14)); }
+/* Sync unit: cat layers, pose sprite, board pixels and the data overlay are
+   all descendants, and pose transforms apply HERE — never to the sprite or
+   board alone — so board + data move together pixel-identically. */
+.ml-unit {
+  position: relative;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+.ml-layer {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  transition: filter 0.3s ease;
+}
+.ml-figure:hover .ml-layer,
+.ml-figure:hover .ml-sprite {
+  filter: brightness(1.12);
+}
+/* Sprite frames draw the cat larger than the loop canvas. Each pose gets its own box, measured from its amber
+   board border, so the board lands on the loop's board pixels and the list never jumps when the pose swaps. */
+.ml-sprite {
+  position: absolute;
+  left: 4.42%;
+  top: 2.19%;
+  width: 92.18%;
+  aspect-ratio: 942 / 938;
+  background-image: url('/mascot/sprite.webp');
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  visibility: hidden;
+}
+.ml-figure.is-giggle .ml-sprite,
+.ml-figure.is-wave .ml-sprite,
+.ml-figure.is-tilt .ml-sprite {
+  visibility: visible;
+}
+/* Pose frames redraw the board slightly differently, so during a pose the board area keeps the loop's own
+   board pixels: base layers are clipped to the board and each pose frame has the board cut out. */
+.ml-figure:is(.is-giggle, .is-wave, .is-tilt) .ml-layer {
+  clip-path: inset(61.64% 29.54% 9.54% 22.36%);
+}
+.ml-figure.is-giggle .ml-sprite {
+  left: 4.35%;
+  top: 1.66%;
+  width: 92.54%;
+  background-position: 33.333% 0;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 65.08%, 71.44% 65.08%, 71.44% 96.34%, 19.46% 96.34%, 19.46% 65.08%);
+}
+.ml-figure.is-wave .ml-sprite {
+  top: 2.56%;
+  background-position: 66.666% 0;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 64.35%, 71.64% 64.35%, 71.64% 95.74%, 19.46% 95.74%, 19.46% 64.35%);
+}
+.ml-figure.is-tilt .ml-sprite {
+  left: 4.35%;
+  top: 2.4%;
+  width: 92.54%;
+  background-position: 100% 0;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 64.27%, 71.44% 64.27%, 71.44% 95.54%, 19.46% 95.54%, 19.46% 64.27%);
+}
 .ml-poke {
   position: absolute;
   left: 18%;
@@ -905,8 +950,49 @@ body[data-theme='dark'] .ml-backdrop {
 body[data-theme='dark'] .ml-backdrop::after {
   background: radial-gradient(ellipse at center, rgb(255 176 32 / 0.14), transparent 70%);
 }
+body:not([data-theme='dark']) .ml-layer {
+  filter: saturate(1.06) contrast(1.03);
+}
+/* Pose frames have the board cut out; the base layer keeps the board pixels
+   (clipped above) and the data overlay sits on top. All three are inside
+   .ml-unit, so pose transforms move them as one rigid piece. */
+.ml-figure.is-sleep .ml-sprite {
+  visibility: visible;
+  left: 4.35%;
+  top: 1.66%;
+  width: 92.54%;
+  background-position: 33.333% 0;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 19.46% 65.08%, 71.44% 65.08%, 71.44% 96.34%, 19.46% 96.34%, 19.46% 65.08%);
+}
+.ml-figure.is-sleep .ml-layer {
+  clip-path: inset(61.64% 29.54% 9.54% 22.36%);
+}
 @media (prefers-reduced-motion: no-preference) {
+  /* Transforms target .ml-unit (cat + board + data as one rigid piece),
+     never the sprite/board/data alone. Angles stay small so the list
+     remains readable while it moves WITH the board. */
+  .ml-figure.is-giggle .ml-unit { animation: ml-giggle 0.35s ease-in-out 4; }
+  .ml-figure.is-wave .ml-unit { animation: ml-wave 0.4s ease-in-out 3; }
+  .ml-figure.is-tilt .ml-unit { animation: ml-tilt 0.9s ease-in-out 1; }
+  .ml-figure.is-sleep .ml-unit { animation: ml-breathe 3.2s ease-in-out infinite; }
   .ml-zzz { animation: ml-zzz 2.4s ease-in-out infinite; }
+}
+@keyframes ml-giggle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-0.9deg) translateY(-0.5%); }
+  75% { transform: rotate(0.9deg) translateY(0.15%); }
+}
+@keyframes ml-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-1deg) translateY(-0.35%); }
+}
+@keyframes ml-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(1.2deg); }
+}
+@keyframes ml-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.006) translateY(-0.2%); }
 }
 .ml-zzz {
   position: absolute;
@@ -922,6 +1008,23 @@ body[data-theme='dark'] .ml-zzz { color: #ffb020; }
   0%, 100% { transform: translateY(0); opacity: 0.65; }
   50% { transform: translateY(-8px); opacity: 1; }
 }
+/* Blink: closed-eye band from the giggle frame overlaid on the eyes only. */
+.ml-eyes {
+  position: absolute;
+  left: 4.35%;
+  top: 1.66%;
+  width: 92.54%;
+  aspect-ratio: 942 / 938;
+  background-image: url('/mascot/sprite.webp');
+  background-size: 400% 100%;
+  background-position: 33.333% 0;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  clip-path: inset(34% 18% 52% 18%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.ml-figure.is-blink:not(.is-giggle):not(.is-sleep) .ml-eyes { visibility: visible; }
 
 /* Phone entry point: the cat's head sits behind the search box so the box hides its chin. */
 .ml-peek {

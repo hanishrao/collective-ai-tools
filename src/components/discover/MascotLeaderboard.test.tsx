@@ -38,8 +38,20 @@ it('shows the top five from the leaderboard as an ordered list of tool links', a
   expect(screen.getAllByRole('listitem')).toHaveLength(5);
   expect(screen.queryByRole('link', { name: /Six/ })).toBeNull();
   expect(screen.getByText('Cat0')).toBeInTheDocument();
-  expect(screen.getByRole('img', { name: /cat mascot holding the leaderboard/i })).toBeInTheDocument();
+  expect(screen.getByAltText(/cat mascot holding the leaderboard/i)).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /full leaderboard/i })).toHaveAttribute('href', '/leaderboard');
+});
+
+it('keeps cat, board and data in one sync unit so poses cannot desync them', async () => {
+  respond({ metric: 'votes', data: ranked });
+  const { container } = setup();
+  await screen.findByRole('link', { name: /One/ });
+  const unit = container.querySelector('.ml-unit');
+  expect(unit).not.toBeNull();
+  // Board data, cat image and pose sprite must share the transformed unit.
+  expect(unit?.contains(screen.getByRole('list'))).toBe(true);
+  expect(unit?.contains(screen.getByAltText(/cat mascot holding the leaderboard/i))).toBe(true);
+  expect(unit?.querySelector('.ml-sprite')).not.toBeNull();
 });
 
 it('shows a napping note on the board when the leaderboard cannot load', async () => {
@@ -63,12 +75,14 @@ it('keeps the board closed until the intro has played, then reveals the top five
   visibleOnScreen({ animate: true });
   respond({ metric: 'votes', data: ranked });
   const { container } = setup();
-  expect(container.querySelector('.ml-figure')).toHaveClass('is-intro');
-  expect(container.querySelector('[data-part="board"]')).not.toBeNull();
+  const intro = container.querySelector('img[src="/mascot/intro.webp"]');
+  expect(intro).not.toBeNull();
+  fireEvent.load(intro as Element);
+  await act(async () => {});
   expect(screen.queryByRole('list')).toBeNull();
-  await act(async () => vi.advanceTimersByTime(1700));
+  await act(async () => vi.advanceTimersByTime(6000));
   expect(screen.getByRole('link', { name: /One/ })).toBeInTheDocument();
-  expect(container.querySelector('.ml-figure')).not.toHaveClass('is-intro');
+  expect(container.querySelector('img[src="/mascot/loop.webp"]')).not.toBeNull();
 });
 
 it('skips the intro where animation is off and shows the board straight away', async () => {
@@ -76,7 +90,7 @@ it('skips the intro where animation is off and shows the board straight away', a
   respond({ metric: 'votes', data: ranked });
   const { container } = setup();
   expect(await screen.findByRole('link', { name: /One/ })).toBeInTheDocument();
-  expect(container.querySelector('.ml-figure')).not.toHaveClass('is-intro');
+  expect(container.querySelector('img[src="/mascot/intro.webp"]')).toBeNull();
   expect(container.querySelector('.ml-figure')).toHaveClass('is-still');
 });
 
