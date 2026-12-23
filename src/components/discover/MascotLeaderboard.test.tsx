@@ -38,7 +38,7 @@ it('shows the top five from the leaderboard as an ordered list of tool links', a
   expect(screen.getAllByRole('listitem')).toHaveLength(5);
   expect(screen.queryByRole('link', { name: /Six/ })).toBeNull();
   expect(screen.getByText('Cat0')).toBeInTheDocument();
-  expect(screen.getByAltText(/cat mascot holding the leaderboard/i)).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: /cat mascot holding the leaderboard/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /full leaderboard/i })).toHaveAttribute('href', '/leaderboard');
 });
 
@@ -63,14 +63,12 @@ it('keeps the board closed until the intro has played, then reveals the top five
   visibleOnScreen({ animate: true });
   respond({ metric: 'votes', data: ranked });
   const { container } = setup();
-  const intro = container.querySelector('img[src="/mascot/intro.webp"]');
-  expect(intro).not.toBeNull();
-  fireEvent.load(intro as Element);
-  await act(async () => {});
+  expect(container.querySelector('.ml-figure')).toHaveClass('is-intro');
+  expect(container.querySelector('[data-part="board"]')).not.toBeNull();
   expect(screen.queryByRole('list')).toBeNull();
-  await act(async () => vi.advanceTimersByTime(6000));
+  await act(async () => vi.advanceTimersByTime(1700));
   expect(screen.getByRole('link', { name: /One/ })).toBeInTheDocument();
-  expect(container.querySelector('img[src="/mascot/loop.webp"]')).not.toBeNull();
+  expect(container.querySelector('.ml-figure')).not.toHaveClass('is-intro');
 });
 
 it('skips the intro where animation is off and shows the board straight away', async () => {
@@ -78,7 +76,7 @@ it('skips the intro where animation is off and shows the board straight away', a
   respond({ metric: 'votes', data: ranked });
   const { container } = setup();
   expect(await screen.findByRole('link', { name: /One/ })).toBeInTheDocument();
-  expect(container.querySelector('img[src="/mascot/intro.webp"]')).toBeNull();
+  expect(container.querySelector('.ml-figure')).not.toHaveClass('is-intro');
   expect(container.querySelector('.ml-figure')).toHaveClass('is-still');
 });
 
