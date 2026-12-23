@@ -35,7 +35,7 @@ export function createPublicHandler({
         const search = new URLSearchParams();
         // These URL parameters influence the React tree before effects run.
         // Keep them identical on the server and browser without changing canonical.
-        for (const key of ['q', 'category', 'type']) {
+        for (const key of ['q', 'category', 'type', 'prompt']) {
           if (typeof req.query?.[key] === 'string')
             search.set(key, req.query[key]);
         }

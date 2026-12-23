@@ -30,7 +30,7 @@ export function adaptMcp(m: McpRaw): DiscoverItem {
 
 export function adaptPrompt(p: PromptRaw): DiscoverItem {
   const curated = p.source === 'anthropic' || p.source === 'fabric';
-  return { id: p._id, type: 'prompt', title: p.title, subtitle: clean(p.description ?? p.content?.slice(0, 120)), tags: p.tags ?? [], href: '/prompts', external: false, meta: p.source, ...(curated ? { verified: true } : {}) };
+  return { id: p._id, type: 'prompt', title: p.title, subtitle: clean(p.description ?? p.content?.slice(0, 120)), tags: p.tags ?? [], href: `/prompts?prompt=${encodeURIComponent(p._id)}`, external: false, meta: p.source, ...(curated ? { verified: true } : {}) };
 }
 
 export function adaptSkill(s: SkillRaw): DiscoverItem {

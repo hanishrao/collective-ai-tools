@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import CommunityPrompts from './CommunityPrompts';
 
 vi.mock('../context/AuthContext', () => ({ useAuth: () => ({ user: null }) }));
@@ -70,5 +70,33 @@ describe('CommunityPrompts Fabric ordering', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Show more prompts' }));
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(100);
     expect(screen.getByText(/Showing 100 of 332/)).toBeInTheDocument();
+  });
+
+  it('deep link opens the prompt modal, expands list, and closing clears the param', async () => {
+    const prompts = makePrompts();
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ prompts, total: 332 }),
+    })));
+    const LocationProbe = () => {
+      const location = useLocation();
+      return <div data-testid="location">{location.pathname + location.search}</div>;
+    };
+    render(
+      <MemoryRouter initialEntries={['/prompts?prompt=a0']}>
+        <LocationProbe />
+        <CommunityPrompts showHeader={false} />
+      </MemoryRouter>,
+    );
+
+    // a0 is Anthropic #1, beyond the first 50 Fabric rows in default order.
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Anthropic Prompt 1' })).toBeInTheDocument();
+    expect(screen.getByTestId('location')).toHaveTextContent('/prompts?prompt=a0');
+    expect(document.getElementById('prompt-a0')).not.toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/prompts$/);
   });
 });

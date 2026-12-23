@@ -26,7 +26,7 @@ describe('discover adapters', () => {
   it('adaptPrompt falls back to truncated content when description is missing', () => {
     const item = adaptPrompt({ _id: 'p1', title: 'Summarize', content: 'x'.repeat(200), tags: [], source: 'fabric' } as any);
     expect(item.subtitle.length).toBe(120);
-    expect(item.href).toBe('/prompts');
+    expect(item.href).toBe('/prompts?prompt=p1');
     expect(item.external).toBe(false);
   });
 

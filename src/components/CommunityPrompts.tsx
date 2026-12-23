@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { usePublicData } from '@/context/PublicDataContext';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowBigUp,
   Copy,
@@ -117,8 +117,52 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
     setTimeout(() => setCopyId(null), 2000);
   };
 
-  const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const deepLinkId = searchParams.get('prompt');
+  const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(
+    () => initial?.prompts.find((prompt) => prompt._id === deepLinkId) ?? null,
+  );
+  const handledDeepLink = useRef<string | null>(null);
   const navigate = useNavigate();
+
+  const openPrompt = useCallback((prompt: Prompt) => {
+    setSelectedPrompt(prompt);
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set('prompt', prompt._id);
+      return next;
+    });
+  }, [setSearchParams]);
+
+  const closePrompt = useCallback(() => {
+    setSelectedPrompt(null);
+    handledDeepLink.current = null;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('prompt');
+      return next;
+    }, { replace: true });
+  }, [setSearchParams]);
+
+  // Deep link /prompts?prompt=<id>: open that prompt once loaded (SSR snapshot
+  // covers first Fabric page; client fetch covers the rest), expanding the
+  // visible list so its row is highlighted/scrolled into view.
+  useEffect(() => {
+    if (!deepLinkId || handledDeepLink.current === deepLinkId) return;
+    const ordered = fabricFirst(prompts);
+    const index = ordered.findIndex((prompt) => prompt._id === deepLinkId);
+    if (index === -1) {
+      if (total > 0 && prompts.length >= total) closePrompt();
+      return;
+    }
+    handledDeepLink.current = deepLinkId;
+    setSelectedPrompt(ordered[index]);
+    setVisibleCount((count) => Math.max(count, index + 1));
+    const timer = window.setTimeout(() => {
+      document.getElementById(`prompt-${deepLinkId}`)?.scrollIntoView({ block: 'center' });
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [deepLinkId, prompts, total, closePrompt]);
 
   const handleOpenInStudio = (prompt: Prompt) => {
       navigate('/prompt-studio', { state: { importPattern: prompt } });
@@ -223,8 +267,12 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
                 {visiblePrompts.map((prompt, index) => (
                     <li
                         key={prompt._id}
-                        className="group flex cursor-pointer items-start gap-3 p-4 transition-colors hover:bg-amber-400/10 sm:gap-5 sm:p-5"
-                        onClick={() => setSelectedPrompt(prompt)}
+                        id={`prompt-${prompt._id}`}
+                        className={cn(
+                          'group flex cursor-pointer items-start gap-3 p-4 transition-colors hover:bg-amber-400/10 sm:gap-5 sm:p-5',
+                          deepLinkId === prompt._id && 'bg-amber-400/15 shadow-[inset_0_0_0_2px_rgb(245_158_11)]',
+                        )}
+                        onClick={() => openPrompt(prompt)}
                     >
                         <span
                           aria-label={`Rank ${index + 1}`}
@@ -249,7 +297,7 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
                           <h3 className="mt-1.5 text-base font-bold leading-tight text-zinc-950 dark:text-zinc-50" title={prompt.title}>
                               <button
                                 type="button"
-                                onClick={(e) => { e.stopPropagation(); setSelectedPrompt(prompt); }}
+                                onClick={(e) => { e.stopPropagation(); openPrompt(prompt); }}
                                 className={cn('text-left transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-300', focusRing)}
                               >
                                 {prompt.title}
@@ -332,8 +380,8 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
              role="dialog"
              aria-modal="true"
              aria-label="Prompt detail dialog"
-             onClick={(e) => { if (e.target === e.currentTarget) setSelectedPrompt(null); }}
-             onKeyDown={(e) => { if (e.key === 'Escape') { setSelectedPrompt(null); } }}
+             onClick={(e) => { if (e.target === e.currentTarget) closePrompt(); }}
+             onKeyDown={(e) => { if (e.key === 'Escape') { closePrompt(); } }}
            >
                <div className="absolute inset-0 bg-zinc-950/70 backdrop-blur-xs transition-opacity" />
                <div
@@ -350,7 +398,7 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
                           </div>
                           <h2 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">{selectedPrompt.title}</h2>
                       </div>
-                      <Button variant="ghost" size="icon" aria-label="Close" className={cn('shrink-0 text-zinc-500 hover:bg-amber-400/15 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50', focusRing)} onClick={() => setSelectedPrompt(null)}>
+                      <Button variant="ghost" size="icon" aria-label="Close" className={cn('shrink-0 text-zinc-500 hover:bg-amber-400/15 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50', focusRing)} onClick={closePrompt}>
                            <span className="sr-only">Close</span>
                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
                       </Button>
