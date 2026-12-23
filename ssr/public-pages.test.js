@@ -211,12 +211,13 @@ describe('public HTML', () => {
   });
 
   it.each([
-    ['/tools', '/api/ai-tools?limit=5000', 'tool'],
-    ['/mcp-catalog', '/api/mcp?limit=5000', 'server'],
+    ['/tools', '/api/ai-tools?limit=48', 'tool'],
+    ['/mcp-catalog', '/api/mcp?limit=20', 'server'],
   ])(
-    'links every catalog entry on %s once the catalog passes 1000',
+    'SSR fetches only the first page on %s, never the whole catalog',
     async (path, endpoint, prefix) => {
-      const items = Array.from({ length: 1200 }, (_, index) => ({
+      const limit = Number(endpoint.split('limit=')[1]);
+      const items = Array.from({ length: limit }, (_, index) => ({
         _id: `${prefix}-${index}`,
         id: `${prefix}-${index}`,
         name: `${prefix} ${index}`,
@@ -226,12 +227,31 @@ describe('public HTML', () => {
       const requested = [];
       const page = await loadPublicPage(path, async url => {
         requested.push(url);
-        return { data: items, pagination: { total: 1200, totalPages: 1 } };
+        return { data: items, pagination: { total: 1725, totalPages: 36 } };
       });
       expect(requested).toEqual([endpoint]);
-      expect(page.content).toContain(`${prefix} 1199`);
+      expect(page.content).toContain(`${prefix} ${limit - 1}`);
+      const itemList = page.structuredData.find(
+        entity => entity['@type'] === 'CollectionPage'
+      );
+      expect(itemList.mainEntity.numberOfItems).toBe(limit);
     }
   );
+
+  it('category pages fetch by slug and report the pagination total', async () => {
+    const requested = [];
+    const page = await loadPublicPage(
+      '/tools',
+      async url => {
+        requested.push(url);
+        return { data: [tool], pagination: { total: 75, totalPages: 2 } };
+      },
+      { category: 'Writing' }
+    );
+    expect(requested).toEqual(['/api/ai-tools?limit=48&category=writing']);
+    expect(page.description).toContain('Browse 75 Writing AI tools');
+    expect(page.path).toBe('/tools?category=Writing');
+  });
 
   it('does not fabricate leaderboard results when no activity exists', async () => {
     const page = await loadPublicPage('/leaderboard', async () => ({
@@ -308,7 +328,7 @@ describe('public renderer HTTP boundary', () => {
       );
       expect(renderApp).toHaveBeenCalledWith(
         category ? '/tools?category=Writing' : '/tools',
-        { '/api/ai-tools?limit=5000': { data: [tool] } }
+        { [category ? '/api/ai-tools?limit=48&category=writing' : '/api/ai-tools?limit=48']: { data: [tool] } }
       );
       expect(res.statusCode).toBe(200);
       expect(res.body).toContain('data-rendered="react"');

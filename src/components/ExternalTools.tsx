@@ -24,7 +24,10 @@ const ExternalTools: React.FC = () => {
   const initialCategory = searchParams.get('category');
 
   // State
-  const initial = usePublicData<{ data: AITool[] }>('/api/ai-tools?limit=5000');
+  const initialEndpoint = initialCategory
+    ? `/api/ai-tools?limit=48&category=${encodeURIComponent(initialCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}`
+    : '/api/ai-tools?limit=48';
+  const initial = usePublicData<{ data: AITool[] }>(initialEndpoint);
   const [tools, setTools] = useState<Tool[]>(() => (initial?.data ?? []).map(t => ({
     _id: t._id, name: t.name, url: t.website || t.url, description: t.description,
     tags: t.tags || [], category: t.categories?.[0]?.name || 'Uncategorized',

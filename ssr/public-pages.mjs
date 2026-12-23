@@ -233,8 +233,17 @@ export async function loadPublicPage(path, getJson, query = {}) {
       const isTool = path === '/tools';
       const category =
         isTool && typeof query.category === 'string' ? query.category.trim() : '';
+      // SSR renders only the first page (tools 48, MCP 20 = client page size).
+      // Fetching the whole catalog (limit=5000, ~1.6MB/7s+) timed out SSR;
+      // the client refetches for filtering/pagination after hydration.
+      const categorySlug = category
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
       const result = await getJson(
-        isTool ? '/api/ai-tools?limit=5000' : '/api/mcp?limit=5000'
+        isTool
+          ? `/api/ai-tools?limit=48${category ? `&category=${encodeURIComponent(categorySlug)}` : ''}`
+          : '/api/mcp?limit=20'
       );
       const allItems = array(result.data);
       const items = category
@@ -245,6 +254,10 @@ export async function loadPublicPage(path, getJson, query = {}) {
           )
         : allItems;
       if (category && items.length === 0) return failure(path, 404);
+      const total =
+        typeof result.pagination?.total === 'number'
+          ? result.pagination.total
+          : items.length;
       const pagePath = category
         ? `/tools?category=${encodeURIComponent(category)}`
         : path;
@@ -254,7 +267,7 @@ export async function loadPublicPage(path, getJson, query = {}) {
           ? 'AI Tools Directory'
           : 'MCP Servers Catalog';
       const description = category
-        ? `Browse ${items.length} ${category} AI tools with pricing tiers checked during community review. No pay-to-rank.`
+        ? `Browse ${total} ${category} AI tools with pricing tiers checked during community review. No pay-to-rank.`
         : isTool
           ? 'Browse the open index of AI tools by category and pricing tier. Community curated, pricing checked, no pay-to-rank.'
           : 'Browse Model Context Protocol servers and clients for Claude, Cursor, Codex, and other AI agents, with authors, categories, and GitHub stars.';
