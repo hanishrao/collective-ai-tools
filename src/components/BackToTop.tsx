@@ -51,7 +51,7 @@ const BackToTop: React.FC<BackToTopProps> = ({
       onClick={scrollToTop}
       className={cn(
         "fixed bottom-5 right-5 z-50 sm:bottom-8 sm:right-8",
-        "h-12 w-12 rounded-md",
+        "relative h-12 w-12 rounded-md p-1",
         "bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950",
         "shadow-[3px_3px_0_#ffb020] dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)]",
         "transition-transform duration-200 ease-in-out motion-reduce:transition-none",
@@ -62,7 +62,8 @@ const BackToTop: React.FC<BackToTopProps> = ({
       aria-label="Back to top"
       title="Back to top"
     >
-      <ChevronUpIcon className="mx-auto h-5 w-5" aria-hidden="true" />
+      <img src="/mascot/head.webp" alt="" width={40} height={40} loading="lazy" className="mx-auto h-10 w-10 object-contain" />
+      <ChevronUpIcon className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-amber-400 text-zinc-950" aria-hidden="true" />
     </button>
   );
 };

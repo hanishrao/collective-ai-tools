@@ -190,7 +190,7 @@ describe('public HTML', () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
-  it('treats missing tools as 404 and upstream failures as temporary 503', async () => {
+  it('treats missing tools as 404 and upstream failures as degraded 200', async () => {
     expect(
       (
         await loadPublicPage(`/tools/${id}`, async () => {
@@ -198,16 +198,15 @@ describe('public HTML', () => {
         })
       ).status
     ).toBe(404);
-    expect(
-      (
-        await loadPublicPage('/skills', async () => {
-          throw new Error('timeout');
-        })
-      ).status
-    ).toBe(503);
+    const degraded = await loadPublicPage('/skills', async () => {
+      throw Object.assign(new Error('rate limited'), { status: 429 });
+    });
+    expect(degraded.status).toBe(200);
+    expect(degraded.degraded).toBe(true);
+    expect(degraded.title).toContain('Skills');
     expect(
       (await loadPublicPage('/tools', async () => ({ invalid: true }))).status
-    ).toBe(503);
+    ).toBe(200);
   });
 
   it.each([
@@ -337,7 +336,7 @@ describe('public renderer HTTP boundary', () => {
       expect(res.body).not.toContain('ignore-me');
     }
   );
-  it('returns an uncached 503 if React rendering fails', async () => {
+  it('degrades to public HTML 200 if React rendering fails', async () => {
     const handler = createPublicHandler({
       readTemplate: async () => template,
       renderApp: async () => {
@@ -349,9 +348,10 @@ describe('public renderer HTTP boundary', () => {
       { method: 'GET', query: { pagePath: '/prompt-studio' } },
       res
     );
-    expect(res.statusCode).toBe(503);
-    expect(res.headers['Cache-Control']).toBe('no-store');
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['Cache-Control']).toContain('s-maxage=60');
     expect(res.body).not.toContain('Render failed');
+    expect(res.body).toContain('Prompt Studio');
   });
   it('uses only the configured API origin, never forwards user credentials, and caches public HTML', async () => {
     const fetchImpl = vi.fn(async () => ({
@@ -385,15 +385,17 @@ describe('public renderer HTTP boundary', () => {
     });
     expect(res.body).not.toContain('evil.com');
   });
-  it('does not cache upstream failures and refuses mutations', async () => {
+  it('serves degraded 200 on upstream 429 and refuses mutations', async () => {
     const handler = createPublicHandler({
       readTemplate: async () => template,
       fetchImpl: async () => ({ ok: false, status: 429 }),
     });
     const res = response();
     await handler({ method: 'GET', query: { pagePath: '/tools' } }, res);
-    expect(res.statusCode).toBe(503);
-    expect(res.headers['Cache-Control']).toBe('no-store');
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['Cache-Control']).toContain('s-maxage=60');
+    expect(res.body).toContain('AI Tools Directory');
+    expect(res.body).not.toContain('Temporarily unavailable');
     const denied = response();
     await handler({ method: 'POST', query: { pagePath: '/tools' } }, denied);
     expect(denied.statusCode).toBe(405);

@@ -380,13 +380,30 @@ export async function loadPublicPage(path, getJson, query = {}) {
       '<h1>Prompt Studio</h1><p>Explore prompt patterns for your AI workflows. Enable JavaScript to use the interactive editor.</p><a href="/prompts">Browse the prompts library</a>'
     );
   } catch (error) {
-    return failure(
-      path,
+    if (
       error.status === 404 &&
-        (path.startsWith('/tools/') || path.startsWith('/mcp-catalog/'))
-        ? 404
-        : 503
-    );
+      (path.startsWith('/tools/') || path.startsWith('/mcp-catalog/'))
+    )
+      return failure(path, 404);
+    // Upstream unavailable (e.g. backend rate limit on shared serverless
+    // egress): serve a degraded 200 shell with real metadata instead of
+    // 503. The React tree still renders and the browser fetches data from
+    // the visitor's own IP, so listings and the cat board populate.
+    const meta = PAGES.find(item => item.path === path);
+    const title =
+      path === '/'
+        ? 'Collective AI Tools — Open Index of AI Tools & MCP Servers'
+        : `${meta?.name ?? 'Collective AI Tools'} | Collective AI Tools`;
+    const description = path === '/' ? HOME_DESCRIPTION : (meta?.description ?? HOME_DESCRIPTION);
+    return {
+      ...page(
+        path,
+        title,
+        description,
+        `<h1>${escape(meta?.name ?? 'Find AI tools actually worth using')}</h1><p>${escape(description)}</p><p>Listings are loading…</p>`
+      ),
+      degraded: true,
+    };
   }
 }
 

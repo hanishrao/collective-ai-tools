@@ -11,26 +11,26 @@ import {
 } from '@/lib/huggingFaceTrending';
 
 type McpRaw = MCPServer;
-interface PromptRaw { _id: string; title: string; description?: string; content: string; tags?: string[]; source?: string }
+interface PromptRaw { _id: string; title: string; description?: string; content: string; tags?: string[]; source?: string; createdAt?: string }
 interface SkillRaw { id: string; name: string; description: string; repo: string; tags?: string[]; category?: string; stars?: number; isOfficial?: boolean; logoUrl?: string }
-interface RepoRaw { title: string; link: string; description: string; language?: string; stars?: string }
+interface RepoRaw { title: string; link: string; description: string; language?: string; stars?: string; isoDate?: string }
 
 function clean(text?: string): string {
   return (text ?? '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 }
 
 export function adaptTool(t: AITool): DiscoverItem {
-  return { id: t._id, type: 'tool', title: t.name, subtitle: clean(t.description), tags: t.tags ?? [], href: toolPath(t._id), external: false, meta: t.categories?.[0]?.name, pricing: t.pricing?.[0]?.name, category: t.categories?.[0]?.name, logoUrl: t.logoUrl, externalUrl: t.website ?? t.url };
+  return { id: t._id, type: 'tool', title: t.name, subtitle: clean(t.description), tags: t.tags ?? [], href: toolPath(t._id), external: false, meta: t.categories?.[0]?.name, pricing: t.pricing?.[0]?.name, category: t.categories?.[0]?.name, logoUrl: t.logoUrl, externalUrl: t.website ?? t.url, createdAt: t.addedDate };
 }
 
 export function adaptMcp(m: McpRaw): DiscoverItem {
   const slug = m.id ?? m._id;
-  return { id: slug, type: 'mcp', title: m.name, subtitle: clean(m.description), tags: m.tags ?? [], href: `/mcp-catalog/${slug}`, external: false, meta: m.categories?.[0]?.name, category: m.categories?.[0]?.name, logoUrl: m.logoUrl, externalUrl: m.githubUrl ?? m.url, stars: m.stars, ...(m.isOfficial ? { verified: true } : {}) };
+  return { id: slug, type: 'mcp', title: m.name, subtitle: clean(m.description), tags: m.tags ?? [], href: `/mcp-catalog/${slug}`, external: false, meta: m.categories?.[0]?.name, category: m.categories?.[0]?.name, logoUrl: m.logoUrl, externalUrl: m.githubUrl ?? m.url, stars: m.stars, createdAt: m.addedDate, ...(m.isOfficial ? { verified: true } : {}) };
 }
 
 export function adaptPrompt(p: PromptRaw): DiscoverItem {
   const curated = p.source === 'anthropic' || p.source === 'fabric';
-  return { id: p._id, type: 'prompt', title: p.title, subtitle: clean(p.description ?? p.content?.slice(0, 120)), tags: p.tags ?? [], href: `/prompts?prompt=${encodeURIComponent(p._id)}`, external: false, meta: p.source, ...(curated ? { verified: true } : {}) };
+  return { id: p._id, type: 'prompt', title: p.title, subtitle: clean(p.description ?? p.content?.slice(0, 120)), tags: p.tags ?? [], href: `/prompts?prompt=${encodeURIComponent(p._id)}`, external: false, meta: p.source, createdAt: p.createdAt, ...(curated ? { verified: true } : {}) };
 }
 
 export function adaptSkill(s: SkillRaw): DiscoverItem {
@@ -38,7 +38,7 @@ export function adaptSkill(s: SkillRaw): DiscoverItem {
 }
 
 export function adaptRepo(r: RepoRaw): DiscoverItem {
-  return { id: r.link, type: 'repo', title: r.title, subtitle: clean(r.description), tags: r.language && r.language !== 'Unknown' ? [r.language] : [], href: r.link, external: true, meta: r.language, category: r.language, externalUrl: r.link, stars: r.stars ? Number(String(r.stars).replace(/[^0-9.]/g, '')) || undefined : undefined };
+  return { id: r.link, type: 'repo', title: r.title, subtitle: clean(r.description), tags: r.language && r.language !== 'Unknown' ? [r.language] : [], href: r.link, external: true, meta: r.language, category: r.language, externalUrl: r.link, createdAt: r.isoDate, stars: r.stars ? Number(String(r.stars).replace(/[^0-9.]/g, '')) || undefined : undefined };
 }
 
 export function adaptHuggingFace(item: HuggingFaceItem, kind: HuggingFaceKind): DiscoverItem {
@@ -62,6 +62,7 @@ export function adaptHuggingFace(item: HuggingFaceItem, kind: HuggingFaceKind): 
     meta: task ?? (kind === 'models' ? 'Hugging Face model' : 'Hugging Face dataset'),
     category: task,
     externalUrl: item.url,
+    createdAt: item.created_at,
   };
 }
 
@@ -81,6 +82,7 @@ export interface BrowseResult {
   items: DiscoverItem[];
   /** Total available in this category (not just the previewed page). */
   total: number;
+  hasMore: boolean;
 }
 
 export interface Source {
@@ -90,7 +92,7 @@ export interface Source {
   /** Fetch only when its homepage chip is selected (external CDN sources). */
   lazy?: boolean;
   searchItems(query: string, signal: AbortSignal): Promise<DiscoverItem[]>;
-  browseItems(signal: AbortSignal, sort: SortKey): Promise<BrowseResult>;
+  browseItems(signal: AbortSignal, sort: SortKey, page?: number, limit?: number): Promise<BrowseResult>;
 }
 
 export const SOURCES: Source[] = [
@@ -100,11 +102,12 @@ export const SOURCES: Source[] = [
       const j = await getJson(`/api/ai-tools?limit=${SEARCH_LIMIT}&search=${enc(q)}`, signal);
       return (j.data ?? []).map(adaptTool);
     },
-    async browseItems(signal, sort) {
+    async browseItems(signal, sort, page = 1, limit = BROWSE_LIMIT) {
       const s = sort === 'newest' ? 'newest' : 'popular';
-      const j = await getJson(`/api/ai-tools?limit=${BROWSE_LIMIT}&sort=${s}`, signal);
+      const j = await getJson(`/api/ai-tools?limit=${limit}&page=${page}&sort=${s}`, signal);
       const items = (j.data ?? []).map(adaptTool);
-      return { items, total: j.pagination?.total ?? items.length };
+      const total = j.pagination?.total ?? items.length;
+      return { items, total, hasMore: j.pagination?.totalPages ? page < j.pagination.totalPages : page * limit < total };
     },
   },
   {
@@ -113,11 +116,12 @@ export const SOURCES: Source[] = [
       const j = await getJson(`/api/mcp?limit=${SEARCH_LIMIT}&search=${enc(q)}`, signal);
       return (j.data ?? []).map(adaptMcp);
     },
-    async browseItems(signal, sort) {
+    async browseItems(signal, sort, page = 1, limit = BROWSE_LIMIT) {
       const s = sort === 'newest' ? 'newest' : 'popular';
-      const j = await getJson(`/api/mcp?limit=${BROWSE_LIMIT}&sort=${s}`, signal);
+      const j = await getJson(`/api/mcp?limit=${limit}&page=${page}&sort=${s}`, signal);
       const items = (j.data ?? []).map(adaptMcp);
-      return { items, total: j.pagination?.total ?? items.length };
+      const total = j.pagination?.total ?? items.length;
+      return { items, total, hasMore: j.pagination?.totalPages ? page < j.pagination.totalPages : page * limit < total };
     },
   },
   {
@@ -126,11 +130,12 @@ export const SOURCES: Source[] = [
       const j = await getJson(`/api/prompts?limit=${SEARCH_LIMIT}&search=${enc(q)}`, signal);
       return (j.prompts ?? []).map(adaptPrompt);
     },
-    async browseItems(signal, sort) {
+    async browseItems(signal, sort, page = 1, limit = BROWSE_LIMIT) {
       const s = sort === 'newest' ? 'newest' : 'rating';
-      const j = await getJson(`/api/prompts?limit=${BROWSE_LIMIT}&sort=${s}`, signal);
+      const j = await getJson(`/api/prompts?limit=${limit}&page=${page}&sort=${s}`, signal);
       const items = (j.prompts ?? []).map(adaptPrompt);
-      return { items, total: j.total ?? items.length };
+      const total = j.total ?? items.length;
+      return { items, total, hasMore: j.totalPages ? page < j.totalPages : page * limit < total };
     },
   },
   {
@@ -139,10 +144,11 @@ export const SOURCES: Source[] = [
       const j = await getJson(`/api/skills?q=${enc(q)}`, signal);
       return (j.data ?? []).slice(0, SEARCH_LIMIT).map(adaptSkill);
     },
-    async browseItems(signal) {
+    async browseItems(signal, sort, page = 1, limit = BROWSE_LIMIT) {
       const j = await getJson('/api/skills', signal);
       const all = (j.data ?? []).map(adaptSkill);
-      return { items: all.slice(0, BROWSE_LIMIT), total: all.length };
+      if (sort === 'popular') all.sort((a: DiscoverItem, b: DiscoverItem) => (b.stars ?? 0) - (a.stars ?? 0));
+      return { items: all.slice((page - 1) * limit, page * limit), total: all.length, hasMore: page * limit < all.length };
     },
   },
   {
@@ -154,10 +160,11 @@ export const SOURCES: Source[] = [
         .filter((i: DiscoverItem) => i.title.toLowerCase().includes(ql) || i.subtitle.toLowerCase().includes(ql))
         .slice(0, SEARCH_LIMIT);
     },
-    async browseItems(signal) {
+    async browseItems(signal, sort, page = 1, limit = BROWSE_LIMIT) {
       const j = await getJson('/api/trending-repos', signal);
       const all = (j.data ?? []).map(adaptRepo);
-      return { items: all.slice(0, BROWSE_LIMIT), total: all.length };
+      if (sort === 'popular') all.sort((a: DiscoverItem, b: DiscoverItem) => (b.stars ?? 0) - (a.stars ?? 0));
+      return { items: all.slice((page - 1) * limit, page * limit), total: all.length, hasMore: page * limit < all.length };
     },
   },
   ...(['models', 'datasets'] as const).map((kind): Source => ({
@@ -173,10 +180,10 @@ export const SOURCES: Source[] = [
         .filter((item) => item.title.toLowerCase().includes(ql) || item.subtitle.toLowerCase().includes(ql))
         .slice(0, SEARCH_LIMIT);
     },
-    async browseItems(signal) {
+    async browseItems(signal, _sort, page = 1, limit = BROWSE_LIMIT) {
       const payload = await fetchHuggingFaceTrending(kind, signal);
       const all = payload.items.map((item) => adaptHuggingFace(item, kind));
-      return { items: all.slice(0, BROWSE_LIMIT), total: all.length };
+      return { items: all.slice((page - 1) * limit, page * limit), total: all.length, hasMore: page * limit < all.length };
     },
   })),
 ];
