@@ -20,7 +20,7 @@ function CategoryOptions({
 }) {
   if (available.length === 0) {
     return (
-      <div className='p-3 text-sm text-gray-500 text-center'>
+      <div className='p-3 text-center text-sm text-zinc-500 dark:text-zinc-400'>
         Loading categories...
       </div>
     );
@@ -30,7 +30,7 @@ function CategoryOptions({
 
   if (filtered.length === 0) {
     return (
-      <div className='p-3 text-sm text-gray-500 text-center'>
+      <div className='p-3 text-center text-sm text-zinc-500 dark:text-zinc-400'>
         No categories found.
       </div>
     );
@@ -43,7 +43,7 @@ function CategoryOptions({
           key={cat._id}
           type='button'
           onClick={() => onSelect(cat._id)}
-          className='w-full text-left px-4 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors'
+          className='w-full px-4 py-2 text-left text-sm text-zinc-700 transition-colors hover:bg-amber-50 hover:text-zinc-950 focus:outline-hidden focus-visible:bg-amber-50 dark:text-zinc-200 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50 dark:focus-visible:bg-amber-400/10'
         >
           {cat.name}
         </button>
@@ -87,13 +87,14 @@ export function CategoryPicker({
             {selected.map(cat => (
               <span
                 key={cat._id}
-                className='inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+                className='inline-flex items-center gap-1 rounded-full border border-zinc-950 bg-zinc-950 px-3 py-1 text-sm font-bold text-amber-300 dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950'
               >
                 {cat.name}
                 <button
                   type='button'
+                  aria-label={`Remove ${cat.name}`}
                   onClick={() => removeCategory(cat._id)}
-                  className='hover:bg-blue-200 dark:hover:bg-blue-800 rounded-full p-0.5 transition-colors focus:outline-hidden'
+                  className='rounded-full p-0.5 transition-colors hover:bg-amber-400 hover:text-zinc-950 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 dark:hover:bg-zinc-950 dark:hover:text-amber-300'
                 >
                   <X className='w-3 h-3' />
                 </button>
@@ -119,7 +120,7 @@ export function CategoryPicker({
           />
 
           {isOpen && (
-            <div className='absolute z-10 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg max-h-60 overflow-y-auto'>
+            <div className='absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-black/10 bg-white py-1 shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]'>
               <CategoryOptions
                 available={available}
                 search={search}

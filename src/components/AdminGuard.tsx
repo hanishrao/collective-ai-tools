@@ -8,8 +8,8 @@ export default function AdminGuard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+      <div className="flex min-h-screen items-center justify-center bg-[#fbf8ef] dark:bg-[#100e0a]" role="status" aria-label="Checking admin access">
+        <Loader2 className="h-8 w-8 animate-spin text-amber-700 dark:text-amber-300" />
       </div>
     );
   }

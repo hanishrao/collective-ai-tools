@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Folder, ArrowRight } from 'lucide-react';
+import { Bookmark, Folder, ArrowRight } from 'lucide-react';
 import { useCollections } from '@/hooks/useCollections';
 import type { FavoriteEntry } from '@/lib/favoritesStore';
 
 const control =
-  'rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 disabled:opacity-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100';
+  'rounded-md border border-black/15 bg-white px-3 py-2 text-sm font-medium text-zinc-900 transition-colors placeholder:text-zinc-400 hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:opacity-50 dark:border-white/15 dark:bg-[#14120e] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:hover:border-amber-400/60';
+const primaryControl =
+  'rounded-md bg-amber-400 px-4 py-2 text-sm font-bold text-zinc-950 shadow-[3px_3px_0_rgb(23_19_10/0.9)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:opacity-50 disabled:shadow-none dark:shadow-[3px_3px_0_rgb(255_176_32/0.35)]';
+const pressedControl =
+  'aria-pressed:border-amber-500 aria-pressed:bg-amber-100 aria-pressed:text-amber-900 dark:aria-pressed:border-amber-400/60 dark:aria-pressed:bg-amber-400/15 dark:aria-pressed:text-amber-200';
 const labels = {
   tool: 'Tool',
   mcp: 'MCP server',
@@ -47,11 +51,11 @@ export default function CollectionPanel({
 
   return (
     <div className='space-y-5'>
-      <div className='rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800/50'>
-        <h3 className='flex items-center gap-2 font-semibold text-gray-900 dark:text-white'>
-          <Folder className='h-5 w-5' /> Collections
+      <div className='rounded-lg border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#14120e]'>
+        <h3 className='flex items-center gap-2 font-bold tracking-tight text-zinc-950 dark:text-zinc-50'>
+          <Folder aria-hidden='true' className='h-5 w-5 text-amber-600 dark:text-amber-400' /> Collections
         </h3>
-        <p className='mt-1 text-sm text-gray-600 dark:text-gray-400'>
+        <p className='mt-1 text-sm text-zinc-600 dark:text-zinc-400'>
           Organize saved items into named collections. An item can belong to
           more than one.
         </p>
@@ -62,7 +66,7 @@ export default function CollectionPanel({
             if (await store.create(name.trim())) setName('');
           }}
         >
-          <label className='w-full min-w-0 text-sm text-gray-700 sm:flex-1 dark:text-gray-300'>
+          <label className='w-full min-w-0 text-sm text-zinc-700 sm:flex-1 dark:text-zinc-300'>
             Collection name
             <input
               value={name}
@@ -74,7 +78,7 @@ export default function CollectionPanel({
             />
           </label>
           <button
-            className={control}
+            className={primaryControl}
             disabled={disabled || !name.trim()}
             type='submit'
           >
@@ -85,7 +89,7 @@ export default function CollectionPanel({
       {store.error && (
         <div
           role='alert'
-          className='rounded-lg border border-red-300 p-4 text-sm text-red-700 dark:text-red-300'
+          className='rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-700 dark:border-red-400/40 dark:bg-red-400/10 dark:text-red-300'
         >
           {store.error}{' '}
           <button className={`${control} ml-2`} onClick={store.retry}>
@@ -94,13 +98,13 @@ export default function CollectionPanel({
         </div>
       )}
       {store.busy && (
-        <p role='status' className='text-sm text-gray-600 dark:text-gray-400'>
+        <p role='status' className='text-sm text-zinc-600 dark:text-zinc-400'>
           Syncing collections…
         </p>
       )}
       <nav aria-label='Your collections' className='flex flex-wrap gap-2'>
         <button
-          className={control}
+          className={`${control} ${pressedControl}`}
           aria-pressed={!selected}
           onClick={() => choose('')}
         >
@@ -109,7 +113,7 @@ export default function CollectionPanel({
         {store.collections.map(collection => (
           <button
             key={collection.id}
-            className={`${control} max-w-full break-words text-left aria-pressed:border-blue-500 aria-pressed:text-blue-600 dark:aria-pressed:text-blue-300`}
+            className={`${control} ${pressedControl} max-w-full break-words text-left`}
             aria-pressed={selected?.id === collection.id}
             onClick={() => choose(collection.id)}
           >
@@ -118,7 +122,7 @@ export default function CollectionPanel({
         ))}
       </nav>
       {selected && (
-        <div className='space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700'>
+        <div className='space-y-3 rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-[#14120e]'>
           <form
             key={`${selected.id}:${selected.name}`}
             className='flex flex-wrap items-end gap-2'
@@ -129,7 +133,7 @@ export default function CollectionPanel({
               if (value) await store.change(selected.id, { name: value });
             }}
           >
-            <label className='w-full min-w-0 text-sm text-gray-700 sm:flex-1 dark:text-gray-300'>
+            <label className='w-full min-w-0 text-sm text-zinc-700 sm:flex-1 dark:text-zinc-300'>
               Rename collection
               <input
                 name='name'
@@ -155,7 +159,7 @@ export default function CollectionPanel({
             <div
               role='group'
               aria-label='Confirm collection deletion'
-              className='space-y-2 text-sm text-gray-700 dark:text-gray-300'
+              className='space-y-2 text-sm text-zinc-700 dark:text-zinc-300'
             >
               <p>
                 Delete “{selected.name}”? Your favorites will stay saved. Any
@@ -179,10 +183,10 @@ export default function CollectionPanel({
             </div>
           )}
           {!accountId ? (
-            <p className='text-sm text-gray-600 dark:text-gray-400'>
+            <p className='text-sm text-zinc-600 dark:text-zinc-400'>
               <Link
                 to='/login'
-                className='text-blue-600 underline dark:text-blue-400'
+                className='font-semibold text-amber-700 underline decoration-amber-500/60 underline-offset-2 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200'
               >
                 Sign in to share
               </Link>{' '}
@@ -190,11 +194,11 @@ export default function CollectionPanel({
             </p>
           ) : selected.shareToken ? (
             <div className='space-y-2'>
-              <p className='text-sm text-gray-600 dark:text-gray-400'>
+              <p className='text-sm text-zinc-600 dark:text-zinc-400'>
                 Anyone with this link can view this collection. Changes to its
                 name and items are visible immediately.
               </p>
-              <label className='block text-sm text-gray-700 dark:text-gray-300'>
+              <label className='block text-sm text-zinc-700 dark:text-zinc-300'>
                 Public collection link
                 <input
                   readOnly
@@ -236,7 +240,7 @@ export default function CollectionPanel({
               {copyMessage && (
                 <p
                   role='status'
-                  className='text-sm text-gray-600 dark:text-gray-400'
+                  className='text-sm text-zinc-600 dark:text-zinc-400'
                 >
                   {copyMessage}
                 </p>
@@ -244,7 +248,7 @@ export default function CollectionPanel({
             </div>
           ) : (
             <div className='space-y-2'>
-              <p className='text-sm text-gray-600 dark:text-gray-400'>
+              <p className='text-sm text-zinc-600 dark:text-zinc-400'>
                 Private collection. Only you can see it.
               </p>
               {!confirmShare ? (
@@ -259,7 +263,7 @@ export default function CollectionPanel({
                 <div
                   role='group'
                   aria-label='Confirm public sharing'
-                  className='space-y-2 text-sm text-gray-700 dark:text-gray-300'
+                  className='space-y-2 text-sm text-zinc-700 dark:text-zinc-300'
                 >
                   <p>
                     Publish this collection’s name and items to anyone with the
@@ -269,7 +273,7 @@ export default function CollectionPanel({
                   </p>
                   <button
                     disabled={disabled}
-                    className={control}
+                    className={primaryControl}
                     onClick={async () => {
                       if (await store.change(selected.id, { public: true }))
                         setConfirmShare(false);
@@ -290,31 +294,31 @@ export default function CollectionPanel({
         </div>
       )}
       {!entries.length ? (
-        <p className='rounded-xl border border-gray-200 p-6 text-gray-600 dark:border-gray-700 dark:text-gray-400'>
+        <p className='rounded-lg border border-dashed border-black/15 bg-white/60 p-6 text-zinc-600 dark:border-white/15 dark:bg-[#14120e] dark:text-zinc-400'>
           {selected
             ? 'This collection is empty. Open All saved and use Organize to add items.'
-            : 'No saved favorites yet. Use the heart on a tool or resource to save it here.'}
+            : 'No saved favorites yet. Use the bookmark on a tool or resource to save it here.'}
         </p>
       ) : (
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
           {entries.map(({ type, key }) => (
             <article
               key={JSON.stringify([type, key])}
-              className='min-w-0 space-y-3 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800'
+              className='min-w-0 space-y-3 rounded-lg border border-black/10 bg-white p-5 transition-colors hover:border-amber-500/60 dark:border-white/10 dark:bg-[#14120e] dark:hover:border-amber-400/50'
             >
               <div className='flex items-center gap-3'>
                 <Link
                   to={`/?q=${encodeURIComponent(key)}`}
-                  className='min-w-0 flex-1'
+                  className='group min-w-0 flex-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500'
                 >
-                  <span className='text-xs text-gray-600 dark:text-gray-400'>
+                  <span className='font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300'>
                     {labels[type]}
                   </span>
-                  <h3 className='mt-1 break-words font-semibold text-gray-900 dark:text-white'>
+                  <h3 className='mt-1 break-words font-bold text-zinc-950 dark:text-zinc-50'>
                     {key}
                   </h3>
-                  <span className='mt-2 inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400'>
-                    Find in directory <ArrowRight className='h-3 w-3' />
+                  <span className='mt-2 inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 transition-colors group-hover:text-amber-700 dark:text-zinc-400 dark:group-hover:text-amber-300'>
+                    Find in directory <ArrowRight aria-hidden='true' className='h-3 w-3' />
                   </span>
                 </Link>
                 {!selected && (
@@ -323,9 +327,9 @@ export default function CollectionPanel({
                     aria-label={`Remove ${key} from favorites`}
                     disabled={!canSave}
                     onClick={() => toggle(type, key)}
-                    className='rounded-full p-2 text-yellow-600 disabled:opacity-50 dark:text-yellow-400'
+                    className='shrink-0 rounded-md bg-amber-100 p-2 text-amber-700 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:opacity-50 dark:bg-amber-400/15 dark:text-amber-300 dark:hover:bg-amber-400/25'
                   >
-                    <Heart className='h-5 w-5 fill-current' />
+                    <Bookmark aria-hidden='true' className='h-5 w-5 fill-current' />
                   </button>
                 )}
               </div>
@@ -344,8 +348,8 @@ export default function CollectionPanel({
                 </button>
               ) : (
                 !!store.collections.length && (
-                  <details className='text-sm text-gray-700 dark:text-gray-300'>
-                    <summary className='cursor-pointer'>Organize</summary>
+                  <details className='text-sm text-zinc-700 dark:text-zinc-300'>
+                    <summary className='cursor-pointer font-semibold hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:hover:text-amber-300'>Organize</summary>
                     <div className='mt-2 space-y-2'>
                       {store.collections.map(collection => (
                         <label
@@ -365,7 +369,7 @@ export default function CollectionPanel({
                                 saved: event.target.checked,
                               });
                             }}
-                            className='mt-1'
+                            className='mt-1 accent-amber-500'
                           />
                           {collection.name}
                         </label>

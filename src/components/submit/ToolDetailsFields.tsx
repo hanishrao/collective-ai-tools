@@ -35,11 +35,11 @@ export function ToolDetailsFields({
   ) => void;
 }) {
   return (
-    <fieldset className='space-y-5 border-t border-gray-200 pt-5 dark:border-gray-700'>
-      <legend className='px-2 text-lg font-semibold text-gray-900 dark:text-white'>
+    <fieldset className='space-y-5 border-t border-black/10 pt-5 dark:border-white/10'>
+      <legend className='px-2 text-lg font-black tracking-tight text-zinc-950 dark:text-zinc-50'>
         Tool details
       </legend>
-      <p className='text-sm text-gray-500'>
+      <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
         Help visitors decide whether this tool fits their needs. Add details you
         can support; leave unknown information blank. Use one item per line (up
         to 20 items, 1,000 characters each).
@@ -98,7 +98,7 @@ export function ToolDetailsFields({
           onChange={event => onChange('pricingCheckedAt', event.target.value)}
           className={FIELD_INPUT_CLASS}
         />
-        <p className='mt-1 text-xs text-gray-500'>
+        <p className='mt-1.5 text-xs text-zinc-500 dark:text-zinc-400'>
           Only fill this in if you checked the linked pricing source on that
           date.
         </p>

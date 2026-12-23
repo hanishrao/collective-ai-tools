@@ -50,21 +50,19 @@ const BackToTop: React.FC<BackToTopProps> = ({
     <button
       onClick={scrollToTop}
       className={cn(
-        "fixed bottom-8 right-8 z-50",
-        "h-12 w-12 rounded-full",
-        "bg-primary text-primary-foreground",
-        "hover:bg-primary/90",
-        "shadow-lg hover:shadow-xl",
-        "transition-all duration-300 ease-in-out",
-        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        "transform hover:scale-110",
-        "border border-border/20",
+        "fixed bottom-5 right-5 z-50 sm:bottom-8 sm:right-8",
+        "h-12 w-12 rounded-md",
+        "bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950",
+        "shadow-[3px_3px_0_#ffb020] dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)]",
+        "transition-transform duration-200 ease-in-out motion-reduce:transition-none",
+        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2",
+        "hover:-translate-y-0.5",
         className
       )}
       aria-label="Back to top"
       title="Back to top"
     >
-      <ChevronUpIcon className="h-5 w-5 mx-auto" />
+      <ChevronUpIcon className="mx-auto h-5 w-5" aria-hidden="true" />
     </button>
   );
 };

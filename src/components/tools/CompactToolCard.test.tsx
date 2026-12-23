@@ -18,7 +18,7 @@ describe('CompactToolCard', () => {
 
     const arrow = container.querySelector('svg')?.parentElement;
 
-    expect(arrow).toHaveClass('opacity-60', 'group-hover:opacity-100');
+    expect(arrow).toHaveClass('text-zinc-400', 'group-hover:text-amber-700');
     expect(arrow).not.toHaveClass('opacity-0');
   });
 });

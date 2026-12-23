@@ -63,7 +63,7 @@ export default function AdminUsers() {
 
     return (
         <div className="space-y-6">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">User Management</h1>
+            <h1 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">User Management</h1>
             {users.length === 0 && <p>No users found.</p>}
             <div className="space-y-4">
                 {users.map(user => (
@@ -72,15 +72,15 @@ export default function AdminUsers() {
                             <div className="flex items-center gap-4">
                                 <img src={user.avatar} className="w-10 h-10 rounded-full" alt="" />
                                 <div>
-                                    <h3 className="font-bold text-gray-900 dark:text-white">{user.name}</h3>
-                                    <p className="text-sm text-gray-500">{user.email}</p>
+                                    <h3 className="font-bold text-zinc-950 dark:text-zinc-50">{user.name}</h3>
+                                    <p className="text-sm text-zinc-500">{user.email}</p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
                                     {user.role}
                                 </Badge>
-                                <span className="text-sm text-gray-400">
+                                <span className="text-sm text-zinc-400">
                                     Joined: {new Date(user.createdAt).toLocaleDateString()}
                                 </span>
                             </div>
@@ -90,7 +90,7 @@ export default function AdminUsers() {
             </div>
             {pagination.total > 0 && (
                 <nav aria-label="Users pagination" className="flex flex-wrap items-center justify-between gap-4">
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-zinc-500">
                         Showing {(pagination.page - 1) * pagination.limit + 1} to {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} users
                     </p>
                     <div className="flex items-center gap-3">

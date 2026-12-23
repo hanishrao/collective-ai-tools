@@ -76,15 +76,17 @@ export default function ResourceDialog({
     <div
       ref={backdropRef}
       onClick={handleBackdrop}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/70 p-4 backdrop-blur-sm"
     >
-      <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-gray-200 dark:border-gray-700 animate-in fade-in zoom-in-95 duration-200">
+      <div role="dialog" aria-modal="true" aria-label={title} className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border border-black/10 bg-[#fffdf7] shadow-[6px_6px_0_rgb(255_176_32/0.45)] animate-in fade-in zoom-in-95 duration-200 dark:border-amber-400/30 dark:bg-[#14120e] dark:shadow-[6px_6px_0_rgb(255_176_32/0.25)]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{title}</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-black/8 dark:border-white/8">
+          <h2 className="text-lg font-black tracking-tight text-zinc-950 dark:text-zinc-50">{title}</h2>
           <button
+            type="button"
+            aria-label="Close dialog"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-amber-50 hover:text-zinc-950 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500"
           >
             <X className="w-4 h-4" />
           </button>
@@ -93,9 +95,9 @@ export default function ResourceDialog({
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           {isDelete ? (
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               Are you sure you want to delete{' '}
-              <span className="font-semibold text-gray-900 dark:text-white">
+              <span className="font-semibold text-zinc-950 dark:text-zinc-50">
                 {recordName ?? 'this record'}
               </span>
               ? This action cannot be undone.
@@ -107,7 +109,7 @@ export default function ResourceDialog({
 
               return (
                 <div key={field.key}>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                  <label className="mb-1.5 block text-sm font-semibold text-zinc-800 dark:text-zinc-200">
                     {field.label}
                     {field.required && <span className="text-red-500 ml-0.5">*</span>}
                   </label>
@@ -121,9 +123,9 @@ export default function ResourceDialog({
                       className="resize-none"
                     />
                   ) : fieldType === 'multi-select' ? (
-                    <div className="flex flex-wrap gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 min-h-[2.5rem]">
+                    <div className="flex min-h-[2.5rem] flex-wrap gap-2 rounded-lg border border-black/10 bg-[#fbf8ef] p-3 dark:border-white/10 dark:bg-[#100e0a]">
                       {(field.options ?? []).length === 0 ? (
-                        <span className="text-sm text-gray-400 italic">No options available</span>
+                        <span className="text-sm text-zinc-400 italic">No options available</span>
                       ) : (
                         (field.options ?? []).map(opt => {
                           const selected = Array.isArray(value) && value.includes(opt._id);
@@ -132,10 +134,11 @@ export default function ResourceDialog({
                               key={opt._id}
                               type="button"
                               onClick={() => toggleMultiSelect(field.key, opt._id)}
-                              className={`px-3 py-1 rounded-full text-xs font-medium transition-all border ${
+                              aria-pressed={selected}
+                              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                                 selected
-                                  ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-blue-400'
+                                  ? 'bg-zinc-950 text-amber-300 border-zinc-950 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400 dark:text-zinc-950 dark:border-amber-400'
+                                  : 'bg-white text-zinc-700 border-black/15 hover:border-amber-500 hover:bg-amber-50 hover:text-zinc-950 dark:bg-[#1a1711] dark:text-zinc-300 dark:border-white/15 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500'
                               }`}
                             >
                               {opt.name}
@@ -159,7 +162,7 @@ export default function ResourceDialog({
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-100 dark:border-gray-800">
+        <div className="flex justify-end gap-3 px-6 py-4 border-t border-black/8 dark:border-white/8">
           <Button variant="outline" onClick={onClose} disabled={loading}>
             Cancel
           </Button>
@@ -169,7 +172,7 @@ export default function ResourceDialog({
             className={
               isDelete
                 ? 'bg-red-600 hover:bg-red-700 text-white'
-                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                : 'bg-zinc-950 text-amber-300 shadow-[2px_2px_0_#ffb020] hover:bg-zinc-900 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300'
             }
           >
             {loading ? (

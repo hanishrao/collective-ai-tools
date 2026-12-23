@@ -34,28 +34,29 @@ const TABS: {
 
 function tabClass(isActive: boolean): string {
   const base =
-    'flex-1 py-4 text-center font-medium flex items-center justify-center gap-2 transition-colors';
+    'flex-1 px-2 py-3.5 text-center text-sm font-bold flex items-center justify-center gap-1.5 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500 sm:gap-2 sm:text-base';
   if (isActive) {
-    return `${base} bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border-b-2 border-blue-600`;
+    return `${base} bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950`;
   }
-  return `${base} text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200`;
+  return `${base} text-zinc-500 hover:bg-amber-50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50`;
 }
 
 function subtypeClass(isActive: boolean): string {
   const base =
-    'flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all';
+    'flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-bold transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500';
   if (isActive) {
-    return `${base} bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs ring-1 ring-gray-200 dark:ring-gray-700`;
+    return `${base} bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950`;
   }
-  return `${base} text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300`;
+  return `${base} text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50`;
 }
 
 function agentClass(isSelected: boolean): string {
-  const base = 'px-3 py-1.5 rounded-full text-xs font-medium transition-colors';
+  const base =
+    'px-3 py-1.5 rounded-full border text-xs font-bold transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500';
   if (isSelected) {
-    return `${base} bg-blue-600 text-white`;
+    return `${base} border-zinc-950 bg-zinc-950 text-amber-300 dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950`;
   }
-  return `${base} bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600`;
+  return `${base} border-black/15 bg-white text-zinc-600 hover:border-amber-500 hover:text-zinc-950 dark:border-white/15 dark:bg-transparent dark:text-zinc-400 dark:hover:text-zinc-50`;
 }
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
@@ -75,16 +76,18 @@ export function ResourceTypeTabs({
   onChange: (tab: ActiveTab) => void;
 }) {
   return (
-    <div className='flex border-b border-gray-200 dark:border-gray-700'>
+    <div className='flex border-b border-black/10 dark:border-white/10'>
       {TABS.map(tab => {
         const Icon = tab.icon;
         return (
           <button
             key={tab.id}
+            type='button'
+            aria-pressed={activeTab === tab.id}
             onClick={() => onChange(tab.id)}
             className={tabClass(activeTab === tab.id)}
           >
-            <Icon className='h-5 w-5' />
+            <Icon className='hidden h-5 w-5 shrink-0 min-[420px]:block' aria-hidden='true' />
             {tab.label}
           </button>
         );
@@ -97,7 +100,10 @@ export function ErrorBanner({ message }: { message: string }) {
   if (!message) return null;
 
   return (
-    <div className='p-4 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg'>
+    <div
+      role='alert'
+      className='rounded-lg border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-400/40 dark:bg-red-400/10 dark:text-red-300'
+    >
       {message}
     </div>
   );
@@ -117,7 +123,7 @@ export function McpSubtypeSection({
   return (
     <div>
       <label className={LABEL_CLASS}>Resource Type</label>
-      <div className='bg-gray-50 dark:bg-gray-900/50 p-1 rounded-lg inline-flex relative w-full border border-gray-200 dark:border-gray-700'>
+      <div className='relative inline-flex w-full rounded-lg border border-black/10 bg-amber-50/60 p-1 dark:border-white/10 dark:bg-zinc-950/50'>
         <button
           type='button'
           onClick={() => onChange('server')}
@@ -135,7 +141,7 @@ export function McpSubtypeSection({
           MCP Client
         </button>
       </div>
-      <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
+      <p className='mt-1.5 text-xs text-zinc-500 dark:text-zinc-400'>
         {mcpHelpText(value)}
       </p>
     </div>
@@ -414,6 +420,7 @@ export function CompatibleAgentsSection({
           <button
             type='button'
             key={agent}
+            aria-pressed={selected.includes(agent)}
             onClick={() => onToggle(agent)}
             className={agentClass(selected.includes(agent))}
           >
@@ -445,16 +452,24 @@ export function TagsField({
   );
 }
 
-export function SubmitButton({ loading }: { loading: boolean }) {
+export function SubmitButton({
+  loading,
+  requiresSignIn = false,
+}: {
+  loading: boolean;
+  requiresSignIn?: boolean;
+}) {
   return (
-    <div className='pt-4'>
+    <div className='pt-2'>
       <button
         type='submit'
         disabled={loading}
-        className='w-full px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 flex items-center justify-center gap-2'
+        className='flex w-full items-center justify-center gap-2 rounded-md bg-zinc-950 px-6 py-3 font-bold text-amber-300 shadow-[3px_3px_0_#ffb020] transition-transform hover:-translate-y-px focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 disabled:opacity-50 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)]'
       >
         {loading ? (
-          <Loader2 className='h-5 w-5 animate-spin' />
+          <Loader2 className='h-5 w-5 animate-spin' aria-hidden='true' />
+        ) : requiresSignIn ? (
+          'Sign in to submit'
         ) : (
           'Submit Resource'
         )}

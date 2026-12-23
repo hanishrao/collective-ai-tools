@@ -5,7 +5,7 @@
  */
 
 import { useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -50,9 +50,67 @@ const FaqPage = lazy(() => import('./components/FaqPage'));
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[50vh] items-center justify-center">
+    <div className="flex min-h-[50vh] items-center justify-center" role="status" aria-label="Loading page">
       <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-amber-500" />
     </div>
+  );
+}
+
+const notFoundLinkClass =
+  'inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fbf8ef] dark:focus-visible:ring-offset-[#100e0a]';
+
+function NotFound() {
+  return (
+    <section className="mx-auto flex w-full max-w-3xl flex-col items-center px-4 py-16 text-center sm:py-24">
+      <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl bg-zinc-950 shadow-[4px_4px_0_#ffb020] dark:bg-amber-400 dark:shadow-[4px_4px_0_rgb(255_255_255/0.35)]">
+        <img src="/mascot/poster.webp" alt="" width={96} height={96} className="h-full w-full object-cover [image-rendering:pixelated]" />
+      </span>
+      <p className="pixel-label mt-8 text-[11px] font-black text-amber-700 dark:text-amber-300">Error 404</p>
+      <h1 className="mt-3 text-4xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-5xl">
+        The cat knocked this page off the shelf.
+      </h1>
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Page not found. The link may be old, or the listing may have moved — the index itself is still right where you left it.
+      </p>
+      <nav aria-label="Popular pages" className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Link
+          to="/"
+          className={`${notFoundLinkClass} bg-zinc-950 text-amber-300 shadow-[3px_3px_0_#ffb020] hover:bg-zinc-900 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300`}
+        >
+          Home
+        </Link>
+        <Link
+          to="/tools"
+          className={`${notFoundLinkClass} border border-black/15 bg-white text-zinc-800 hover:border-amber-500 hover:bg-amber-50 hover:text-zinc-950 dark:border-white/15 dark:bg-[#14120e] dark:text-zinc-100 dark:hover:border-amber-400 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50`}
+        >
+          Tools
+        </Link>
+        <Link
+          to="/mcp-catalog"
+          className={`${notFoundLinkClass} border border-black/15 bg-white text-zinc-800 hover:border-amber-500 hover:bg-amber-50 hover:text-zinc-950 dark:border-white/15 dark:bg-[#14120e] dark:text-zinc-100 dark:hover:border-amber-400 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50`}
+        >
+          MCP
+        </Link>
+      </nav>
+    </section>
+  );
+}
+
+function AdminSettingsPlaceholder() {
+  return (
+    <section className="max-w-2xl rounded-xl border border-black/10 bg-white p-6 shadow-[3px_3px_0_rgb(23_19_10/0.06)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[3px_3px_0_rgb(255_176_32/0.14)] sm:p-8">
+      <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300">Admin</p>
+      <h1 className="mt-2 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">Settings</h1>
+      <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        Settings coming soon... Nothing here can be changed yet, and no existing admin options have moved.
+      </p>
+      <Link
+        to="/admin"
+        className="mt-6 inline-flex items-center justify-center rounded-md bg-zinc-950 px-4 py-2.5 text-sm font-bold text-amber-300 shadow-[2px_2px_0_#ffb020] transition-colors hover:bg-zinc-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300 dark:focus-visible:ring-offset-[#14120e]"
+      >
+        Back to overview
+      </Link>
+    </section>
   );
 }
 
@@ -120,9 +178,11 @@ function App() {
                 <Route path="resources/tiers" element={<AdminTiers />} />
                 <Route path="resources/languages" element={<AdminLanguages />} />
                 <Route path="skills" element={<AdminSkills />} />
-                <Route path="settings" element={<div>Settings coming soon...</div>} />
+                <Route path="settings" element={<AdminSettingsPlaceholder />} />
               </Route>
             </Route>
+
+            <Route path="*" element={<NotFound />} />
           </Routes>
           <HydrationReady />
           </Suspense>

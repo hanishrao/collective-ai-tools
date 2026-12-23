@@ -21,7 +21,7 @@ const COLUMNS = [
     <span className="line-clamp-1" title={row.description}>{row.description}</span>
   )},
   { key: 'url', label: 'Link', render: (row: AdminMCPResource) => (
-    <a href={row.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-500">
+    <a href={row.url} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-md p-1 text-amber-700 transition-colors hover:bg-amber-50 hover:text-amber-800 dark:text-amber-300 dark:hover:bg-amber-400/10 dark:hover:text-amber-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500">
       <ExternalLink className="h-4 w-4" />
     </a>
   )},

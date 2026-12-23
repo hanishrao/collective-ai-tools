@@ -66,7 +66,7 @@ const ToolCard: React.FC<ToolCardProps> = ({
           event.stopPropagation();
           onCompareToggle?.(tool);
         }}
-        className={cn('rounded-md p-2 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500', isComparing ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'text-zinc-400 hover:bg-black/5 hover:text-zinc-800 dark:hover:bg-white/8 dark:hover:text-zinc-100')}
+        className={cn('rounded-md p-2 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500', isComparing ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'text-zinc-400 hover:bg-black/5 hover:text-zinc-800 dark:hover:bg-white/8 dark:hover:text-zinc-50')}
         title={isComparing ? 'Remove from comparison' : 'Add to comparison'}
         aria-label={`${isComparing ? 'Remove' : 'Add'} ${tool.name} ${isComparing ? 'from' : 'to'} comparison`}
         aria-pressed={isComparing}
@@ -81,13 +81,13 @@ const ToolCard: React.FC<ToolCardProps> = ({
           event.stopPropagation();
           onToggleFavorite(tool);
         }}
-        className={cn('rounded-md p-2 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-40', isFavorite ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'text-zinc-400 hover:bg-black/5 hover:text-zinc-800 dark:hover:bg-white/8 dark:hover:text-zinc-100')}
+        className={cn('rounded-md p-2 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-40', isFavorite ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'text-zinc-400 hover:bg-black/5 hover:text-zinc-800 dark:hover:bg-white/8 dark:hover:text-zinc-50')}
         aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
         aria-pressed={isFavorite}
       >
         <Bookmark className={cn('h-4 w-4', isFavorite && 'fill-current')} />
       </button>
-      <span aria-hidden="true" className="hidden items-center gap-1 text-sm font-semibold text-zinc-500 group-hover:text-amber-700 dark:group-hover:text-amber-300 sm:inline-flex">
+      <span aria-hidden="true" className="hidden items-center gap-1 text-sm font-semibold text-zinc-500 transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-300 sm:inline-flex">
         {tool._id ? 'Details' : 'Visit'} <ArrowUpRight className="h-4 w-4" />
       </span>
     </div>

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { usePublicData } from '@/context/PublicDataContext';
-import { Star, GitBranch, ExternalLink, RefreshCw, Circle } from 'lucide-react';
+import { Star, GitBranch, ExternalLink, RefreshCw } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { sanitizeUrl } from '../lib/security';
+import { sanitizeUrl } from '../lib/sanitizeUrl';
 
 interface Repo {
   title: string;
@@ -11,6 +11,9 @@ interface Repo {
   language: string;
   pubDate: string;
 }
+
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500';
 
 const TrendingRepos: React.FC = () => {
   const initial = usePublicData<{ data: Repo[] }>('/api/trending-repos');
@@ -61,96 +64,113 @@ const TrendingRepos: React.FC = () => {
   };
 
   if (error) return (
-       <div className="text-center p-8 text-red-500 bg-red-50 dark:bg-red-900/10 rounded-xl border border-red-100 dark:border-red-900/20">
+       <div role="alert" className="rounded-xl border border-amber-500/50 bg-amber-400/10 p-8 text-center text-zinc-800 dark:text-zinc-200">
            {error}
-           <button onClick={fetchRepos} className="block mx-auto mt-2 text-sm underline">Retry</button>
+           <button type="button" onClick={fetchRepos} className={cn('mx-auto mt-2 block text-sm font-bold text-amber-700 underline underline-offset-4 hover:text-amber-600 dark:text-amber-300', focusRing)}>Retry</button>
        </div>
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-end items-center mb-6">
-           <button 
-                onClick={fetchRepos} 
+    <div className="text-zinc-950 dark:text-zinc-50">
+      <div className="mb-4 flex items-center justify-between gap-3">
+           <p className="text-sm text-zinc-500 dark:text-zinc-400">
+             {loading ? 'Loading trending repos…' : `${repos.length} repo${repos.length !== 1 ? 's' : ''}, ranked by today's trend`}
+           </p>
+           <button
+                type="button"
+                onClick={fetchRepos}
                 disabled={loading}
                 className={cn(
-                    "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 transition-all",
-                    loading && "opacity-70"
+                    'inline-flex shrink-0 items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-600 transition-colors hover:border-amber-500 hover:text-zinc-950 disabled:opacity-70 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50',
+                    focusRing
                 )}
             >
-                <RefreshCw className={cn("w-3.5 h-3.5", loading && "animate-spin")} />
+                <RefreshCw aria-hidden="true" className={cn('h-3.5 w-3.5', loading && 'animate-spin')} />
                 Refresh
             </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        {loading ? (
-           Array.from({ length: 9 }).map((_, i) => (
-             <div key={i} className="h-48 rounded-2xl border border-gray-200 dark:border-gray-700/50 bg-white dark:bg-gray-800 animate-pulse" />
-           ))
-        ) : (
-            repos.map((rawRepo, idx) => {
+      {loading ? (
+        <div role="status" aria-label="Loading trending repos" className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+           {Array.from({ length: 6 }).map((_, i) => (
+             <div key={i} className="flex animate-pulse items-start gap-5 p-5">
+               <div className="h-4 w-8 rounded bg-zinc-200 dark:bg-zinc-800" />
+               <div className="min-w-0 flex-1">
+                 <div className="mb-2 h-5 w-1/3 rounded bg-zinc-200 dark:bg-zinc-800" />
+                 <div className="h-4 w-2/3 rounded bg-zinc-100 dark:bg-zinc-800" />
+               </div>
+             </div>
+           ))}
+        </div>
+      ) : repos.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-zinc-300 bg-white px-6 py-16 text-center text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          No trending repos right now. Check back soon.
+        </div>
+      ) : (
+        <ol
+          aria-label="Trending AI repositories"
+          className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900"
+        >
+            {repos.map((rawRepo, idx) => {
                 const repo = parseRepoData(rawRepo);
                 return (
-                    <a 
-                        key={idx} 
+                    <li key={idx}>
+                    <a
                         href={sanitizeUrl(repo.link)}
-                        target="_blank" 
+                        target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700/50 hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/5 dark:hover:shadow-blue-900/10 transition-all duration-300 transform hover:-translate-y-1"
+                        className={cn('group flex items-start gap-3 p-4 transition-colors hover:bg-amber-400/10 sm:gap-5 sm:p-5', 'focus-visible:outline-offset-[-2px]', focusRing)}
                     >
-                        <div>
-                            <div className="flex items-start justify-end gap-3 mb-3">
-                                <ExternalLink className="w-4 h-4 text-gray-300 dark:text-gray-600 group-hover:text-blue-500 transition-colors" />
-                            </div>
+                        <span
+                          aria-label={`Rank ${idx + 1}`}
+                          className={cn(
+                            'w-8 shrink-0 pt-0.5 text-center font-mono text-sm font-black tabular-nums',
+                            idx < 3 ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400 dark:text-zinc-500'
+                          )}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
 
-                            <h4 className="font-bold text-lg text-gray-900 dark:text-gray-100 mb-2 leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 wrap-break-word line-clamp-1">
+                        <div className="min-w-0 flex-1">
+                            <h4 className="line-clamp-1 break-words text-base font-bold leading-tight text-zinc-950 transition-colors group-hover:text-amber-700 dark:text-zinc-50 dark:group-hover:text-amber-300">
                                  {repo.title.replace(/\s+/g, '')}
                             </h4>
-                            
-                            <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-3 mb-4 leading-relaxed h-18">
+
+                            <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                                 {repo.cleanDesc}
                             </p>
-                        </div>
-                        
-                        <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700/50 mt-auto">
-                            <span className={cn(
-                                "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors",
-                                repo.language === 'Python' ? 'bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-900/30' :
-                                repo.language === 'TypeScript' ? 'bg-indigo-50 text-indigo-700 border-indigo-100 dark:bg-indigo-900/20 dark:text-indigo-300 dark:border-indigo-900/30' :
-                                repo.language === 'JavaScript' ? 'bg-yellow-50 text-yellow-700 border-yellow-100 dark:bg-yellow-900/20 dark:text-yellow-300 dark:border-yellow-900/30' :
-                                repo.language === 'Go' ? 'bg-cyan-50 text-cyan-700 border-cyan-100 dark:bg-cyan-900/20 dark:text-cyan-300 dark:border-cyan-900/30' :
-                                repo.language === 'Rust' ? 'bg-orange-50 text-orange-700 border-orange-100 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-900/30' :
-                                'bg-gray-50 text-gray-600 border-gray-100 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700'
-                            )}>
-                                <Circle className={cn(
-                                    "w-1.5 h-1.5 fill-current",
-                                    repo.language ? "opacity-100" : "opacity-0"
-                                )} />
-                                {repo.language || 'Unknown'}
-                            </span>
 
-                            <div className="flex items-center gap-3">
+                            <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
+                                    <span aria-hidden="true" className={cn('h-1.5 w-1.5 rounded-full bg-amber-500', !repo.language && 'opacity-0')} />
+                                    {repo.language || 'Unknown'}
+                                </span>
+
                                 {repo.stars && (
-                                    <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400 text-xs font-semibold">
-                                        <Star className="w-3.5 h-3.5 text-amber-400 fill-current" />
+                                    <span className="inline-flex items-center gap-1 text-xs font-bold tabular-nums text-zinc-700 dark:text-zinc-200">
+                                        <Star aria-hidden="true" className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
                                         {parseInt(repo.stars).toLocaleString('en-US')}
-                                    </div>
+                                        <span className="sr-only">stars</span>
+                                    </span>
                                 )}
                                 {repo.forks && (
-                                    <div className="flex items-center gap-1 text-gray-500 dark:text-gray-500 text-xs">
-                                        <GitBranch className="w-3.5 h-3.5" />
+                                    <span className="inline-flex items-center gap-1 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                                        <GitBranch aria-hidden="true" className="h-3.5 w-3.5" />
                                         {parseInt(repo.forks).toLocaleString('en-US')}
-                                    </div>
+                                        <span className="sr-only">forks</span>
+                                    </span>
                                 )}
                             </div>
                         </div>
+
+                        <ExternalLink aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-zinc-300 transition-colors group-hover:text-amber-600 dark:text-zinc-600 dark:group-hover:text-amber-400" />
                     </a>
+                    </li>
                 );
-            })
-        )}
-      </div>
-      
+            })}
+        </ol>
+      )}
+
     </div>
   );
 };
