@@ -44,6 +44,14 @@ function redact(text, secrets) {
   return out;
 }
 
+// The parser uses pricingTag: null for tools without a pricing tag.
+// Omit the key entirely in the payload instead of sending null, which
+// strict backend schemas reject (one untagged tool must not fail a batch).
+export function toSyncPayloadItem(item) {
+  const { pricingTag, ...rest } = item;
+  return pricingTag == null ? rest : { ...rest, pricingTag };
+}
+
 export function chunkItems(items, size = BATCH_SIZE) {
   const batches = [];
   for (let i = 0; i < items.length; i += size) {
@@ -91,7 +99,7 @@ export async function syncReadme(env = process.env, fetchImpl = fetch) {
     return { items: 0, warnings: warnings.length, dryRun, skipped: true };
   }
 
-  const batches = chunkItems(items);
+  const batches = chunkItems(items.map(toSyncPayloadItem));
   const totals = { created: 0, updated: 0, unchanged: 0, warnings: 0 };
   const backendWarnings = [];
 
