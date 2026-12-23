@@ -52,8 +52,8 @@ function Logo() {
         <img src="/mascot/poster.webp" alt="" width={36} height={36} className="h-full w-full object-cover [image-rendering:pixelated]" />
       </span>
       <span className="leading-none">
-        <span className="block text-[15px] font-black tracking-tight text-zinc-950 dark:text-zinc-50">Collective AI</span>
-        <span className="mt-0.5 block font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-amber-700 dark:text-amber-300">Tools index</span>
+        <span className="block whitespace-nowrap text-[15px] font-black tracking-tight text-zinc-950 dark:text-zinc-50">Collective AI</span>
+        <span className="mt-0.5 block font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-amber-700 dark:text-amber-300">Tools</span>
       </span>
     </span>
   );
@@ -117,7 +117,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
 
   const navLinkClass = (path: string) =>
     cn(
-      'rounded-md px-3 py-2 text-sm font-semibold transition-colors',
+      'whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold transition-colors xl:px-3 xl:text-sm',
       currentPath === path
         ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950'
         : 'text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50',
@@ -125,7 +125,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#fbf8ef]/95 backdrop-blur dark:border-white/10 dark:bg-[#100e0a]/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-6">
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
@@ -139,7 +139,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
           <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="ml-2 hidden shrink-0 items-center gap-0.5 lg:flex">
           {PRIMARY.map((item) => (
             <Link key={item.path} to={item.path} aria-current={currentPath === item.path ? 'page' : undefined} className={navLinkClass(item.path)}>
               {item.label}
@@ -152,7 +152,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
               aria-haspopup="menu"
               aria-expanded={openMenu === 'categories'}
               onClick={() => setOpenMenu(openMenu === 'categories' ? null : 'categories')}
-              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50"
+              className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold xl:px-3 xl:text-sm text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50"
             >
               Categories <ChevronDown aria-hidden="true" className="h-4 w-4" />
             </button>
@@ -181,7 +181,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
               aria-haspopup="menu"
               aria-expanded={openMenu === 'more'}
               onClick={() => setOpenMenu(openMenu === 'more' ? null : 'more')}
-              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50"
+              className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold xl:px-3 xl:text-sm text-zinc-700 hover:bg-black/5 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-50"
             >
               More <ChevronDown aria-hidden="true" className="h-4 w-4" />
             </button>
@@ -198,25 +198,25 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
           </div>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
           <button
             type="button"
             onClick={() => {
               if (currentPath !== '/') navigate('/');
               window.setTimeout(() => document.querySelector<HTMLInputElement>('[data-global-search]')?.focus(), currentPath === '/' ? 0 : 80);
             }}
-            className="hidden items-center gap-2 rounded-md border border-black/10 bg-white px-2.5 py-1.5 font-mono text-xs text-zinc-500 hover:border-amber-500/60 dark:border-white/10 dark:bg-[#1a1711] dark:text-zinc-400 md:inline-flex"
+            className="hidden items-center gap-2 rounded-md border border-black/10 bg-white px-2.5 py-1.5 font-mono text-xs text-zinc-500 hover:border-amber-500/60 dark:border-white/10 dark:bg-[#1a1711] dark:text-zinc-400 xl:inline-flex"
             aria-label="Search (Control K)"
           >
-            <Search aria-hidden="true" className="h-3.5 w-3.5" /> Ctrl K
+            <Search aria-hidden="true" className="h-3.5 w-3.5 shrink-0" /> <span className="whitespace-nowrap">Ctrl K</span>
           </button>
-          <Link to="/?saved=1" className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8 sm:inline-flex">
-            <Bookmark aria-hidden="true" className="h-4 w-4" /> Saved
+          <Link to="/?saved=1" className="hidden items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8 sm:inline-flex" aria-label="Saved">
+            <Bookmark aria-hidden="true" className="h-4 w-4 shrink-0" /> <span className="hidden xl:inline">Saved</span>
           </Link>
           <Link
             to={user ? '/submit' : '/login'}
             state={!user ? { from: '/submit' } : undefined}
-            className="rounded-md bg-zinc-950 px-3 py-2 text-xs font-bold text-amber-300 shadow-[2px_2px_0_#ffb020] transition-transform hover:-translate-y-px dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] sm:px-4 sm:text-sm"
+            className="whitespace-nowrap rounded-md bg-zinc-950 px-3 py-2 text-xs font-bold text-amber-300 shadow-[2px_2px_0_#ffb020] transition-transform hover:-translate-y-px dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] sm:px-4 sm:text-sm"
           >
             Submit tool
           </Link>
@@ -226,16 +226,16 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
           </button>
 
           {user && (
-            <div className="hidden items-center gap-2 border-l border-black/10 pl-3 dark:border-white/10 md:flex">
-              <Link to="/dashboard" className="text-sm font-semibold text-amber-700 dark:text-amber-300">Dashboard</Link>
+            <div className="hidden shrink-0 items-center gap-1.5 border-l border-black/10 pl-2 dark:border-white/10 md:flex">
+              <Link to="/dashboard" className="whitespace-nowrap text-[13px] font-semibold xl:text-sm text-amber-700 dark:text-amber-300">Dashboard</Link>
               {user.avatar ? (
-                <img src={user.avatar} alt={user.name} className="h-8 w-8 rounded-full border border-black/10 object-cover dark:border-white/10" title={user.name} />
+                <img src={user.avatar} alt={user.name} className="h-8 w-8 shrink-0 rounded-full border border-black/10 object-cover dark:border-white/10" title={user.name} />
               ) : (
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200" title={user.name}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200" title={user.name}>
                   {user.name.charAt(0).toUpperCase()}
                 </span>
               )}
-              {user.role === 'admin' && <Link to="/admin" className="text-xs font-bold text-amber-700 dark:text-amber-300">Admin</Link>}
+              {user.role === 'admin' && <Link to="/admin" className="whitespace-nowrap text-xs font-bold text-amber-700 dark:text-amber-300">Admin</Link>}
               <button type="button" onClick={() => void logout().catch(() => undefined)} className="p-1.5 text-zinc-500 hover:text-red-600" title="Log out" aria-label="Log out">
                 <LogOut className="h-4 w-4" />
               </button>

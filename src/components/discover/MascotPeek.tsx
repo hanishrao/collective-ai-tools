@@ -40,7 +40,7 @@ export function MascotPeek() {
       >
         <img src="/mascot/head.webp" alt="" width={80} height={48} className="ml-peek-head" />
         {firstVisit && !hintDismissed && (
-          <span aria-hidden="true" className="ml-say ml-peek-hint">Psst! Top 5 →</span>
+          <span aria-hidden="true" className="ml-say ml-peek-hint">Hi! Top 5 →</span>
         )}
       </button>
       <dialog

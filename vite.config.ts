@@ -19,10 +19,16 @@ export default defineConfig({
         name: 'Collective AI Tools',
         short_name: 'Collective AI',
         description: 'Discover the best AI tools and resources. A comprehensive, searchable directory of AI applications.',
-        theme_color: '#3B82F6',
-        background_color: '#ffffff',
+        theme_color: '#100e0a',
+        background_color: '#ffb020',
         display: 'standalone',
         icons: [
+          {
+            src: '/favicon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any'
+          },
           {
             src: '/icons/icon-192x192.png',
             sizes: '192x192',
