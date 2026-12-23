@@ -78,6 +78,11 @@ public/*
 !public/sitemap-pages.xml
 !public/mascot/
 !public/favicon.svg
+!public/offline.html
+!public/icons/
+public/icons/*
+!public/icons/cat-any.svg
+!public/icons/cat-maskable.svg
 
 # Storybook build outputs
 .out

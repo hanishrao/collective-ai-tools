@@ -9,6 +9,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './app';
 import { AppProviders } from './AppProviders';
 import './styles/globals.css';
+import { registerServiceWorker } from './lib/pwa';
 
 // Mocked API by default in dev, so contributors without backend access get a
 // working app out of the box (see src/mocks). Opt out with VITE_USE_REAL_API=true
@@ -37,3 +38,4 @@ async function bootstrap() {
 }
 
 bootstrap();
+registerServiceWorker();
