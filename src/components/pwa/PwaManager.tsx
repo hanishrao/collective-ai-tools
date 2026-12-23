@@ -88,7 +88,7 @@ const PwaManager: React.FC = () => {
           aria-label={mode === 'update' ? 'Update available' : 'Install Collective AI Tools'}
           style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
         >
-          <img src="/icons/cat-any.svg" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-[10px]" />
+          <img src="/icons/cat-any-v2.svg" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-[10px]" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-black">
               {mode === 'update' ? 'New version ready' : 'Install Collective AI Tools'}

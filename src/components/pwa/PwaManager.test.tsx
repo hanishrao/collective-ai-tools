@@ -15,12 +15,12 @@ afterEach(() => {
 });
 
 describe('PWA', () => {
-  it('cat loading is calm status with poster', () => {
+  it('cat loading is calm status with cat-only art', () => {
     const { container } = render(<CatLoading label="Loading page" />);
     expect(screen.getByRole('status', { name: 'Loading page' })).toBeTruthy();
-    expect(container.querySelector('img')?.getAttribute('src')).toBe('/mascot/poster.webp');
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/mascot/cat.svg');
     expect(container.querySelector('.cat-loading-tail')).toBeTruthy();
-    expect(container.querySelector('.cat-loading-look')).toBeTruthy();
+    expect(container.querySelector('.cat-loading-look')).toBeNull();
   });
 
   it('install prompt appears on beforeinstallprompt and dismisses', async () => {
