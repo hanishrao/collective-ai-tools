@@ -1,38 +1,33 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { BadgeCheck, Heart } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, Bookmark, Star } from 'lucide-react';
 import { withUtm } from '@/lib/outbound';
 import { captureEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { useFavorites } from '@/hooks/useFavorites';
-import { TYPE_ACCENT } from './theme';
+import { ListingLogo } from '@/components/listing/ListingLogo';
+import { PricingBadge } from '@/components/listing/PricingBadge';
 import type { DiscoverItem } from './types';
 
-function monogram(title: string): string {
-  const [first = '', second] = title.match(/[\p{L}\p{N}]+/gu) ?? [];
-  if (second) return (first.charAt(0) + second.charAt(0)).toUpperCase();
-  return first.slice(0, 2).toUpperCase() || '?';
-}
-
-const VERIFIED_COLOR = 'text-sky-500 dark:text-sky-400';
-
-export function DiscoverCard({ item, style, showType = true }: { item: DiscoverItem; style?: CSSProperties; showType?: boolean }) {
-  const accent = TYPE_ACCENT[item.type];
+export function DiscoverCard({
+  item,
+  style,
+  showType = true,
+  rank,
+}: {
+  item: DiscoverItem;
+  style?: CSSProperties;
+  showType?: boolean;
+  rank?: number;
+}) {
   const { isFavorite, toggleFavorite, canSave } = useFavorites(item.type);
   const favorited = isFavorite(item.title);
-
-  const onClick = () =>
-    captureEvent('discover_click', { type: item.type, id: item.id, title: item.title });
-
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleFavorite(item.title);
-  };
-
-  const tags = item.tags.filter((t) => t.toLowerCase() !== item.meta?.toLowerCase());
-  // Stretched link: the link's ::after covers the card, so the heart button stays outside the <a>.
-  const linkClass = 'truncate focus:outline-hidden after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-blue-500';
+  const onClick = () => captureEvent('discover_click', { type: item.type, id: item.id, title: item.title });
+  const tags = item.tags.filter(
+    (tag) => tag.toLowerCase() !== item.meta?.toLowerCase() && tag.toLowerCase() !== item.pricing?.toLowerCase(),
+  );
+  const linkClass =
+    'truncate focus:outline-hidden after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-amber-500';
   const link = item.external ? (
     <a href={withUtm(item.href)} target="_blank" rel="noopener noreferrer" onClick={onClick} className={linkClass}>
       {item.title}
@@ -44,77 +39,70 @@ export function DiscoverCard({ item, style, showType = true }: { item: DiscoverI
   );
 
   return (
-    <div
+    <article
       style={style}
-      className={cn(
-        'discover-in group relative flex h-full flex-col gap-3.5 overflow-hidden rounded-2xl p-5',
-        'border border-gray-200/60 dark:border-white/10',
-        'bg-white dark:bg-white/5 backdrop-blur-xl',
-        'shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none transition-all duration-300',
-        'hover:-translate-y-1 hover:shadow-xl hover:border-transparent dark:hover:border-transparent',
-        accent.glow,
-        'after:absolute after:inset-0 after:pointer-events-none after:rounded-2xl after:ring-1 after:ring-inset after:ring-transparent after:transition-all hover:after:ring-2',
-        accent.ring.replace('hover:border-', 'hover:after:ring-').replace('/40', '/50') // hack to convert border to ring for smoother animation
-      )}
+      className="discover-in group relative flex min-h-[76px] items-center gap-3 border-b border-black/8 bg-white px-3 py-3 transition-colors last:border-b-0 hover:bg-amber-50/70 dark:border-white/8 dark:bg-[#14120e] dark:hover:bg-amber-400/5 sm:gap-4 sm:px-4"
     >
-      <div className="flex items-center gap-3.5">
-        <div
-          aria-hidden="true"
-          className={cn(
-            'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br text-[15px] font-bold tracking-tight text-white shadow-sm border border-white/20 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-1',
-            accent.bar,
-          )}
-        >
-          {monogram(item.title)}
-        </div>
-        <div className="min-w-0 flex-1 pr-7">
-          {showType && (
-            <span className={cn('mb-1 inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset', accent.chip)}>
-              {item.type}
-            </span>
-          )}
-          <h3 className="flex min-w-0 items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white leading-tight">
+      {rank !== undefined && (
+        <span aria-label={`Rank ${rank}`} className={cn('w-8 shrink-0 text-center font-mono text-sm font-black tabular-nums', rank <= 3 ? 'text-amber-600 dark:text-amber-300' : 'text-zinc-400 dark:text-zinc-500')}>
+          {String(rank).padStart(2, '0')}
+        </span>
+      )}
+      <ListingLogo title={item.title} logoUrl={item.logoUrl} url={item.externalUrl ?? (item.external ? item.href : undefined)} />
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <h3 className="flex min-w-0 items-center gap-1.5 text-[15px] font-bold leading-tight text-zinc-950 dark:text-zinc-50">
             {link}
             {item.verified && (
-              <span className={cn('inline-flex shrink-0 items-center', VERIFIED_COLOR)} title="Verified">
+              <span className="inline-flex shrink-0 items-center text-amber-600 dark:text-amber-300" title="Verified">
                 <BadgeCheck aria-hidden="true" className="h-4 w-4" />
                 <span className="sr-only">Verified</span>
               </span>
             )}
           </h3>
-          {item.meta && (
-            <p className="mt-1 truncate text-xs font-medium text-gray-500 dark:text-gray-400">{item.meta}</p>
+          <PricingBadge pricing={item.pricing} />
+          {showType && (
+            <span className="rounded-[3px] bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-amber-300 dark:bg-amber-400 dark:text-zinc-950">
+              {item.type}
+            </span>
           )}
         </div>
-      </div>
-      <button
-        disabled={!canSave}
-        onClick={handleFavoriteClick}
-        className={cn(
-          'absolute right-3 top-3 z-10 p-1.5 rounded-full transition-all duration-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500',
-          favorited
-            ? 'bg-yellow-100 text-yellow-500 dark:bg-yellow-900/30'
-            : 'text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-500'
-        )}
-        aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
-      >
-        <Heart className={cn('w-4 h-4', favorited && 'fill-current')} />
-      </button>
-      <p className="line-clamp-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400 mt-1">
-        {item.subtitle}
-      </p>
-      {tags.length > 0 && (
-        <div className="mt-auto pt-2 flex flex-wrap gap-1.5">
-          {tags.slice(0, 3).map((t) => (
-            <span
-              key={t}
-              className="rounded-md bg-gray-50 px-2 py-1 text-[11px] font-medium text-gray-600 border border-gray-100 dark:border-white/5 dark:bg-white/5 dark:text-gray-300 transition-colors group-hover:border-gray-200 dark:group-hover:border-white/10"
-            >
-              {t}
+        <p className="mt-0.5 line-clamp-1 text-sm text-zinc-600 dark:text-zinc-400">{item.subtitle}</p>
+        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+          {item.meta && <span className="truncate">{item.meta}</span>}
+          {item.stars ? (
+            <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
+              <Star aria-hidden="true" className="h-3 w-3 fill-current" />
+              {item.stars.toLocaleString()}
             </span>
+          ) : null}
+          {tags.slice(0, 2).map((tag) => (
+            <span key={tag} className="hidden truncate sm:inline">#{tag}</span>
           ))}
         </div>
-      )}
-    </div>
+      </div>
+      <div className="relative z-10 flex shrink-0 items-center gap-1">
+        <button
+          type="button"
+          disabled={!canSave}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleFavorite(item.title);
+          }}
+          className={cn(
+            'rounded-md p-2 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 disabled:opacity-40',
+            favorited ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'text-zinc-400 hover:bg-black/5 hover:text-zinc-800 dark:hover:bg-white/8 dark:hover:text-zinc-100',
+          )}
+          aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
+          aria-pressed={favorited}
+        >
+          <Bookmark className={cn('h-4 w-4', favorited && 'fill-current')} />
+        </button>
+        <span aria-hidden="true" className="hidden items-center gap-1 text-sm font-semibold text-zinc-500 transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-300 sm:inline-flex">
+          Visit <ArrowUpRight className="h-4 w-4" />
+        </span>
+      </div>
+    </article>
   );
 }

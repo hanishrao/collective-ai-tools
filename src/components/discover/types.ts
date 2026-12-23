@@ -10,6 +10,11 @@ export interface DiscoverItem {
   external: boolean;
   meta?: string;
   verified?: boolean;
+  pricing?: string;
+  category?: string;
+  logoUrl?: string;
+  externalUrl?: string;
+  stars?: number;
 }
 
 export type GroupStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error';

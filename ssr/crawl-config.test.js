@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
-const BOTS = [
-  'GPTBot',
+const RETRIEVAL_BOTS = [
   'OAI-SearchBot',
   'ChatGPT-User',
-  'ClaudeBot',
   'Claude-SearchBot',
   'Claude-User',
   'PerplexityBot',
   'Perplexity-User',
+  'Bingbot',
+];
+const TRAINING_BOTS = [
+  'GPTBot',
+  'ClaudeBot',
   'Google-Extended',
   'Applebot-Extended',
-  'Bingbot',
   'CCBot',
 ];
 
@@ -50,9 +52,16 @@ describe('robots.txt', () => {
     expect(groups.get('*')).toContain('Allow: /api/badge/');
   });
 
-  it.each(BOTS)('gives %s its own group repeating the wildcard rules', bot => {
-    expect(groups.has(bot)).toBe(true);
-    expect(groups.get(bot)).toEqual(groups.get('*'));
+  it.each(RETRIEVAL_BOTS)(
+    'gives retrieval bot %s its own group repeating the wildcard rules',
+    bot => {
+      expect(groups.has(bot)).toBe(true);
+      expect(groups.get(bot)).toEqual(groups.get('*'));
+    }
+  );
+
+  it.each(TRAINING_BOTS)('blocks training crawler %s', bot => {
+    expect(groups.get(bot)).toEqual(['Disallow: /']);
   });
 
   it('points crawlers at llms.txt and lists the sitemaps', () => {
@@ -80,6 +89,9 @@ describe('vercel routing', () => {
   it.each([
     ['/llms.txt', 'kind=llms'],
     ['/llms-full.txt', 'kind=llms-full'],
+    ['/sitemap.xml', 'kind=sitemap'],
+    ['/ai-data.json', 'kind=ai-data'],
+    ['/ai-manifest.json', 'kind=ai-manifest'],
   ])(
     'routes %s to the text function before the SPA fallback',
     (source, query) => {

@@ -48,7 +48,7 @@ describe('DiscoverCard', () => {
   it('does not repeat the meta label as a tag', () => {
     renderCard({ ...base, type: 'tool', href: '/x', external: false, meta: 'Free', tags: ['free', 'image'] });
     expect(screen.getAllByText(/^free$/i)).toHaveLength(1);
-    expect(screen.getByText('image')).toBeInTheDocument();
+    expect(screen.getByText('#image')).toBeInTheDocument();
   });
 
   it('hides the type badge when the section already names the type', () => {

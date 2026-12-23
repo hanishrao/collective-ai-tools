@@ -36,8 +36,8 @@ const fetchImpl = vi.fn(async url => ({
 }));
 
 describe('text handler', () => {
-  it('serves llms.txt as text/plain without touching the API', async () => {
-    const fetcher = vi.fn();
+  it('serves llms.txt as text/plain with live counts when stats respond', async () => {
+    const fetcher = vi.fn(async () => ({ ok: true, json: async () => ({ aiTools: 1725, mcpServers: 1225, total: 2950 }) }));
     const res = response();
     await createTextHandler({ fetchImpl: fetcher })(
       { method: 'GET', query: { kind: 'llms' } },
@@ -48,7 +48,8 @@ describe('text handler', () => {
     expect(res.headers['X-Content-Type-Options']).toBe('nosniff');
     expect(res.headers['Cache-Control']).toContain('s-maxage=');
     expect(res.body.startsWith('# Collective AI Tools')).toBe(true);
-    expect(fetcher).not.toHaveBeenCalled();
+    expect(res.body).toContain('1,725 AI tools and 1,225 MCP servers');
+    expect(fetcher.mock.calls[0][0]).toContain('/api/stats');
   });
 
   it('serves llms-full.txt with tools gathered from every API page', async () => {
@@ -130,11 +131,11 @@ describe('text handler hardening', () => {
       return page([tool(`id${n}`, `Tool ${n}`)], n, 50, 50);
     });
     const res = await run(fetcher);
-    expect(fetcher.mock.calls.length).toBeLessThanOrEqual(5);
+    expect(fetcher.mock.calls.filter(([url]) => url.includes('/api/ai-tools')).length).toBeLessThanOrEqual(5);
     const emitted = res.body
       .split('\n')
       .filter(l => l.includes('/tools/id')).length;
-    expect(emitted).toBe(fetcher.mock.calls.length);
+    expect(emitted).toBe(fetcher.mock.calls.filter(([url]) => url.includes('/api/ai-tools')).length);
     expect(res.body).toContain(`${emitted} of 50 tools`);
   });
 

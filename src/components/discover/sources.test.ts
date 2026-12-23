@@ -8,17 +8,18 @@ describe('discover adapters', () => {
       url: 'https://langchain.com', tags: ['llm', 'agents'],
       categories: [{ _id: 'c1', name: 'Developer', slug: 'developer' }],
     } as any);
-    expect(item).toEqual({
+    expect(item).toMatchObject({
       id: 't1', type: 'tool', title: 'LangChain', subtitle: 'LLM framework',
       tags: ['llm', 'agents'], href: '/tools/t1', external: false, meta: 'Developer',
+      category: 'Developer', externalUrl: 'https://langchain.com',
     });
   });
 
-  it('adaptMcp uses the slug id for an internal href and stars meta', () => {
+  it('adaptMcp uses the slug id for an internal href and numeric stars', () => {
     const item = adaptMcp({ _id: 'x', id: 'github-mcp', name: 'GitHub MCP', description: 'Repo access', tags: ['git'], stars: 1200 } as any);
     expect(item.href).toBe('/mcp-catalog/github-mcp');
     expect(item.external).toBe(false);
-    expect(item.meta).toBe('★ 1200');
+    expect(item.stars).toBe(1200);
     expect(item.type).toBe('mcp');
   });
 
@@ -42,12 +43,14 @@ describe('discover adapters', () => {
   it('adaptRepo dedups on link, uses language tag, hides zero stars', () => {
     const item = adaptRepo({ title: 'auto-gpt', link: 'https://github.com/x/a', description: 'agent', isoDate: '', language: 'Python', stars: '0' } as any);
     expect(item).toMatchObject({ id: 'https://github.com/x/a', type: 'repo', href: 'https://github.com/x/a', external: true, tags: ['Python'] });
-    expect(item.meta).toBeUndefined();
+    expect(item.meta).toBe('Python');
+    expect(item.stars).toBeUndefined();
   });
 
-  it('adaptTool prefers pricing over category for meta', () => {
+  it('adaptTool exposes pricing separately and keeps category as meta', () => {
     const item = adaptTool({ _id: 't2', name: 'X', description: 'd', url: 'https://x', tags: [], pricing: [{ _id: 'pr', name: 'Free', slug: 'free' }], categories: [{ _id: 'c', name: 'Design', slug: 'design' }] } as any);
-    expect(item.meta).toBe('Free');
+    expect(item.pricing).toBe('Free');
+    expect(item.meta).toBe('Design');
   });
 
   it('cleans backtick artifacts from descriptions', () => {

@@ -11,7 +11,7 @@ export function createPreviewServer({ fetchImpl = globalThis.fetch, dist = resol
   const readTemplate = () => readFile(resolve(dist, 'app-shell.html'), 'utf8');
   const render = createPublicHandler({ readTemplate, fetchImpl, renderApp });
   const renderText = createTextHandler({ fetchImpl });
-  const textKinds = { '/llms.txt': 'llms', '/llms-full.txt': 'llms-full' };
+  const textKinds = { '/llms.txt': 'llms', '/llms-full.txt': 'llms-full', '/sitemap.xml': 'sitemap', '/ai-data.json': 'ai-data', '/ai-manifest.json': 'ai-manifest' };
   return createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
@@ -34,7 +34,7 @@ export function createPreviewServer({ fetchImpl = globalThis.fetch, dist = resol
       if (!file.startsWith(dist + '/')) return reply.status(404).send('Not found');
       try {
         const data = await readFile(file);
-        res.setHeader('Content-Type', { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain' }[extname(file)] || 'application/octet-stream');
+        res.setHeader('Content-Type', { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain', '.webp': 'image/webp', '.xml': 'application/xml' }[extname(file)] || 'application/octet-stream');
         return res.end(data);
       } catch {
         // Match the existing deployment's SPA fallback, including obsolete routes.

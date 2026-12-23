@@ -2,6 +2,7 @@ export function createApiClient({
   fetchImpl = globalThis.fetch,
   apiOrigin = 'https://app.collectiveai.tools',
   onData,
+  timeoutMs = 8000,
 }) {
   return async function getJson(endpoint) {
     // Endpoints are constructed by server code, never taken from request URLs.
@@ -11,7 +12,7 @@ export function createApiClient({
       throw Object.assign(new Error('Public API unavailable'), { status: 400 });
     const response = await fetchImpl(url.href, {
       headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(timeoutMs),
       redirect: 'error',
     });
     if (!response.ok)

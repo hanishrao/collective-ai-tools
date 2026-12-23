@@ -26,11 +26,10 @@ interface SEOProps {
 }
 
 const AI_FRIENDLY_METAS: Array<{ name: string; content: string }> = [
-  { name: 'ai-training', content: 'allow' },
   {
     name: 'ai-content',
     content:
-      'AI tools directory with curated resources for developers and researchers',
+      'Open index of AI tools and MCP servers. Pricing checked, no pay-to-rank.',
   },
   { name: 'content-type', content: 'directory, tools, resources' },
   {
@@ -50,7 +49,7 @@ const AI_FRIENDLY_METAS: Array<{ name: string; content: string }> = [
 const DOCUMENT_DEFAULT_METAS: Array<{ name: string; content: string }> = [
   { name: 'language', content: 'en-US' },
   { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
-  { name: 'theme-color', content: '#3B82F6' },
+  { name: 'theme-color', content: '#ffb020' },
   { name: 'google-adsense-account', content: 'ca-pub-6332717099679917' },
 ];
 
@@ -220,12 +219,12 @@ function ensureDefaultDocumentMeta(): void {
 }
 
 const SEO_DEFAULTS = {
-  title: 'Collective AI Tools - Curated Directory of AI Tools',
+  title: 'Collective AI Tools — Open Index of AI Tools & MCP Servers',
   description:
-    'Discover the best AI tools and resources. A comprehensive, searchable directory of AI applications for productivity, creativity, and development.',
+    'The open index of AI tools and MCP servers. Community curated, pricing checked, no pay-to-rank.',
   keywords:
     'AI tools, artificial intelligence, productivity, automation, machine learning, AI directory',
-  image: 'https://collectiveai.tools/og-image.png',
+  image: 'https://collectiveai.tools/mascot/poster.webp',
   url: 'https://collectiveai.tools',
   type: 'website',
   author: 'Collective AI Tools Team',

@@ -312,7 +312,7 @@ describe('public renderer HTTP boundary', () => {
       );
       expect(res.statusCode).toBe(200);
       expect(res.body).toContain('data-rendered="react"');
-      expect(res.body).toContain('href="https://collectiveai.tools/tools"');
+      expect(res.body).toContain(category ? 'href="https://collectiveai.tools/tools?category=Writing"' : 'href="https://collectiveai.tools/tools"');
       expect(res.body).not.toContain('private-cookie');
       expect(res.body).not.toContain('ignore-me');
     }
@@ -555,7 +555,7 @@ describe('homepage metadata', () => {
     for (const selector of [
       'meta[name="description"]',
       'meta[property="og:description"]',
-      'meta[property="twitter:description"]',
+      'meta[name="twitter:description"]',
     ])
       expect(doc.querySelector(selector).content).toBe(page.description);
   });

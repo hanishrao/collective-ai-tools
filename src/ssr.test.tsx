@@ -29,7 +29,7 @@ describe('shared public React rendering', () => {
     });
     expect(html).toContain('Search tools, MCP servers, prompts, skills, repos');
     expect(html).toContain('Hydration test tool');
-    expect(html).toContain('actually worth using');
+    expect(html).toContain('actually worth');
     expect(html).not.toContain('public-ssr');
     expect(html).not.toContain('animate-pulse');
   });

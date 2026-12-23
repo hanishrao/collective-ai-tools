@@ -3,7 +3,6 @@ import { usePublicData } from '@/context/PublicDataContext';
 import { useSearchParams } from 'react-router-dom';
 import { fetchAITools, AITool } from '@/lib/api';
 import ToolCard from './tools/ToolCard';
-import CompactToolCard from './tools/CompactToolCard';
 import ToolFilters from './tools/ToolFilters';
 import { Tool, Category, Tag } from '@/types/tools';
 import { captureEvent } from '@/lib/analytics';
@@ -29,7 +28,7 @@ const ExternalTools: React.FC = () => {
   const [tools, setTools] = useState<Tool[]>(() => (initial?.data ?? []).map(t => ({
     _id: t._id, name: t.name, url: t.website || t.url, description: t.description,
     tags: t.tags || [], category: t.categories?.[0]?.name || 'Uncategorized',
-    addedDate: t.addedDate, clickCount: 0, views: t.views ?? 0,
+    addedDate: t.addedDate, clickCount: 0, views: t.recordedViews ?? 0, pricing: t.pricing?.[0]?.name, logoUrl: t.logoUrl,
   })));
   const [isLoading, setIsLoading] = useState(!initial);
   const [error, setError] = useState<string | null>(null);
@@ -90,7 +89,9 @@ const ExternalTools: React.FC = () => {
           category: t.categories?.[0]?.name || 'Uncategorized',
           addedDate: t.addedDate,
           clickCount: savedClicks[t.website || t.url]?.count || 0,
-          views: t.views ?? 0
+          views: t.recordedViews ?? 0,
+          pricing: t.pricing?.[0]?.name,
+          logoUrl: t.logoUrl
         }));
 
         setTools(mappedTools);
@@ -167,8 +168,8 @@ const ExternalTools: React.FC = () => {
 
 
   // Derived Data (Memoized)
-  const { filteredCategories, allCategories, allTags, trendingTools, recentTools } = useMemo(() => {
-    if (tools.length === 0) return { filteredCategories: [], allCategories: [], allTags: [], trendingTools: [], recentTools: [] };
+  const { filteredCategories, allCategories, allTags } = useMemo(() => {
+    if (tools.length === 0) return { filteredCategories: [], allCategories: [], allTags: [] };
 
     // 1. Calculate Aggregates (Tags, Categories)
     const categoryMap = new Map<string, Tool[]>();
@@ -217,20 +218,10 @@ const ExternalTools: React.FC = () => {
       return { ...cat, tools: filteredTools };
     }).filter(cat => cat.tools.length > 0);
     
-    // 3. Trending & Recent (Base on ALL tools, not filtered)
-    const sortedByClicks = [...tools].sort((a, b) => (b.clickCount || 0) - (a.clickCount || 0)).slice(0, 10);
-    const sortedByDate = [...tools].sort((a, b) => {
-       const dateA = new Date(a.addedDate || 0).getTime();
-       const dateB = new Date(b.addedDate || 0).getTime();
-       return dateB - dateA;
-    }).slice(0, 10);
-
     return {
       filteredCategories: filteredCats,
       allCategories: categoriesList,
-      allTags: tagsList,
-      trendingTools: sortedByClicks,
-      recentTools: sortedByDate
+      allTags: tagsList
     };
   }, [tools, searchTerm, selectedCategory, showFavorites, activeTags, favorites]);
 
@@ -244,7 +235,7 @@ const ExternalTools: React.FC = () => {
           <p className="text-gray-600 dark:text-gray-400 mb-6">{error}</p>
           <button 
              onClick={() => window.location.reload()}
-             className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+             className="px-6 py-2 bg-zinc-950 text-amber-300 rounded-lg hover:bg-zinc-800 dark:bg-amber-400 dark:text-zinc-950 transition-colors"
           >
             Retry
           </button>
@@ -256,20 +247,20 @@ const ExternalTools: React.FC = () => {
   return (
     <>
       <SEO
-        title="Tools - Curated AI Tools | Collective AI Tools"
-        description="Discover the best AI tools and resources from around the web."
+        title="AI Tools Directory — Pricing Checked | Collective AI Tools"
+        description="Browse the open index of AI tools by category and pricing tier. Community curated, pricing checked, no pay-to-rank."
         url="https://collectiveai.tools/tools"
         type="website"
-        structuredData={listStructuredData('Tools', '/tools')}
+        structuredData={listStructuredData('AI Tools Directory', '/tools', tools.slice(0, 100).map(tool => ({ name: tool.name, path: tool._id ? `/tools/${tool._id}` : '/tools' })))}
       />
 
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-12 pb-20 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen pt-12 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           
           {/* Header */}
           <PageHeader 
              title="Tools Directory"
-             description="Discover and explore the most powerful AI tools and agents across the ecosystem."
+             description="Browse AI tools by category and pricing tier. Pricing is checked during community review; rank is never for sale."
              icon={Wrench}
           />
 
@@ -290,7 +281,7 @@ const ExternalTools: React.FC = () => {
 
           {isLoading ? (
              <div className="flex justify-center py-20">
-                <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+                <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
              </div>
           ) : (
             <>
@@ -308,10 +299,11 @@ const ExternalTools: React.FC = () => {
                         </span>
                       </div>
                       
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                        {category.tools.slice(0, expandedCategories.has(category.id) ? undefined : 8).map(tool => (
+                      <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e]">
+                        {category.tools.slice(0, expandedCategories.has(category.id) ? undefined : 8).map((tool, index) => (
                           <ToolCard
-                             key={tool.name}
+                             key={tool._id ?? tool.name}
+                             rank={index + 1}
                              tool={tool}
                              isFavorite={favorites.has(tool.name)}
                              onToggleFavorite={toggleFavorite}
@@ -349,40 +341,6 @@ const ExternalTools: React.FC = () => {
                 </div>
               )}
 
-              {/* Trending & Recent Sections (Only show when no active search/filters) */}
-              {!searchTerm && !selectedCategory && !showFavorites && activeTags.size === 0 && (
-                <div className="mt-24 pt-12 border-t border-gray-200 dark:border-gray-800 grid grid-cols-1 lg:grid-cols-2 gap-12">
-                   {/* Recent */}
-                   <div>
-                      <div className="flex items-center gap-2 mb-6">
-                        <div className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </div>
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white">Fresh Arrivals</h3>
-                      </div>
-                      <div className="space-y-3">
-                        {recentTools.slice(0, 5).map(tool => (
-                          <CompactToolCard key={tool.name} tool={tool} onTrackClick={trackClick} />
-                        ))}
-                      </div>
-                   </div>
-
-                   {/* Trending */}
-                   <div>
-                      <div className="flex items-center gap-2 mb-6">
-                        <div className="p-2 rounded-lg bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        </div>
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white">Popular Tools</h3>
-                      </div>
-                      <div className="space-y-3">
-                        {trendingTools.slice(0, 5).map((tool, index) => (
-                          <CompactToolCard key={tool.name} tool={tool} rank={index + 1} onTrackClick={trackClick} />
-                        ))}
-                      </div>
-                   </div>
-                </div>
-              )}
             </>
           )}
           
@@ -392,9 +350,9 @@ const ExternalTools: React.FC = () => {
       {/* Comparison Tray */}
       {comparingTools.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <div className="bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-800 shadow-2xl rounded-2xl p-4 flex items-center justify-between gap-4">
+          <div className="bg-white dark:bg-gray-800 border border-amber-400/60 shadow-2xl rounded-2xl p-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-4 flex-1 overflow-hidden">
-               <div className="hidden sm:flex items-center justify-center p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+               <div className="hidden sm:flex items-center justify-center p-2 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">
                   <Scale className="w-5 h-5" />
                </div>
                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
@@ -424,7 +382,7 @@ const ExternalTools: React.FC = () => {
                {comparingTools.length > 1 ? (
                  <Button 
                     onClick={startComparison}
-                    className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 shadow-lg shadow-blue-500/20"
+                    className="bg-zinc-950 hover:bg-zinc-800 text-amber-300 rounded-full px-6 dark:bg-amber-400 dark:text-zinc-950"
                  >
                     Compare Now <ArrowRight className="w-4 h-4 ml-2" />
                  </Button>

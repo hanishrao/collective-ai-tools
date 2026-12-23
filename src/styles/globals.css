@@ -109,14 +109,14 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 42 45% 97%;
+    --foreground: 36 24% 8%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 38 100% 50%;
+    --primary-foreground: 36 40% 8%;
     --secondary: 210 40% 96%;
     --secondary-foreground: 222.2 84% 4.9%;
     --muted: 210 40% 96%;
@@ -127,18 +127,18 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --ring: 38 100% 45%;
     --radius: 0.5rem;
   }
 
   body[data-theme="dark"] {
-    --background: 222.2 84% 4.9%;
+    --background: 36 18% 5%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 36 14% 8%;
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 36 14% 8%;
     --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
+    --primary: 38 100% 56%;
     --primary-foreground: 222.2 84% 4.9%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -150,7 +150,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 94.1%;
+    --ring: 38 100% 56%;
   }
 }
 
@@ -240,7 +240,7 @@
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(to right, hsl(var(--primary)), rgb(147 51 234));
+  background: hsl(var(--primary));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -750,11 +750,11 @@
   }
 }
 /* Readable public HTML before React starts, and when JavaScript is unavailable. */
-.public-ssr { max-width: 1152px; margin: 0 auto; padding: 24px; color: #111827; background: #f9fafb; min-height: 100vh; overflow-wrap: anywhere; }
+.public-ssr { max-width: 1152px; margin: 0 auto; padding: 24px; color: #17130a; background: #fbf8ef; min-height: 100vh; overflow-wrap: anywhere; }
 .public-ssr header, .public-ssr footer { padding: 16px 0; }
 .public-ssr header > a { font-size: 20px; font-weight: 700; }
 .public-ssr nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
-.public-ssr a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+.public-ssr a { color: #92400e; text-decoration: underline; text-underline-offset: 3px; }
 .public-ssr h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; margin: 24px 0; }
 .public-ssr h2 { font-size: 24px; font-weight: 600; margin: 24px 0 12px; }
 .public-ssr h3 { font-size: 18px; font-weight: 600; }
@@ -762,8 +762,8 @@
 .public-ssr pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 .public-ssr .public-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; list-style: none; padding: 0; }
 .public-ssr .public-cards li { border: 1px solid #d1d5db; padding: 20px; border-radius: 12px; }
-body[data-theme='dark'] .public-ssr { color: #f3f4f6; background: #111827; }
-body[data-theme='dark'] .public-ssr a { color: #93c5fd; }
+body[data-theme='dark'] .public-ssr { color: #f5efe2; background: #100e0a; }
+body[data-theme='dark'] .public-ssr a { color: #ffb020; }
 body[data-theme='dark'] .public-ssr .public-cards li { border-color: #374151; }
 
 .ml-figure {
@@ -1064,3 +1064,19 @@ body[data-theme='dark'] .ml-sheet {
   }
 }
 
+
+
+/* Phase 1: cat-led black/amber identity */
+:root { --cat-amber: #ffb020; --cat-ink: #17130a; }
+body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+::selection { background: var(--cat-amber); color: var(--cat-ink); }
+.pixel-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.pixel-shadow { box-shadow: 3px 3px 0 rgb(255 176 32 / .65); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

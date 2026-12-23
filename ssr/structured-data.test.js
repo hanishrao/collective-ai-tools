@@ -22,7 +22,7 @@ describe('structured data builders', () => {
     expect(org['@type']).toBe('Organization');
     expect(org.name).toBe('Collective AI Tools');
     expect(org.url).toBe('https://collectiveai.tools');
-    expect(org.logo).toBe('https://collectiveai.tools/logo.webp');
+    expect(org.logo).toBe('https://collectiveai.tools/mascot/head.webp');
     expect(org.sameAs).toContain(
       'https://github.com/hanishrao/collective-ai-tools'
     );
@@ -137,7 +137,7 @@ describe('structured data builders', () => {
   });
 
   describe('route-level builders shared by server and client', () => {
-    it('home is the WebSite entity only', () => {
+    it('home is WebSite (Organization is appended by the shell)', () => {
       expect(homeStructuredData()).toEqual([websiteJsonLd()]);
     });
 
@@ -145,24 +145,29 @@ describe('structured data builders', () => {
       const tool = { _id: 'a', name: 'T', description: 'd' };
       const [app, crumbs] = toolStructuredData(tool, '/tools/a');
       expect(app['@type']).toBe('SoftwareApplication');
-      expect(crumbs.itemListElement.map(i => i.name)).toEqual(['Tools', 'T']);
+      expect(crumbs.itemListElement.map(i => i.name)).toEqual(['Home', 'Tools', 'T']);
       const [mcp, mcpCrumbs] = mcpStructuredData(
         { id: 's', name: 'S', description: 'd' },
         '/mcp-catalog/s'
       );
       expect(mcp.url).toBe('https://collectiveai.tools/mcp-catalog/s');
       expect(mcpCrumbs.itemListElement.map(i => i.name)).toEqual([
+        'Home',
         'MCP Catalog',
         'S',
       ]);
     });
 
-    it('list pages get a single-item breadcrumb', () => {
-      const [crumbs] = listStructuredData('Tools', '/tools');
-      expect(crumbs.itemListElement).toHaveLength(1);
-      expect(crumbs.itemListElement[0].item).toBe(
-        'https://collectiveai.tools/tools'
+    it('list pages get CollectionPage ItemList plus breadcrumb', () => {
+      const [collection, crumbs] = listStructuredData('Tools', '/tools', [
+        { name: 'Example', path: '/tools/example' },
+      ]);
+      expect(collection['@type']).toBe('CollectionPage');
+      expect(collection.mainEntity['@type']).toBe('ItemList');
+      expect(collection.mainEntity.itemListElement[0].url).toBe(
+        'https://collectiveai.tools/tools/example'
       );
+      expect(crumbs.itemListElement.map(i => i.name)).toEqual(['Home', 'Tools']);
     });
   });
 });

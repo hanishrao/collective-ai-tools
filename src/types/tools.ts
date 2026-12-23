@@ -10,6 +10,8 @@ export interface Tool {
   lastClicked?: string;
   views?: number;
   isFavorite?: boolean;
+  pricing?: string;
+  logoUrl?: string;
 }
 
 export interface Category {
