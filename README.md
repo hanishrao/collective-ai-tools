@@ -505,6 +505,7 @@ Use these hashtags in search to filter out the tools
 - [Augment Code](https://augmentcode.com/) - Industry-leading context engine for developers. `#paid`
 - [AX Engine SGLang](https://github.com/defai-digital/ax-engine-sglang) - Apache-2.0 CUDA add-on to SGLang that optimizes DFlash2 speculative verification for supported recurrent models through accepted-prefix state replay and optional tree verification. `#opensource` `#free` `#llm`
 - [BeatAPI](https://beatapi.io/) - Provides REST and hosted MCP access to language models, image and video generation, web search, and social and SEO data. `#paid` `#api`
+- [Beiluo API](https://beiluoxi.xyz/) - A paid third-party multi-model API gateway with a model catalog, pricing information, and developer documentation. `#paid`
 - [Better Agent](https://github.com/ofekron/better-agent) - Local workspace for Claude, Codex, and Gemini coding-agent sessions with parallel forks and restart recovery. `#free`
 - [Blackbox AI](https://www.blackbox.ai/) - AI-powered code completion and generation that works in over 20 languages. `#freemium`
 - [BLACKBOX AI](https://www.blackbox.ai/) - Trusted code auto-completion for enterprises. `#freemium`
