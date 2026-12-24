@@ -11,6 +11,9 @@
     },
     "api/badge.mjs": {
       "maxDuration": 15
+    },
+    "api/mcp.mjs": {
+      "maxDuration": 15
     }
   },
   "rewrites": [
@@ -80,7 +83,7 @@
     },
     {
       "source": "/mcp",
-      "destination": "https://app.collectiveai.tools/api/mcp-server"
+      "destination": "/api/mcp"
     },
     {
       "source": "/badge",

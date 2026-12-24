@@ -119,7 +119,7 @@ export default function AgentsPage() {
           The index is built for agents too. Connect over MCP and your agent can search
           tools with pricing checked during community review, compare them, and find MCP
           servers, prompts, and skills — every result cites its listing page. Read-only,
-          no auth, no pay-to-rank.
+          no auth, no pay-to-rank. It runs as a stateless function over cached public APIs, so agent traffic does not load the directory backend.
         </p>
         <p className='mt-4 font-mono text-sm'>
           MCP endpoint:{' '}
