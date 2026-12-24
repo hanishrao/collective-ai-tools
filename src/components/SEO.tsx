@@ -7,6 +7,9 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { organizationJsonLd } from '../../ssr/structured-data.mjs';
+import { useLocale } from '../lib/i18n';
+// @ts-ignore shared plain-JS module
+import { alternateLinks, localeByCode, localizePath, pageMeta, parseLocalePath } from '../../ssr/i18n.mjs';
 
 interface SEOProps {
   title?: string;
@@ -266,6 +269,7 @@ function applySeoToDocument(seo: ResolvedSeo): void {
 
 const SEO: React.FC<SEOProps> = props => {
   const { pathname } = useLocation();
+  const { locale } = useLocale();
   useEffect(() => {
     upsertMeta('meta[name="robots"]', { name: 'robots', content: props.noindex ? 'noindex, follow' : 'index, follow' });
     return () => {
@@ -289,9 +293,33 @@ const SEO: React.FC<SEOProps> = props => {
     section,
     tags,
     aiFriendly,
-  } = resolveSeoProps({ ...props, url: props.url ?? `https://collectiveai.tools${pathname}` });
+  } = resolveSeoProps({
+    ...props,
+    // Localized static pages get localized title/description; listing
+    // titles/descriptions stay as contributed in phase 1.
+    ...(pageMeta(locale, pathname)
+      ? { title: pageMeta(locale, pathname)[0], description: pageMeta(locale, pathname)[1] }
+      : {}),
+    url: (() => {
+      const raw = props.url ?? `https://collectiveai.tools${pathname}`;
+      try {
+        const parsed = new URL(raw);
+        if (parsed.origin !== 'https://collectiveai.tools') return raw;
+        const base = parseLocalePath(parsed.pathname).path;
+        return `https://collectiveai.tools${localizePath(locale, base)}${parsed.search}`;
+      } catch { return raw; }
+    })(),
+  });
 
   useEffect(() => {
+    document.documentElement.lang = localeByCode(locale).htmlLang;
+    upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: localeByCode(locale).ogLocale });
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
+    for (const [hreflang, href] of alternateLinks('https://collectiveai.tools', pathname)) {
+      const link = document.createElement('link');
+      link.rel = 'alternate'; link.hreflang = hreflang; link.href = href;
+      document.head.appendChild(link);
+    }
     applySeoToDocument({
       title,
       description,
@@ -321,6 +349,8 @@ const SEO: React.FC<SEOProps> = props => {
     section,
     tags,
     aiFriendly,
+    locale,
+    pathname,
   ]);
 
   return null;

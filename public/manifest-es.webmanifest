@@ -1,0 +1,89 @@
+{
+  "name": "Collective AI Tools",
+  "short_name": "Collective AI",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#100e0a",
+  "background_color": "#100e0a",
+  "categories": [
+    "productivity",
+    "developer",
+    "utilities"
+  ],
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/cat-any-v2.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cat-maskable-v2.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon-v2.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "es",
+  "start_url": "/es/?source=pwa",
+  "description": "El índice abierto de herramientas de IA y servidores MCP. Precios verificados, sin pagar por posición.",
+  "shortcuts": [
+    {
+      "name": "Herramientas de IA",
+      "short_name": "Herramientas",
+      "url": "/es/tools",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Servidores MCP",
+      "short_name": "MCP",
+      "url": "/es/mcp-catalog",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Clasificación",
+      "short_name": "Clasificación",
+      "url": "/es/leaderboard",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Prompts",
+      "short_name": "Prompts",
+      "url": "/es/prompts",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

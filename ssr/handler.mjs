@@ -42,7 +42,7 @@ export function createPublicHandler({
         const location = search.size ? `${path}?${search}` : path;
         try {
           page.reactHtml = await renderApp(location, publicData);
-          page.snapshot = { path, data: publicData };
+          page.snapshot = { path: page.basePath ?? path, data: publicData };
         } catch {
           // React SSR failure must not 503 the page: serve the public HTML
           // content and let the client bundle take over.

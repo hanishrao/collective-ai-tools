@@ -5,16 +5,20 @@ import { DiscoverCard } from './DiscoverCard';
 import { adaptTool } from './sources';
 import type { DiscoverItem } from './types';
 import { fetchLeaderboard } from '@/lib/leaderboard';
+import { useLocale } from '@/lib/i18n';
+// @ts-ignore shared plain-JS module
+import { translateCategory } from '../../../ssr/i18n.mjs';
 
 interface Category { _id: string; name: string; slug: string }
 
 function SectionShell({ title, href, children }: { title: string; href: string; children: React.ReactNode }) {
+  const { t } = useLocale();
   return (
     <section aria-label={title} className="min-w-0">
       <div className="mb-3 flex items-end justify-between gap-3">
         <h2 className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">{title}</h2>
         <Link to={href} className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-amber-700 hover:text-amber-800 dark:text-amber-300">
-          See all <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+          {t('seeAll')} <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
         </Link>
       </div>
       <div className="overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-[#14120e]">{children}</div>
@@ -23,7 +27,8 @@ function SectionShell({ title, href, children }: { title: string; href: string; 
 }
 
 function Rows({ items }: { items: DiscoverItem[] }) {
-  if (!items.length) return <p className="px-4 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>;
+  const { t } = useLocale();
+  if (!items.length) return <p className="px-4 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">{t('loading')}</p>;
   return (
     <>
       {items.slice(0, 5).map((item, index) => (
@@ -35,6 +40,7 @@ function Rows({ items }: { items: DiscoverItem[] }) {
 
 /** Below-feed discovery sections, lazy-loaded when scrolled near. */
 export function DiscoverSections() {
+  const { locale, t } = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -97,7 +103,7 @@ export function DiscoverSections() {
   return (
     <div ref={rootRef} className="mt-14 space-y-12">
       <section aria-labelledby="browse-categories">
-        <h2 id="browse-categories" className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">Browse categories</h2>
+        <h2 id="browse-categories" className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">{t('browseCategories')}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {(categories.length ? categories : []).map((category) => (
             <Link
@@ -105,16 +111,16 @@ export function DiscoverSections() {
               to={`/tools?category=${encodeURIComponent(category.name)}`}
               className="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-sm font-semibold text-zinc-700 transition-colors hover:border-amber-500 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-200 dark:hover:border-amber-400 dark:hover:text-zinc-50"
             >
-              {category.name}
+              {translateCategory(locale, category.name)}
             </Link>
           ))}
-          {!categories.length && <p className="text-sm text-zinc-500 dark:text-zinc-400">Loading categories…</p>}
+          {!categories.length && <p className="text-sm text-zinc-500 dark:text-zinc-400">{t('loadingCategories')}</p>}
         </div>
       </section>
 
       <div className="grid gap-10 lg:grid-cols-2">
-        <SectionShell title="Leaderboard top 5" href="/leaderboard"><Rows items={leaders} /></SectionShell>
-        <SectionShell title="Free & open source" href="/tools?pricing=free"><Rows items={free} /></SectionShell>
+        <SectionShell title={t('leaderboardTop5')} href="/leaderboard"><Rows items={leaders} /></SectionShell>
+        <SectionShell title={t('freeOpen')} href="/tools?pricing=free"><Rows items={free} /></SectionShell>
       </div>
     </div>
   );

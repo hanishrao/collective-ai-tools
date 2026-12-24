@@ -5,16 +5,22 @@ import {
   aboutPageJsonLd,
   breadcrumbJsonLd,
 } from '../../ssr/structured-data.mjs';
+import { useLocale } from '../lib/i18n';
+// @ts-ignore shared plain-JS module
+import { ABOUT_I18N, pageMeta } from '../../ssr/i18n.mjs';
 
 const DESCRIPTION =
   'Collective AI Tools is an open-source, community-curated directory of AI tools, MCP servers, prompts, and agent skills.';
 
 export default function AboutPage() {
+  const { locale, t } = useLocale();
+  const localized = (ABOUT_I18N as Record<string, typeof ABOUT_I18N.es | undefined>)[locale];
+  const meta = pageMeta(locale, '/about');
   return (
     <>
       <SEO
-        title='About Collective AI Tools | Open-Source AI Tools Directory'
-        description={DESCRIPTION}
+        title={meta?.[0] ?? 'About Collective AI Tools | Open-Source AI Tools Directory'}
+        description={meta?.[1] ?? DESCRIPTION}
         url={`${SITE}/about`}
         structuredData={[
           aboutPageJsonLd(),
@@ -38,17 +44,17 @@ export default function AboutPage() {
           <div className='min-w-0'>
             <p className='pixel-label mb-3 inline-flex items-center gap-2 rounded-[3px] bg-zinc-950 px-2.5 py-1 text-[11px] font-black text-amber-300 dark:bg-amber-400 dark:text-zinc-950'>
               <span aria-hidden='true' className='h-1.5 w-1.5 bg-amber-400 dark:bg-zinc-950' />
-              Collective index
+              {t('collectiveIndex')}
             </p>
-            <h1 className='text-4xl font-black tracking-tight sm:text-5xl'>{ABOUT.title}</h1>
+            <h1 className='text-4xl font-black tracking-tight sm:text-5xl'>{localized?.title ?? ABOUT.title}</h1>
           </div>
         </div>
         <p className='mt-5 text-lg leading-relaxed text-zinc-600 dark:text-zinc-300'>
-          {ABOUT.lead}
+          {localized?.lead ?? ABOUT.lead}
         </p>
 
         <h2 className='mt-12 text-2xl font-black tracking-tight'>
-          {ABOUT.featuresHeading}
+          {localized?.featuresHeading ?? ABOUT.featuresHeading}
         </h2>
         <ul className='mt-4 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]'>
           {PAGES.map(item => (
@@ -57,29 +63,29 @@ export default function AboutPage() {
               className='border-b border-black/8 px-4 py-3.5 leading-relaxed text-zinc-600 last:border-b-0 hover:bg-amber-50/70 sm:px-5 dark:border-white/8 dark:text-zinc-300 dark:hover:bg-amber-400/5'
             >
               <Link to={item.path} className='font-bold text-amber-700 underline underline-offset-4 hover:text-amber-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-300 dark:hover:text-amber-200'>
-                {item.name}
+                {(localized?.pages as Record<string, string[] | undefined> | undefined)?.[item.path]?.[0] ?? item.name}
               </Link>
-              : {item.description}
+              : {(localized?.pages as Record<string, string[] | undefined> | undefined)?.[item.path]?.[1] ?? item.description}
             </li>
           ))}
         </ul>
 
         <h2 className='mt-12 text-2xl font-black tracking-tight'>
-          {ABOUT.openSourceHeading}
+          {localized?.openSourceHeading ?? ABOUT.openSourceHeading}
         </h2>
         <ul className='mt-4 list-disc space-y-2 pl-6 leading-relaxed text-zinc-600 marker:text-amber-500 dark:text-zinc-300'>
-          {ABOUT.openSource.map(line => (
+          {(localized?.openSource ?? ABOUT.openSource).map((line: string) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
 
         <p className='mt-10 leading-relaxed text-zinc-600 dark:text-zinc-300'>
           <Link to='/faq' className='font-bold text-amber-700 underline underline-offset-4 hover:text-amber-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-300 dark:hover:text-amber-200'>
-            Read the FAQ
+            {t('readFaq')}
           </Link>{' '}
-          or{' '}
+          {t('or')}{' '}
           <a href={GITHUB_URL} rel='noopener noreferrer' className='font-bold text-amber-700 underline underline-offset-4 hover:text-amber-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-300 dark:hover:text-amber-200'>
-            view the source on GitHub
+            {t('viewSource')}
           </a>
           .
         </p>

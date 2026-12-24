@@ -1,0 +1,89 @@
+{
+  "name": "Collective AI Tools",
+  "short_name": "Collective AI",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#100e0a",
+  "background_color": "#100e0a",
+  "categories": [
+    "productivity",
+    "developer",
+    "utilities"
+  ],
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/cat-any-v2.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cat-maskable-v2.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon-v2.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "hi",
+  "start_url": "/hi/?source=pwa",
+  "description": "AI टूल्स और MCP सर्वरों का खुला सूचकांक। प्राइसिंग जांची गई, रैंक के लिए भुगतान नहीं।",
+  "shortcuts": [
+    {
+      "name": "AI टूल्स",
+      "short_name": "टूल्स",
+      "url": "/hi/tools",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "MCP सर्वर",
+      "short_name": "MCP",
+      "url": "/hi/mcp-catalog",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "लीडरबोर्ड",
+      "short_name": "लीडरबोर्ड",
+      "url": "/hi/leaderboard",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "प्रॉम्प्ट्स",
+      "short_name": "प्रॉम्प्ट्स",
+      "url": "/hi/prompts",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

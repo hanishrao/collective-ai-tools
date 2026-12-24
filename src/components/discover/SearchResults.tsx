@@ -6,6 +6,7 @@ import { useDiscoverSearch } from './useDiscoverSearch';
 import { TYPE_ACCENT } from './theme';
 import type { DiscoverGroup } from './types';
 import { useAllFavorites } from '@/hooks/useFavorites';
+import { useLocale } from '@/lib/i18n';
 
 function GroupBody({ group }: { group: DiscoverGroup }) {
   if (group.status === 'loading') {
@@ -41,6 +42,7 @@ function GroupBody({ group }: { group: DiscoverGroup }) {
 }
 
 export function SearchResults({ query, showFavorites }: { query: string; showFavorites?: boolean }) {
+  const { t } = useLocale();
   const { groups } = useDiscoverSearch(query);
   const { isFavoriteAny } = useAllFavorites();
   const visible = groups.filter((g) => g.status !== 'idle');
@@ -64,7 +66,7 @@ export function SearchResults({ query, showFavorites }: { query: string; showFav
               <div className="flex items-center gap-3">
                 <span className={cn('h-2 w-2 rounded-full', accent.dot)} />
                 <h2 id={`discover-${group.type}`} className="text-lg font-black text-zinc-950 dark:text-zinc-50">
-                  {filteredGroup.label}
+                  {t(`type${group.type[0].toUpperCase()}${group.type.slice(1)}`)}
                   {filteredGroup.status === 'success' && (
                     <span className={cn('ml-2 text-sm font-semibold', accent.text)}>{filteredGroup.items.length}</span>
                   )}
@@ -74,7 +76,7 @@ export function SearchResults({ query, showFavorites }: { query: string; showFav
                 to={group.seeAllHref}
                 className={cn('group inline-flex items-center gap-1 text-sm font-medium', accent.text)}
               >
-                See all
+                {t('seeAll')}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>

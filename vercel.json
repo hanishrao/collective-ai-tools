@@ -22,6 +22,62 @@
       "destination": "/api/render-public?pagePath=/"
     },
     {
+      "source": "/:lang(es|hi|zh|ja)",
+      "destination": "/api/render-public?pagePath=/:lang"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/tools",
+      "destination": "/api/render-public?pagePath=/:lang/tools"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/tools/:id",
+      "destination": "/api/render-public?pagePath=/:lang/tools/:id"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/mcp-catalog",
+      "destination": "/api/render-public?pagePath=/:lang/mcp-catalog"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/mcp-catalog/:id",
+      "destination": "/api/render-public?pagePath=/:lang/mcp-catalog/:id"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/prompts",
+      "destination": "/api/render-public?pagePath=/:lang/prompts"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/skills",
+      "destination": "/api/render-public?pagePath=/:lang/skills"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/trending",
+      "destination": "/api/render-public?pagePath=/:lang/trending"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/leaderboard",
+      "destination": "/api/render-public?pagePath=/:lang/leaderboard"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/prompt-studio",
+      "destination": "/api/render-public?pagePath=/:lang/prompt-studio"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/about",
+      "destination": "/api/render-public?pagePath=/:lang/about"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/faq",
+      "destination": "/api/render-public?pagePath=/:lang/faq"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/agents",
+      "destination": "/api/render-public?pagePath=/:lang/agents"
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/badge",
+      "destination": "/api/render-public?pagePath=/:lang/badge"
+    },
+    {
       "source": "/tools",
       "destination": "/api/render-public?pagePath=/tools"
     },

@@ -5,6 +5,9 @@ import { cn } from '@/lib/utils';
 import { toolPath } from '@/lib/toolDetails';
 import { usePublicData } from '@/context/PublicDataContext';
 import { fetchLeaderboard, LEADERBOARD_ENDPOINT, type RankedTool } from '@/lib/leaderboard';
+import { useLocale } from '@/lib/i18n';
+// @ts-ignore shared plain-JS module
+import { translateCategory } from '../../../ssr/i18n.mjs';
 
 type Result = { state: 'loading' } | { state: 'error' } | { state: 'ready'; tools: RankedTool[] };
 type Look = 'center' | 'left' | 'right';
@@ -27,6 +30,7 @@ function reducedMotion() {
  * below it. Nothing is held, nothing overlays the cat.
  */
 export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
+  const { locale, t } = useLocale();
   const initial = usePublicData<{ data: RankedTool[] }>(LEADERBOARD_ENDPOINT);
   const [result, setResult] = useState<Result>(initial ? { state: 'ready', tools: initial.data } : { state: 'loading' });
   const [blinking, setBlinking] = useState(false);
@@ -111,16 +115,16 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
         <div className="ml-card-head">
           <h2 id={inSheet ? undefined : 'mascot-leaderboard-title'} className="ml-card-title">
             <Trophy aria-hidden="true" className="h-4 w-4 text-amber-500" />
-            Top voted tools
+            {t('topVoted')}
           </h2>
         </div>
         {result.state === 'loading' && (
-          <div className="ml-shimmer" role="status" aria-label="Loading top tools">
-            <p className="ml-empty">Loading top tools…</p>
+          <div className="ml-shimmer" role="status" aria-label={t('loadingTopTools')}>
+            <p className="ml-empty">{t('loadingTopTools')}</p>
           </div>
         )}
         {result.state !== 'loading' && top.length === 0 && (
-          <p className="ml-empty">Leaderboard is napping, check back soon.</p>
+          <p className="ml-empty">{t('leaderboardNapping')}</p>
         )}
         {top.length > 0 && (
           <>
@@ -130,13 +134,13 @@ export function MascotLeaderboard({ inSheet = false }: { inSheet?: boolean }) {
                 <Link to={toolPath(tool._id)} className={cn('ml-link', index === 0 && 'is-first')}>
                   <span aria-hidden="true" className="ml-rank">{index + 1}</span>
                   <span className="ml-name">{tool.name}</span>
-                  {tool.categories?.[0]?.name && <span className="ml-tag">{tool.categories[0].name}</span>}
+                  {tool.categories?.[0]?.name && <span className="ml-tag">{translateCategory(locale, tool.categories[0].name)}</span>}
                 </Link>
               </li>
             ))}
           </ol>
           <Link to="/leaderboard" className="ml-card-more">
-            See full leaderboard <span aria-hidden="true">→</span>
+            {t('seeFullLeaderboard')} <span aria-hidden="true">→</span>
           </Link>
           </>
         )}
