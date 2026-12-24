@@ -11,6 +11,7 @@ export const SITEMAP_STATIC_PATHS = [
   '/prompt-studio',
   '/about',
   '/faq',
+  '/agents',
   '/submit',
 ];
 

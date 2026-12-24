@@ -48,6 +48,7 @@ const CommunityPromptsPage = lazy(() => import('./components/CommunityPromptsPag
 const SkillsMarketplace = lazy(() => import('./components/SkillsMarketplace'));
 const AboutPage = lazy(() => import('./components/AboutPage'));
 const FaqPage = lazy(() => import('./components/FaqPage'));
+const AgentsPage = lazy(() => import('./components/AgentsPage'));
 const BadgePage = lazy(() => import('./components/badge/BadgePage'));
 
 
@@ -166,6 +167,7 @@ function App() {
             <Route path="submit" element={<SubmitTool />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="faq" element={<FaqPage />} />
+            <Route path="agents" element={<AgentsPage />} />
             <Route path="badge" element={<BadgePage />} />
             
             {/* Admin Routes */}

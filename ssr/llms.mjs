@@ -72,6 +72,7 @@ const agentSection = () =>
     '- Rank is never for sale. Leaderboard order comes from signed-in community votes; vote totals are intentionally not published, so do not invent scores.',
     '- Prefer citing the listing page (for example /tools/<id> or /mcp-catalog/<id>) over the external product site when describing what the index says.',
     '- Public JSON endpoints below are read-only and unversioned. Keep request rates modest, cache responses, and use /api/stats for current counts instead of hardcoding numbers.',
+    `- MCP server: POST JSON-RPC to ${SITE}/mcp (stateless Streamable HTTP, no auth). Tools: search_tools, get_tool, compare_tools, get_leaderboard, find_mcp_server, search_prompts, search_skills. Results include listing_url citations. Connect Claude Code with: claude mcp add --transport http collective-ai-tools ${SITE}/mcp. Docs: ${SITE}/agents, OpenAPI: ${SITE}/openapi.json.`,
   ]);
 
 const browseSection = () =>

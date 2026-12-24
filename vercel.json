@@ -11,6 +11,9 @@
     },
     "api/badge.mjs": {
       "maxDuration": 15
+    },
+    "api/mcp.mjs": {
+      "maxDuration": 15
     }
   },
   "rewrites": [
@@ -63,12 +66,24 @@
       "destination": "/api/render-public?pagePath=/faq"
     },
     {
+      "source": "/agents",
+      "destination": "/api/render-public?pagePath=/agents"
+    },
+    {
       "source": "/llms.txt",
       "destination": "/api/render-text?kind=llms"
     },
     {
       "source": "/llms-full.txt",
       "destination": "/api/render-text?kind=llms-full"
+    },
+    {
+      "source": "/api/docs",
+      "destination": "/api/render-public?pagePath=/agents"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
     },
     {
       "source": "/badge",
