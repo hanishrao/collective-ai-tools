@@ -56,7 +56,9 @@ const Footer: React.FC = () => {
             <li><a className={link} href="https://github.com/hanishrao/collective-ai-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a className={link} href="https://t.me/collectiveaitools" target="_blank" rel="noopener noreferrer">Telegram</a></li>
             <li><a className={link} href="https://ck.collectiveai.tools/" target="_blank" rel="noopener noreferrer">ContextKit</a></li>
+            <li><Link className={link} to="/agents">For agents (MCP)</Link></li>
             <li><a className={link} href="/llms.txt">llms.txt for agents</a></li>
+            <li><a className={link} href="/openapi.json">OpenAPI spec</a></li>
             <li><a className={link} href="https://github.com/hanishrao/collective-ai-tools/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
           </ul>
         </nav>

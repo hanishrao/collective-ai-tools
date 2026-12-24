@@ -50,6 +50,12 @@ export const PAGES = [
       'AI tools ranked by signed-in community votes. No pay-to-rank and vote totals are intentionally hidden.',
   },
   {
+    path: '/agents',
+    name: 'For Agents (MCP Server & API)',
+    description:
+      'Connect Claude, Cursor, or Codex to the index over MCP at collectiveai.tools/mcp: search tools with checked pricing, compare tools, find MCP servers, prompts, and skills. Read-only, no auth, cite the listing.',
+  },
+  {
     path: '/prompt-studio',
     name: 'Prompt Studio',
     description: 'Interactive editor for exploring prompt patterns.',

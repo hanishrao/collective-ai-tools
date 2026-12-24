@@ -19,6 +19,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -47,6 +50,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -75,6 +81,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -103,6 +112,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -131,6 +143,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -159,6 +174,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -187,6 +205,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -215,6 +236,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$
@@ -243,6 +267,9 @@ Allow: /api/stats$
 Allow: /api/reviews/
 Allow: /api/badge/
 Allow: /llms.txt$
+Allow: /agents$
+Allow: /mcp$
+Allow: /openapi.json$
 Allow: /llms-full.txt$
 Allow: /ai-data.json$
 Allow: /ai-manifest.json$

@@ -36,6 +36,7 @@ export const PUBLIC_PATHS = [
   '/prompt-studio',
   '/about',
   '/faq',
+  '/agents',
   '/badge',
 ];
 const escape = value =>
@@ -137,6 +138,33 @@ function faqPage() {
   );
 }
 
+
+function agentsPage() {
+  return page(
+    '/agents',
+    'For Agents — Collective MCP Server & API | Collective AI Tools',
+    'Connect Claude, Cursor, or Codex to the Collective AI Tools index over MCP: search tools with checked pricing, compare tools, find MCP servers, prompts, and skills. Read-only, no auth, cite the listing.',
+    '<h1>For agents</h1>' +
+      '<p>The index is built for agents too. Connect over MCP and your agent can search tools with pricing checked during community review, compare them, and find MCP servers, prompts, and skills — every result cites its listing page. Read-only, no auth, no pay-to-rank.</p>' +
+      `<p>MCP endpoint: <code>${SITE}/mcp</code> (stateless Streamable HTTP, JSON-RPC 2.0).</p>` +
+      heading('Connect', '<ul>' +
+        '<li>Claude Code: <code>claude mcp add --transport http collective-ai-tools ' + SITE + '/mcp</code></li>' +
+        '<li>Cursor / Claude Desktop: add {"mcpServers":{"collective-ai-tools":{"type":"http","url":"' + SITE + '/mcp"}}} to .cursor/mcp.json or claude_desktop_config.json.</li>' +
+        '<li>Codex: add [mcp_servers.collective-ai-tools] with url = "' + SITE + '/mcp" to ~/.codex/config.toml.</li></ul>') +
+      heading('Tools your agent gets', '<ul>' +
+        '<li><code>search_tools</code> — search AI tools by query, category, and pricing tier.</li>' +
+        '<li><code>get_tool</code> — full listing for one tool, with pricing tier and checked date when recorded.</li>' +
+        '<li><code>compare_tools</code> — side-by-side comparison of 2–5 tools.</li>' +
+        '<li><code>get_leaderboard</code> — community-voted top tools; vote totals intentionally unpublished.</li>' +
+        '<li><code>find_mcp_server</code> — find MCP servers by query, category, or language.</li>' +
+        '<li><code>search_prompts</code> — search the prompts library with deep links.</li>' +
+        '<li><code>search_skills</code> — search agent skills with install commands.</li></ul>') +
+      heading('Citation rules', '<ul><li>Cite the listing_url returned in each result.</li><li>Pricing can change — tell users to confirm current plans.</li><li>Never invent scores, votes, or ratings.</li></ul>') +
+      `<p><a href="/openapi.json">OpenAPI spec</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-data.json">ai-data.json</a></p>`,
+    [breadcrumbJsonLd([{ name: 'For Agents', path: '/agents' }])]
+  );
+}
+
 export function isPublicPath(path) {
   return (
     typeof path === 'string' &&
@@ -213,6 +241,7 @@ export async function loadPublicPage(path, getJson, query = {}) {
     }
     if (path === '/about') return aboutPage();
     if (path === '/faq') return faqPage();
+    if (path === '/agents') return agentsPage();
     if (path === '/badge')
       return page(
         '/badge',

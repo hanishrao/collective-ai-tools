@@ -80,6 +80,7 @@ public/*
 !public/favicon.svg
 !public/favicon-v2.svg
 !public/offline.html
+!public/openapi.json
 !public/icons/
 public/icons/*
 !public/icons/cat-any.svg

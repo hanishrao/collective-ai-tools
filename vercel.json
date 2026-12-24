@@ -63,12 +63,24 @@
       "destination": "/api/render-public?pagePath=/faq"
     },
     {
+      "source": "/agents",
+      "destination": "/api/render-public?pagePath=/agents"
+    },
+    {
       "source": "/llms.txt",
       "destination": "/api/render-text?kind=llms"
     },
     {
       "source": "/llms-full.txt",
       "destination": "/api/render-text?kind=llms-full"
+    },
+    {
+      "source": "/api/docs",
+      "destination": "/api/render-public?pagePath=/agents"
+    },
+    {
+      "source": "/mcp",
+      "destination": "https://app.collectiveai.tools/api/mcp-server"
     },
     {
       "source": "/badge",
