@@ -4,12 +4,15 @@
  * Collective AI Tools (https://collectiveai.tools)
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SEO from './SEO';
 import { SITE } from '../../ssr/site-content.mjs';
 import { breadcrumbJsonLd } from '../../ssr/structured-data.mjs';
 
 export const MCP_ENDPOINT = `${SITE}/mcp`;
+export const MCP_REGISTRY_NAME = 'io.github.hanishrao/collective-ai-tools';
+export const GLAMA_CONNECTOR_URL = `https://glama.ai/mcp/connectors/${MCP_REGISTRY_NAME}`;
+export const GLAMA_BADGE_URL = `${GLAMA_CONNECTOR_URL}/badges/score.svg`;
 
 const SNIPPETS = [
   {
@@ -91,6 +94,13 @@ function CopyBlock({ title, note, code }: { title: string; note: string; code: s
 }
 
 export default function AgentsPage() {
+  const [glamaBadgeVisible, setGlamaBadgeVisible] = useState(true);
+  const glamaBadgeRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const badge = glamaBadgeRef.current;
+    // The badge can 404 before hydration attaches onError; catch that case too.
+    if (badge?.complete && badge.naturalWidth === 0) setGlamaBadgeVisible(false);
+  }, []);
   return (
     <>
       <SEO
@@ -127,6 +137,29 @@ export default function AgentsPage() {
             {MCP_ENDPOINT}
           </code>
         </p>
+        <div className='mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-black/10 bg-white px-4 py-3.5 shadow-[4px_4px_0_rgb(23_19_10/0.08)] sm:px-5 dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]'>
+          <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-300'>
+            Listed in the official MCP Registry as{' '}
+            <code className='font-mono font-bold text-amber-700 dark:text-amber-300'>{MCP_REGISTRY_NAME}</code>
+          </p>
+          <a
+            className='inline-flex items-center gap-3 font-bold text-amber-700 underline underline-offset-4 dark:text-amber-300'
+            href={GLAMA_CONNECTOR_URL}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            {glamaBadgeVisible && (
+              <img
+                ref={glamaBadgeRef}
+                src={GLAMA_BADGE_URL}
+                alt=''
+                onError={() => setGlamaBadgeVisible(false)}
+                className='h-6 w-auto'
+              />
+            )}
+            <span>View on Glama</span>
+          </a>
+        </div>
 
         <h2 className='mt-12 text-2xl font-black tracking-tight'>Connect</h2>
         <div className='mt-4 space-y-4'>
