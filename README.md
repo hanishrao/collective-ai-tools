@@ -1419,6 +1419,7 @@ Use these hashtags in search to filter out the tools
 - [Scigantic MCP](https://github.com/Scigantic/scigantic-mcp) - MCP server that lets AI assistants search 8,000+ public scientific datasets and read each one's file formats, columns, sample rows and loading code. Hosted at `https://api.scigantic.com/mcp` with no key. `#free` `#mcp` `#opensource`
 - [Semantic Scholar](https://www.semanticscholar.org/) - AI-powered academic search engine with paper recommendations. `#free`
 - [Suppr](https://suppr.wilddata.cn/) - AI literature search, document translation, and deep-research workspace for researchers, with PubMed/OpenAlex search and Zotero plugin workflow. `#freemium`
+- [Tenderline.uk](https://tenderline.uk/ai-assistant) - Hosted read-only MCP server (`https://mcp.tenderline.uk/mcp`, Streamable HTTP, OAuth 2.1) for UK public procurement intelligence: search Find a Tender and Contracts Finder notices, profile buyers and winning suppliers, look up CPV codes, and review lot-level competition (Open: 25 req/day; Pro: 3,000 req/day). `#mcp` `#freemium` `#research`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
