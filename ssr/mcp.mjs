@@ -5,7 +5,7 @@
  * the existing public read-only JSON APIs through a warm-instance cache
  * (5 min TTL, stale-if-error, in-flight coalescing), with strict result
  * caps, so repeated agent calls mostly never reach the backend at all.
- * Public endpoint: https://collectiveai.tools/mcp (rewrite to /api/mcp).
+ * Public endpoint: https://collectiveai.tools/mcp (rewrite to /api/mcp-server; /api/mcp stays the backend MCP-list proxy).
  */
 import { createApiClient } from './api-client.mjs';
 
