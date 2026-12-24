@@ -6,6 +6,9 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { LanguagePicker, useLocale } from '../lib/i18n';
+// @ts-ignore shared plain-JS module
+import { translateCategory } from '../../ssr/i18n.mjs';
 
 const CATEGORIES = [
   'Developer Tools', 'Image Generator', 'Image Editing', 'Video', 'Writing', 'Marketing',
@@ -13,6 +16,7 @@ const CATEGORIES = [
 ];
 
 const Footer: React.FC = () => {
+  const { locale, t } = useLocale();
   const currentYear = new Date().getFullYear();
   const heading = 'pixel-label text-[11px] font-black text-amber-300';
   const link = 'text-sm text-zinc-300 transition-colors hover:text-amber-300';
@@ -28,47 +32,47 @@ const Footer: React.FC = () => {
             <span className="text-lg font-black tracking-tight">Collective AI Tools</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
-            The open index of AI tools and MCP servers. Pricing tags are checked during community review, and rank is never for sale.
+            {t('footerTagline')}
           </p>
-          <p className="mt-4 font-mono text-xs text-zinc-500">Open source · MIT · Community curated</p>
+          <p className="mt-4 font-mono text-xs text-zinc-500">{t('footerMeta')}</p>
         </div>
 
-        <nav aria-label="Directory">
-          <h2 className={heading}>Directory</h2>
+        <nav aria-label={t('directory')}>
+          <h2 className={heading}>{t('directory')}</h2>
           <ul className="mt-4 space-y-2.5">
-            <li><Link className={link} to="/tools">AI Tools</Link></li>
-            <li><Link className={link} to="/mcp-catalog">MCP Servers</Link></li>
-            <li><Link className={link} to="/leaderboard">Leaderboard</Link></li>
-            <li><Link className={link} to="/skills">Agent Skills</Link></li>
-            <li><Link className={link} to="/prompts">Prompts Library</Link></li>
-            <li><Link className={link} to="/trending">Trending</Link></li>
-            <li><Link className={link} to="/prompt-studio">Prompt Studio</Link></li>
+            <li><Link className={link} to="/tools">{t('aiTools')}</Link></li>
+            <li><Link className={link} to="/mcp-catalog">{t('mcpServers')}</Link></li>
+            <li><Link className={link} to="/leaderboard">{t('leaderboard')}</Link></li>
+            <li><Link className={link} to="/skills">{t('agentSkills')}</Link></li>
+            <li><Link className={link} to="/prompts">{t('promptsLibrary')}</Link></li>
+            <li><Link className={link} to="/trending">{t('trending')}</Link></li>
+            <li><Link className={link} to="/prompt-studio">{t('promptStudio')}</Link></li>
           </ul>
         </nav>
 
-        <nav aria-label="Project">
-          <h2 className={heading}>Project</h2>
+        <nav aria-label={t('project')}>
+          <h2 className={heading}>{t('project')}</h2>
           <ul className="mt-4 space-y-2.5">
-            <li><Link className={link} to="/about">About</Link></li>
-            <li><Link className={link} to="/faq">FAQ</Link></li>
-            <li><Link className={link} to="/submit">Submit a tool</Link></li>
-            <li><Link className={link} to="/badge">Get your badge</Link></li>
+            <li><Link className={link} to="/about">{t('about')}</Link></li>
+            <li><Link className={link} to="/faq">{t('faq')}</Link></li>
+            <li><Link className={link} to="/submit">{t('submitATool')}</Link></li>
+            <li><Link className={link} to="/badge">{t('getBadge')}</Link></li>
             <li><a className={link} href="https://github.com/hanishrao/collective-ai-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a className={link} href="https://t.me/collectiveaitools" target="_blank" rel="noopener noreferrer">Telegram</a></li>
             <li><a className={link} href="https://ck.collectiveai.tools/" target="_blank" rel="noopener noreferrer">ContextKit</a></li>
-            <li><Link className={link} to="/agents">For agents (MCP)</Link></li>
+            <li><Link className={link} to="/agents">{t('forAgents')}</Link></li>
             <li><a className={link} href="/llms.txt">llms.txt for agents</a></li>
             <li><a className={link} href="/openapi.json">OpenAPI spec</a></li>
             <li><a className={link} href="https://github.com/hanishrao/collective-ai-tools/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
           </ul>
         </nav>
 
-        <nav aria-label="Tool categories">
-          <h2 className={heading}>Categories</h2>
+        <nav aria-label={t('categories')}>
+          <h2 className={heading}>{t('categories')}</h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
             {CATEGORIES.map((category) => (
               <li key={category}>
-                <Link className={link} to={`/tools?category=${encodeURIComponent(category)}`}>{category}</Link>
+                <Link className={link} to={`/tools?category=${encodeURIComponent(category)}`}>{translateCategory(locale, category)}</Link>
               </li>
             ))}
           </ul>
@@ -76,8 +80,9 @@ const Footer: React.FC = () => {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-zinc-500 sm:px-6 lg:px-8">
-          <p>© {currentYear} Collective AI Tools. Built in the open by the community.</p>
-          <p className="font-mono">Pricing verified · No pay-to-rank</p>
+          <p>© {currentYear} Collective AI Tools. {t('builtOpen')}</p>
+          <LanguagePicker />
+          <p className="font-mono">{t('pricingVerified')}</p>
         </div>
       </div>
     </footer>

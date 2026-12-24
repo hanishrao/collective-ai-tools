@@ -23,6 +23,10 @@ import {
   toolStructuredData,
   breadcrumbJsonLd,
 } from './structured-data.mjs';
+import {
+  ABOUT_I18N, FAQ_I18N, LOCALES, alternateLinks, localeByCode, localizePath,
+  pageMeta, parseLocalePath, t, translateCategory,
+} from './i18n.mjs';
 
 export { SITE, clean };
 export const PUBLIC_PATHS = [
@@ -166,11 +170,12 @@ function agentsPage() {
 }
 
 export function isPublicPath(path) {
+  if (typeof path !== 'string') return false;
+  const { path: base } = parseLocalePath(path);
   return (
-    typeof path === 'string' &&
-    (PUBLIC_PATHS.includes(path) ||
-      /^\/tools\/[a-fA-F0-9]{24}$/.test(path) ||
-      /^\/mcp-catalog\/[a-zA-Z0-9][a-zA-Z0-9._~-]*$/.test(path))
+    PUBLIC_PATHS.includes(base) ||
+    /^\/tools\/[a-fA-F0-9]{24}$/.test(base) ||
+    /^\/mcp-catalog\/[a-zA-Z0-9][a-zA-Z0-9._~-]*$/.test(base)
   );
 }
 
@@ -188,7 +193,74 @@ function failure(path, status) {
   };
 }
 
-export async function loadPublicPage(path, getJson, query = {}) {
+const LOCALIZABLE = /^\/(tools|mcp-catalog|prompts|skills|trending|leaderboard|prompt-studio|about|faq|agents|badge|submit)(\/|\?|$)/;
+function localizeContent(content, locale) {
+  if (locale === 'en' || typeof content !== 'string') return content;
+  return content.replace(/href="\/(tools|mcp-catalog|prompts|skills|trending|leaderboard|prompt-studio|about|faq|agents|badge|submit)([^"]*)"/g,
+    (_, route, rest) => `href="${localizePath(locale, `/${route}${rest}`)}"`)
+    .replace(/href="\/"/g, `href="${localizePath(locale, '/')}"`);
+}
+function localizeStructured(value, locale) {
+  if (locale === 'en') return value;
+  if (typeof value === 'string') {
+    if (value.startsWith(`${SITE}/`)) {
+      const rest = value.slice(SITE.length);
+      return LOCALIZABLE.test(rest) || rest === '/' ? SITE + localizePath(locale, rest) : value;
+    }
+    return LOCALIZABLE.test(value) ? localizePath(locale, value) : value;
+  }
+  if (Array.isArray(value)) return value.map(v => localizeStructured(v, locale));
+  if (value && typeof value === 'object')
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localizeStructured(v, locale)]));
+  return value;
+}
+function localizePage(result, locale, basePath) {
+  const out = { ...result, locale, basePath, path: localizePath(locale, result.path) };
+  if (locale === 'en') return out;
+  const meta = pageMeta(locale, basePath);
+  if (basePath === '/') { out.title = t(locale, 'homeTitle'); out.description = t(locale, 'homeDesc'); }
+  else if (meta) { out.title = meta[0]; out.description = meta[1]; }
+  out.content = localizeContent(out.content, locale);
+  if (basePath === '/about' && ABOUT_I18N[locale]) {
+    const a = ABOUT_I18N[locale];
+    out.content = `<h1>${escape(a.title)}</h1><p>${escape(a.lead)}</p>` +
+      heading(a.featuresHeading, `<ul>${PAGES.map(item => `<li><a href="${localizePath(locale, item.path)}">${escape(a.pages[item.path]?.[0] ?? item.name)}</a>: ${escape(a.pages[item.path]?.[1] ?? item.description)}</li>`).join('')}</ul>`) +
+      list(a.openSourceHeading, a.openSource) +
+      `<p><a href="${localizePath(locale, '/faq')}">${escape(t(locale, 'readFaq'))}</a> ${escape(t(locale, 'or'))} <a href="${GITHUB_URL}" rel="noopener noreferrer">${escape(t(locale, 'viewSource'))}</a>.</p>`;
+  }
+  if (basePath === '/faq' && FAQ_I18N[locale]) {
+    const faq = FAQ_I18N[locale];
+    out.content = `<h1>${escape(faq.title)}</h1>` + faq.items.map(([q, a]) => heading(q, `<p>${escape(a)}</p>`)).join('');
+    out.structuredData = [{
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    }, breadcrumbJsonLd([{ name: t(locale, 'faq'), path: localizePath(locale, '/faq') }])];
+    return out;
+  }
+  if (basePath === '/') {
+    out.content = out.content
+      .replace('<h1>Find AI tools actually worth using</h1>', `<h1>${escape(t(locale, 'heroTitleA'))} ${escape(t(locale, 'heroTitleB'))} ${escape(t(locale, 'heroTitleC'))}</h1>`)
+      .replace('Collective AI Tools is the open index of AI tools and MCP servers. Pricing tags are checked during community review, and rank is never for sale.', escape(t(locale, 'footerTagline')))
+      .replace('<h2>What pricing checked means</h2>', `<h2>${escape(t(locale, 'pricingQ'))}</h2>`)
+      .replace('<h2>Tools</h2>', `<h2>${escape(t(locale, 'tools'))}</h2>`)
+      .replace('<h2>MCP servers</h2>', `<h2>${escape(t(locale, 'mcpServers'))}</h2>`)
+      .replace('<h2>Prompts</h2>', `<h2>${escape(t(locale, 'typePrompt'))}</h2>`)
+      .replace('<h2>Skills</h2>', `<h2>${escape(t(locale, 'skills'))}</h2>`)
+      .replace('<h2>Trending repositories</h2>', `<h2>${escape(t(locale, 'trending'))}</h2>`);
+  }
+  out.structuredData = localizeStructured(out.structuredData, locale);
+  return out;
+}
+
+export async function loadPublicPage(rawPath, getJson, query = {}) {
+  if (typeof rawPath !== 'string' || !rawPath.startsWith('/'))
+    return localizePage(failure('/', 404), 'en', '/');
+  const { locale, path } = parseLocalePath(rawPath);
+  const result = await loadBasePublicPage(path, getJson, query);
+  return localizePage(result, locale, path);
+}
+
+async function loadBasePublicPage(path, getJson, query = {}) {
   if (!isPublicPath(path)) return failure('/', 404);
   try {
     if (path.startsWith('/tools/')) {
@@ -452,7 +524,13 @@ export function renderDocument(template, data) {
   )
     throw new Error('Invalid app shell');
   const url = SITE + data.path;
-  const metadata = `<title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><link rel="canonical" href="${escape(url)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${escape(SITE_NAME)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta property="og:image:alt" content="Collective AI Tools — open index of AI tools and MCP servers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(data.title)}"><meta name="twitter:description" content="${escape(data.description)}"><meta name="twitter:url" content="${escape(url)}"><meta name="twitter:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta name="robots" content="${data.status === 200 ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow'}">`;
+  const locale = data.locale ?? 'en';
+  const basePath = data.basePath ?? parseLocalePath(data.path.split('?')[0]).path;
+  const alternates = alternateLinks(SITE, basePath + (data.path.includes('?') ? `?${data.path.split('?')[1]}` : ''))
+    .map(([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${escape(href)}">`).join('');
+  const ogLocales = `<meta property="og:locale" content="${localeByCode(locale).ogLocale}">` +
+    LOCALES.filter(l => l.code !== locale).map(l => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join('');
+  const metadata = `<title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><link rel="canonical" href="${escape(url)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${escape(SITE_NAME)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta property="og:image:alt" content="Collective AI Tools — open index of AI tools and MCP servers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(data.title)}"><meta name="twitter:description" content="${escape(data.description)}"><meta name="twitter:url" content="${escape(url)}"><meta name="twitter:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta name="robots" content="${data.status === 200 ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow'}">${alternates}${ogLocales}`;
   const entities =
     data.status === 200
       ? [...[data.structuredData ?? []].flat(), organizationJsonLd()]
@@ -463,9 +541,14 @@ export function renderDocument(template, data) {
         `<script type="application/ld+json">${JSON.stringify(entity).replace(/</g, '\\u003c')}</script>`
     )
     .join('');
+  const lp = p => localizePath(locale, p);
   const nav =
-    '<header><a href="/">Collective AI Tools</a><nav aria-label="Public navigation"><a href="/tools">Tools</a><a href="/mcp-catalog">MCP Catalog</a><a href="/prompts">Prompts</a><a href="/skills">Skills</a><a href="/leaderboard">Leaderboard</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/submit">Submit</a></nav></header>';
+    `<header><a href="${lp('/')}">Collective AI Tools</a><nav aria-label="${escape(t(locale, 'menu'))}"><a href="${lp('/tools')}">${escape(t(locale, 'tools'))}</a><a href="${lp('/mcp-catalog')}">${escape(t(locale, 'mcpServers'))}</a><a href="${lp('/prompts')}">${escape(t(locale, 'typePrompt'))}</a><a href="${lp('/skills')}">${escape(t(locale, 'skills'))}</a><a href="${lp('/leaderboard')}">${escape(t(locale, 'leaderboard'))}</a><a href="${lp('/about')}">${escape(t(locale, 'about'))}</a><a href="${lp('/faq')}">${escape(t(locale, 'faq'))}</a><a href="${lp('/submit')}">${escape(t(locale, 'submitTool'))}</a></nav></header>`;
   return template
+    .replace(/<html lang="[^"]*">/i, `<html lang="${localeByCode(locale).htmlLang}">`)
+    .replace(/<link rel="manifest" href="\/manifest\.webmanifest">/i,
+      locale === 'en' ? '<link rel="manifest" href="/manifest.webmanifest">' : `<link rel="manifest" href="/manifest-${locale}.webmanifest">`)
+    .replace(/<link\b[^>]*rel=["']alternate["'][^>]*hreflang[^>]*>/gi, '')
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
     .replace(

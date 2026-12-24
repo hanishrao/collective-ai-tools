@@ -1,4 +1,5 @@
 import { SITE } from './site-content.mjs';
+import { LOCALES, alternateLinks, localizePath } from './i18n.mjs';
 
 export const SITEMAP_STATIC_PATHS = [
   '/',
@@ -25,9 +26,22 @@ const validDate = value => {
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 };
 
+// Static + category pages exist in every locale (phase 1 UI/meta), so each
+// locale URL is listed with hreflang alternates. Listing detail pages stay
+// English-only in the sitemap until descriptions are translated (phase 2);
+// localized detail URLs still work and carry hreflang in-page.
 export function buildSitemapXml({ tools = [], mcpServers = [] } = {}) {
+  const categories = [...new Set(tools.flatMap(tool =>
+    (tool?.categories ?? []).map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)))].sort();
+  const localizedBasePaths = [
+    ...SITEMAP_STATIC_PATHS,
+    ...categories.map(name => `/tools?category=${encodeURIComponent(name)}`),
+  ];
   const entries = [
-    ...SITEMAP_STATIC_PATHS.map(path => ({ loc: SITE + path })),
+    ...localizedBasePaths.flatMap(basePath => LOCALES.map(locale => ({
+      loc: SITE + localizePath(locale.code, basePath),
+      alternates: alternateLinks(SITE, basePath),
+    }))),
     ...tools
       .filter(tool => tool?._id)
       .map(tool => ({
@@ -44,13 +58,14 @@ export function buildSitemapXml({ tools = [], mcpServers = [] } = {}) {
   const seen = new Set();
   const urls = entries
     .filter(entry => !seen.has(entry.loc) && seen.add(entry.loc))
-    .map(
-      entry =>
-        `  <url><loc>${escapeXml(entry.loc)}</loc>${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}</url>`
-    );
+    .map(entry => {
+      const alternates = (entry.alternates ?? []).map(([hreflang, href]) =>
+        `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`).join('');
+      return `  <url><loc>${escapeXml(entry.loc)}</loc>${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}${alternates}</url>`;
+    });
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urls,
     '</urlset>',
     '',

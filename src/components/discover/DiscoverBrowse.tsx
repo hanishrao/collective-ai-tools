@@ -8,36 +8,19 @@ import { usePublicData } from '@/context/PublicDataContext';
 import type { DiscoverItem, DiscoverType } from './types';
 import { useAllFavorites } from '@/hooks/useFavorites';
 import CatLoading from '@/components/pwa/CatLoading';
+import { useLocale } from '@/lib/i18n';
 
-const CHIP_LABELS: Record<DiscoverType, string> = {
-  tool: 'Tools',
-  mcp: 'MCP',
-  prompt: 'Prompts',
-  skill: 'Skills',
-  repo: 'Repos',
-  model: 'Models',
-  dataset: 'Datasets',
+const CHIP_KEYS: Record<DiscoverType, string> = {
+  tool: 'typeTool', mcp: 'typeMcp', prompt: 'typePrompt', skill: 'typeSkill',
+  repo: 'typeRepo', model: 'typeModel', dataset: 'typeDataset',
 };
-
-const SECTION_NOUNS: Record<DiscoverType, string> = {
-  tool: 'Tools',
-  mcp: 'MCP Servers',
-  prompt: 'Prompts',
-  skill: 'Skills',
-  repo: 'Repos',
-  model: 'Models',
-  dataset: 'Datasets',
+const NOUN_KEYS: Record<DiscoverType, string> = {
+  tool: 'nounTool', mcp: 'nounMcp', prompt: 'nounPrompt', skill: 'nounSkill',
+  repo: 'nounRepo', model: 'nounModel', dataset: 'nounDataset',
 };
-
-function sectionTitle(type: DiscoverType, sort: SortKey): string {
-  // Models/Datasets come from the Hugging Face trending ranking, not dates.
-  if (type === 'model' || type === 'dataset') return `Trending ${SECTION_NOUNS[type]}`;
-  return `${sort === 'newest' ? 'Latest' : 'Popular'} ${SECTION_NOUNS[type]}`;
-}
-
-const TABS: { key: SortKey; label: string }[] = [
-  { key: 'newest', label: 'Latest' },
-  { key: 'popular', label: 'Popular' },
+const TABS: { key: SortKey; labelKey: string }[] = [
+  { key: 'newest', labelKey: 'latest' },
+  { key: 'popular', labelKey: 'popular' },
 ];
 
 const SECTION_SIZE = 12;
@@ -69,6 +52,10 @@ function Skeletons({ count }: { count: number }) {
  * Chips jump to their section.
  */
 export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
+  const { locale, t } = useLocale();
+  const chip = (type: DiscoverType) => t(CHIP_KEYS[type]);
+  const sectionTitle = (type: DiscoverType, sortKey: SortKey) =>
+    t(type === 'model' || type === 'dataset' ? 'sectionTrending' : sortKey === 'newest' ? 'sectionLatest' : 'sectionPopular', { noun: t(NOUN_KEYS[type]) });
   const tools = usePublicData<{ data: Parameters<typeof adaptTool>[0][]; pagination?: { total: number } }>('/api/ai-tools?limit=12&sort=popular');
   const mcp = usePublicData<{ data: Parameters<typeof adaptMcp>[0][]; pagination?: { total: number } }>('/api/mcp?limit=12&sort=popular');
   const prompts = usePublicData<{ prompts: Parameters<typeof adaptPrompt>[0][]; total?: number }>('/api/prompts?limit=12&sort=rating');
@@ -183,12 +170,12 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
     <section aria-labelledby="discover-feed-title">
       <div className="mb-3 flex flex-col gap-3 max-sm:mb-2 max-sm:flex-row max-sm:items-center max-sm:justify-between max-sm:gap-2 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300 max-sm:hidden">Browse by type</p>
+          <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300 max-sm:hidden">{t('browseByType')}</p>
           <h2 id="discover-feed-title" className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 max-sm:mt-0 max-sm:text-lg">
-            {sort === 'newest' ? 'Latest additions' : 'Popular right now'}
+            {sort === 'newest' ? t('latestAdditions') : t('popularNow')}
           </h2>
         </div>
-        <div role="tablist" aria-label="Section order" className="inline-flex w-fit shrink-0 rounded-lg border border-black/10 bg-white p-1 max-sm:p-0.5 dark:border-white/10 dark:bg-[#14120e]">
+        <div role="tablist" aria-label={t('browseByType')} className="inline-flex w-fit shrink-0 rounded-lg border border-black/10 bg-white p-1 max-sm:p-0.5 dark:border-white/10 dark:bg-[#14120e]">
           {TABS.map((tab) => (
             <button
               key={tab.key}
@@ -201,7 +188,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                 sort === tab.key ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950' : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50',
               )}
             >
-              {tab.label}
+              {t(tab.labelKey)}
             </button>
           ))}
         </div>
@@ -224,9 +211,9 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                   : 'border-black/10 bg-white text-zinc-600 hover:border-amber-500/50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:text-zinc-50',
               )}
             >
-              {CHIP_LABELS[source.type]}
+              {chip(source.type)}
               {section?.loaded && section.total > 0 && (
-                <span className="font-mono text-[11px] tabular-nums opacity-65 max-sm:text-[10px]">{section.total.toLocaleString()}</span>
+                <span className="font-mono text-[11px] tabular-nums opacity-65 max-sm:text-[10px]">{section.total.toLocaleString(locale === 'zh' ? 'zh-CN' : locale)}</span>
               )}
             </button>
           );
@@ -246,7 +233,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                   {title}
                   {section?.loaded && section.total > 0 && (
                     <span className="ml-2 align-middle font-mono text-xs font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">
-                      {section.total.toLocaleString()}
+                      {section.total.toLocaleString(locale === 'zh' ? 'zh-CN' : locale)}
                     </span>
                   )}
                 </h3>
@@ -254,7 +241,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                   to={source.seeAllHref}
                   className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200"
                 >
-                  See all {CHIP_LABELS[source.type]} <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  {t('seeAll')} {chip(source.type)} <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
@@ -272,12 +259,12 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                 {!section?.loaded && items.length === 0 && <Skeletons count={4} />}
                 {section?.loaded && items.length === 0 && (
                   <p className="px-4 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
-                    Nothing here right now. <Link to={source.seeAllHref} className="font-bold text-amber-700 dark:text-amber-300">See all {CHIP_LABELS[source.type]} →</Link>
+                    {t('nothingHere')} <Link to={source.seeAllHref} className="font-bold text-amber-700 dark:text-amber-300">{t('seeAll')} {chip(source.type)} →</Link>
                   </p>
                 )}
                 {expanding[source.type] && (
                   <div className="flex justify-center border-t border-black/5 py-4 dark:border-white/5">
-                    <CatLoading label={`Fetching more ${CHIP_LABELS[source.type]}`} size={56} />
+                    <CatLoading label={`${t('loading')} ${chip(source.type)}`} size={56} />
                   </div>
                 )}
                 {section?.loaded && section.hasMore && items.length > 0 && !expanding[source.type] && (
@@ -286,7 +273,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                     onClick={() => void showMore(source.type)}
                     className="w-full border-t border-black/5 px-4 py-3.5 text-sm font-bold text-amber-700 transition-colors hover:bg-amber-50 dark:border-white/5 dark:text-amber-300 dark:hover:bg-white/5"
                   >
-                    Show more {CHIP_LABELS[source.type]} ↓
+                    {t('showMore')} {chip(source.type)} ↓
                   </button>
                 )}
               </div>

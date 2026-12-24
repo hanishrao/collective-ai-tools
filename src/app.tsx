@@ -15,6 +15,7 @@ import FavoritesNotice from './components/FavoritesNotice';
 import PwaManager from './components/pwa/PwaManager';
 import CatLoading from './components/pwa/CatLoading';
 import { capturePageview } from './lib/analytics';
+import { useLocale } from './lib/i18n';
 
 // Route components are code-split so the landing bundle stays small —
 // only the shell + DiscoverPage load up front; everything else on demand.
@@ -64,6 +65,7 @@ const notFoundLinkClass =
   'inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fbf8ef] dark:focus-visible:ring-offset-[#100e0a]';
 
 function NotFound() {
+  const { t } = useLocale();
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-col items-center px-4 py-16 text-center sm:py-24">
       <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl bg-zinc-950 shadow-[4px_4px_0_#ffb020] dark:bg-amber-400 dark:shadow-[4px_4px_0_rgb(255_255_255/0.35)]">
@@ -71,23 +73,23 @@ function NotFound() {
       </span>
       <p className="pixel-label mt-8 text-[11px] font-black text-amber-700 dark:text-amber-300">Error 404</p>
       <h1 className="mt-3 text-4xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-5xl">
-        The cat knocked this page off the shelf.
+        {t('notFoundTitle')}
       </h1>
       <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-        Page not found. The link may be old, or the listing may have moved — the index itself is still right where you left it.
+        {t('notFoundText')}
       </p>
       <nav aria-label="Popular pages" className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/"
           className={`${notFoundLinkClass} bg-zinc-950 text-amber-300 shadow-[3px_3px_0_#ffb020] hover:bg-zinc-900 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300`}
         >
-          Home
+          {t('home')}
         </Link>
         <Link
           to="/tools"
           className={`${notFoundLinkClass} border border-black/15 bg-white text-zinc-800 hover:border-amber-500 hover:bg-amber-50 hover:text-zinc-950 dark:border-white/15 dark:bg-[#14120e] dark:text-zinc-100 dark:hover:border-amber-400 dark:hover:bg-amber-400/10 dark:hover:text-zinc-50`}
         >
-          Tools
+          {t('tools')}
         </Link>
         <Link
           to="/mcp-catalog"

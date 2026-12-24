@@ -53,7 +53,7 @@ describe('DiscoverCard', () => {
 
   it('hides the type badge when the section already names the type', () => {
     renderCard({ ...base, type: 'tool', href: '/x', external: false }, { showType: false });
-    expect(screen.queryByText('tool')).toBeNull();
+    expect(screen.queryByText('Tools')).toBeNull();
   });
 
   it('renders the verified mark in one neutral colour for every type', () => {
@@ -63,7 +63,7 @@ describe('DiscoverCard', () => {
 
   it('shows the type badge and meta', () => {
     renderCard({ ...base, type: 'tool', href: 'https://x', external: true });
-    expect(screen.getByText('tool')).toBeInTheDocument();
+    expect(screen.getByText('Tools')).toBeInTheDocument();
     expect(screen.getByText('Developer')).toBeInTheDocument();
   });
 });

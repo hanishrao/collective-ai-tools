@@ -81,6 +81,10 @@ public/*
 !public/favicon-v2.svg
 !public/offline.html
 !public/openapi.json
+!public/manifest-es.webmanifest
+!public/manifest-hi.webmanifest
+!public/manifest-zh.webmanifest
+!public/manifest-ja.webmanifest
 !public/icons/
 public/icons/*
 !public/icons/cat-any.svg

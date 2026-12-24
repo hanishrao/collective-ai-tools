@@ -1,0 +1,89 @@
+{
+  "name": "Collective AI Tools",
+  "short_name": "Collective AI",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#100e0a",
+  "background_color": "#100e0a",
+  "categories": [
+    "productivity",
+    "developer",
+    "utilities"
+  ],
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/cat-any-v2.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cat-maskable-v2.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon-v2.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ja",
+  "start_url": "/ja/?source=pwa",
+  "description": "AI ツールと MCP サーバーのオープンなインデックス。料金確認済み、順位は売りません。",
+  "shortcuts": [
+    {
+      "name": "AI ツール",
+      "short_name": "ツール",
+      "url": "/ja/tools",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "MCP サーバー",
+      "short_name": "MCP",
+      "url": "/ja/mcp-catalog",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "ランキング",
+      "short_name": "ランキング",
+      "url": "/ja/leaderboard",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "プロンプト",
+      "short_name": "プロンプト",
+      "url": "/ja/prompts",
+      "icons": [
+        {
+          "src": "/icons/cat-any-v2.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
