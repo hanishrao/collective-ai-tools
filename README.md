@@ -1808,6 +1808,7 @@ Use these hashtags in search to filter out the tools
 - [StealthGPT](https://www.stealthgpt.ai/) - Generates undetectable AI Content avoiding plagiarism issues. `#paid`
 - [Sudowrite](https://www.sudowrite.com/) - The model generates text by guessing what's most likely to come next, one word at a time. Kind of like autocomplete on your phone. `#paid`
 - [Tome](https://tome.app/) - Unlock your best work with AI-powered generative storytelling from Tome. `#free`
+- [Typeback](https://apps.apple.com/app/id6823229930?ct=dir-gh-collective-ai-tools) - iPhone AI keyboard that suggests three replies in your own voice and the chat's language; you edit and send them yourself. `#freemium` `#writing`
 - [Verse (Evernote)](https://evernote.com/)%20AI%20Tool) - Automated article creation for all platforms. 100 `#free`
 - [Wancai AI](https://ai.wancai.com/) - Digital humans and content creation toolkit. 121 `#free`
 - [Wawa Writing](https://wawawriting.com/) - Brainstorming and form conversion for writers. 122 `#free`
