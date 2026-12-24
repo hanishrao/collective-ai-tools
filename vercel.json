@@ -58,10 +58,6 @@
       "destination": "/api/render-public?pagePath=/:lang/leaderboard"
     },
     {
-      "source": "/:lang(es|hi|zh|ja)/prompt-studio",
-      "destination": "/api/render-public?pagePath=/:lang/prompt-studio"
-    },
-    {
       "source": "/:lang(es|hi|zh|ja)/about",
       "destination": "/api/render-public?pagePath=/:lang/about"
     },
@@ -108,10 +104,6 @@
     {
       "source": "/leaderboard",
       "destination": "/api/render-public?pagePath=/leaderboard"
-    },
-    {
-      "source": "/prompt-studio",
-      "destination": "/api/render-public?pagePath=/prompt-studio"
     },
     {
       "source": "/about",
@@ -178,6 +170,16 @@
     {
       "source": "/features",
       "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/prompt-studio",
+      "destination": "/prompts",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|hi|zh|ja)/prompt-studio",
+      "destination": "/:lang/prompts",
       "permanent": true
     }
   ]

@@ -1,15 +1,13 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { usePublicData } from '@/context/PublicDataContext';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowBigUp,
   Copy,
   Check,
-  Plus,
   Search,
   Users,
   Sparkles,
-  Terminal,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -123,7 +121,6 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
     () => initial?.prompts.find((prompt) => prompt._id === deepLinkId) ?? null,
   );
   const handledDeepLink = useRef<string | null>(null);
-  const navigate = useNavigate();
 
   const openPrompt = useCallback((prompt: Prompt) => {
     setSelectedPrompt(prompt);
@@ -163,10 +160,6 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
     }, 50);
     return () => window.clearTimeout(timer);
   }, [deepLinkId, prompts, total, closePrompt]);
-
-  const handleOpenInStudio = (prompt: Prompt) => {
-      navigate('/prompt-studio', { state: { importPattern: prompt } });
-  };
 
   // Default view: Fabric prompts pinned on top (stable, rating order kept
   // within groups). Search/filter views keep the API order untouched.
@@ -214,13 +207,6 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
                     onChange={(e) => setSearch(e.target.value)}
                 />
               </div>
-              <Link
-                to="/prompt-studio"
-                className={cn('inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-amber-400 px-4 text-sm font-black text-zinc-950 transition-colors hover:bg-amber-500', focusRing)}
-              >
-                <Plus aria-hidden="true" className="h-4 w-4" />
-                Create in Prompt Studio
-              </Link>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter prompts by source">
                  {(['all', 'user', 'fabric', 'anthropic'] as const).map((filter) => (
@@ -441,10 +427,6 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
                                     Copy to Clipboard
                                 </>
                             )}
-                      </Button>
-                      <Button onClick={() => handleOpenInStudio(selectedPrompt)} className={cn('bg-amber-400 font-black text-zinc-950 hover:bg-amber-500', focusRing)}>
-                          <Terminal aria-hidden="true" className="mr-2 h-4 w-4" />
-                          Open in Prompt Studio
                       </Button>
                   </div>
               </div>

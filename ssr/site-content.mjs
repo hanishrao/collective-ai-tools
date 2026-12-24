@@ -55,11 +55,6 @@ export const PAGES = [
     description:
       'Connect Claude, Cursor, or Codex to the index over MCP at collectiveai.tools/mcp: search tools with checked pricing, compare tools, find MCP servers, prompts, and skills. Read-only, no auth, cite the listing.',
   },
-  {
-    path: '/prompt-studio',
-    name: 'Prompt Studio',
-    description: 'Interactive editor for exploring prompt patterns.',
-  },
 ];
 
 export const ABOUT = {

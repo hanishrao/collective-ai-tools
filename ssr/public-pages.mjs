@@ -37,7 +37,6 @@ export const PUBLIC_PATHS = [
   '/skills',
   '/trending',
   '/leaderboard',
-  '/prompt-studio',
   '/about',
   '/faq',
   '/agents',
@@ -193,10 +192,10 @@ function failure(path, status) {
   };
 }
 
-const LOCALIZABLE = /^\/(tools|mcp-catalog|prompts|skills|trending|leaderboard|prompt-studio|about|faq|agents|badge|submit)(\/|\?|$)/;
+const LOCALIZABLE = /^\/(tools|mcp-catalog|prompts|skills|trending|leaderboard|about|faq|agents|badge|submit)(\/|\?|$)/;
 function localizeContent(content, locale) {
   if (locale === 'en' || typeof content !== 'string') return content;
-  return content.replace(/href="\/(tools|mcp-catalog|prompts|skills|trending|leaderboard|prompt-studio|about|faq|agents|badge|submit)([^"]*)"/g,
+  return content.replace(/href="\/(tools|mcp-catalog|prompts|skills|trending|leaderboard|about|faq|agents|badge|submit)([^"]*)"/g,
     (_, route, rest) => `href="${localizePath(locale, `/${route}${rest}`)}"`)
     .replace(/href="\/"/g, `href="${localizePath(locale, '/')}"`);
 }
@@ -483,12 +482,7 @@ async function loadBasePublicPage(path, getJson, query = {}) {
         )
       );
     }
-    return page(
-      path,
-      'Prompt Studio | Collective AI Tools',
-      'Explore prompt patterns for your AI workflows.',
-      '<h1>Prompt Studio</h1><p>Explore prompt patterns for your AI workflows. Enable JavaScript to use the interactive editor.</p><a href="/prompts">Browse the prompts library</a>'
-    );
+    return failure(path, 404);
   } catch (error) {
     if (
       error.status === 404 &&

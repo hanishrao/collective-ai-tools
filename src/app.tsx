@@ -5,7 +5,7 @@
  */
 
 import { useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -29,7 +29,6 @@ const MCPServerDetail = lazy(() => import('./components/MCPServerDetail'));
 const Login = lazy(() => import('./components/Login'));
 const Register = lazy(() => import('./components/Register'));
 const SubmitTool = lazy(() => import('./components/SubmitTool'));
-const PatternStudio = lazy(() => import('./components/PatternStudio'));
 const AdminGuard = lazy(() => import('./components/AdminGuard'));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
 const AdminOverview = lazy(() => import('./components/admin/AdminOverview'));
@@ -160,7 +159,7 @@ function App() {
           <Route path="/skills" element={<SkillsMarketplace />} />
           <Route path="/prompts" element={<CommunityPromptsPage />} />
             <Route path="mcp-catalog" element={<MCPCatalog />} />
-            <Route path="prompt-studio" element={<PatternStudio />} />
+            <Route path="prompt-studio" element={<Navigate to="/prompts" replace />} />
             <Route path="compare/:comparisonId" element={<ComparisonPage />} />
 
             <Route path="mcp-catalog/:serverId" element={<MCPServerDetail />} />
