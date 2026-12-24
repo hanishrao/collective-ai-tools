@@ -38,7 +38,6 @@ const CATEGORIES = [
 const MORE = [
   { path: '/skills', labelKey: 'skills', descriptionKey: 'skillsDesc' },
   { path: '/prompts', labelKey: 'promptsLibrary', descriptionKey: 'promptsDesc' },
-  { path: '/prompt-studio', labelKey: 'promptStudio', descriptionKey: 'studioDesc' },
   { path: '/trending', labelKey: 'trending', descriptionKey: 'trendingDesc' },
 ];
 

@@ -9,7 +9,6 @@ export const SITEMAP_STATIC_PATHS = [
   '/prompts',
   '/skills',
   '/trending',
-  '/prompt-studio',
   '/about',
   '/faq',
   '/agents',

@@ -112,7 +112,6 @@ describe('public HTML', () => {
     ['/skills', 'Example Skill'],
     ['/trending', 'Example Repo'],
     ['/leaderboard', 'Rank 1'],
-    ['/prompt-studio', 'Prompt Studio'],
   ])(
     'delivers real content and exactly one self canonical for %s without JavaScript',
     async (path, content) => {
@@ -345,13 +344,13 @@ describe('public renderer HTTP boundary', () => {
     });
     const res = response();
     await handler(
-      { method: 'GET', query: { pagePath: '/prompt-studio' } },
+      { method: 'GET', query: { pagePath: '/about' } },
       res
     );
     expect(res.statusCode).toBe(200);
     expect(res.headers['Cache-Control']).toContain('s-maxage=60');
     expect(res.body).not.toContain('Render failed');
-    expect(res.body).toContain('Prompt Studio');
+    expect(res.body).toContain('About Collective AI Tools');
   });
   it('uses only the configured API origin, never forwards user credentials, and caches public HTML', async () => {
     const fetchImpl = vi.fn(async () => ({
@@ -404,7 +403,7 @@ describe('public renderer HTTP boundary', () => {
     const handler = createPublicHandler({ readTemplate: async () => template });
     const head = response();
     await handler(
-      { method: 'HEAD', query: { pagePath: '/prompt-studio' } },
+      { method: 'HEAD', query: { pagePath: '/about' } },
       head
     );
     expect(head.statusCode).toBe(200);
@@ -420,7 +419,7 @@ describe('public renderer HTTP boundary', () => {
       readTemplate: async () => {
         throw new Error('Missing template');
       },
-    })({ method: 'GET', query: { pagePath: '/prompt-studio' } }, missing);
+    })({ method: 'GET', query: { pagePath: '/about' } }, missing);
     expect(missing.statusCode).toBe(503);
     expect(missing.headers['Cache-Control']).toBe('no-store');
   });
@@ -520,7 +519,7 @@ describe('about and faq pages', () => {
 
 describe('site-wide and detail structured data', () => {
   it('adds Organization JSON-LD to every successful page', async () => {
-    for (const path of ['/', '/tools', '/about', '/prompt-studio']) {
+    for (const path of ['/', '/tools', '/about', '/faq']) {
       const { doc } = await render(path);
       expect(jsonLd(doc).map(d => d['@type'])).toContain('Organization');
     }

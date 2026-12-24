@@ -46,7 +46,6 @@ const Footer: React.FC = () => {
             <li><Link className={link} to="/skills">{t('agentSkills')}</Link></li>
             <li><Link className={link} to="/prompts">{t('promptsLibrary')}</Link></li>
             <li><Link className={link} to="/trending">{t('trending')}</Link></li>
-            <li><Link className={link} to="/prompt-studio">{t('promptStudio')}</Link></li>
           </ul>
         </nav>
 
