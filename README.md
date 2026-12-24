@@ -875,6 +875,7 @@ Use these hashtags in search to filter out the tools
 - [Scenario](https://www.scenario.com/) - AI-powered game asset generation trained on your own art style for consistent characters, items, and environments. `#freemium`
 - [SpriteAI.io](https://spriteai.io) - Creates animated 2D sprites, tilesets and game UI art with permanent commercial rights on the free plan, private projects by default and native Godot, Unity and Aseprite exports. `#freemium` `#gaming`
 - [SpriteSheetGen](https://spritesheetgen.com/) - AI 2D sprite sheet generator for Godot, Unity, and Phaser with transparent PNG, JSON, and Godot SpriteFrames export, free browser GIF/video converters, and an open-source MCP server. `#freemium` `#gaming`
+- [WeFork AI](https://wefork.ai/) - Free browser-based AI game maker and playable vibe coding studio for creating, playing, and one-click forking 2D/3D HTML5 and WebGL games. `#free` `#gaming`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
