@@ -66,6 +66,9 @@ export function SubmissionSuccess({
       <button onClick={onSubmitAnother} className={PRIMARY_BUTTON}>
         Submit Another
       </button>
+      <Link to='/badge' className='mt-5 block font-semibold text-amber-700 underline underline-offset-4 hover:text-amber-800 dark:text-amber-300'>
+        Once approved, claim your Featured badge →
+      </Link>
       <Link
         to='/dashboard'
         className='mt-5 block font-semibold text-amber-700 underline underline-offset-4 hover:text-amber-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-300 dark:hover:text-amber-200'

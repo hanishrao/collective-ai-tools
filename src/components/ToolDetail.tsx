@@ -12,9 +12,6 @@ import type { AITool } from '@/lib/api';
 import { captureEvent } from '@/lib/analytics';
 import { recordResourceClick } from '@/lib/engagement';
 import {
-  BADGE_ALT,
-  badgePath,
-  badgeSnippet,
   cleanToolDescription,
   recordToolView,
   toolPath,
@@ -26,6 +23,7 @@ import { toolStructuredData } from '../../ssr/structured-data.mjs';
 import ReviewSection from './ReviewSection';
 import { ListingLogo } from './listing/ListingLogo';
 import { PricingBadge } from './listing/PricingBadge';
+import { BadgeEmbed } from './badge/BadgeEmbed';
 import { Button } from './ui/button';
 
 const surface =
@@ -54,39 +52,12 @@ function DetailList({ title, items }: { title: string; items?: string[] }) {
   );
 }
 
-function BadgeSection({ id }: { id: string }) {
-  const [message, setMessage] = useState('');
-  const snippet = badgeSnippet(id);
+function BadgeSection({ id, name }: { id: string; name: string }) {
   return (
     <section className={`${surface} space-y-3 p-5`}>
       <h2 className='text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50'>Add a badge to your site</h2>
-      <img src={badgePath(id)} alt={BADGE_ALT} width={220} height={56} />
-      <textarea
-        aria-label='Badge HTML'
-        readOnly
-        rows={4}
-        value={snippet}
-        onFocus={event => event.target.select()}
-        className='w-full rounded-md border border-black/15 bg-[#fbf8ef] p-2 font-mono text-xs text-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-white/15 dark:bg-[#100e0a] dark:text-zinc-200'
-      />
-      <Button
-        variant='outline'
-        size='sm'
-        className={outlineButton}
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(snippet);
-            setMessage('Copied.');
-          } catch {
-            setMessage('Select and copy the code above.');
-          }
-        }}
-      >
-        Copy badge code
-      </Button>
-      <p role='status' className='text-sm text-zinc-600 dark:text-zinc-400'>
-        {message}
-      </p>
+      <p className='text-sm text-zinc-600 dark:text-zinc-400'>Dark or light, HTML or Markdown. It updates with your pricing and rank.</p>
+      <BadgeEmbed kind='tool' id={id} name={name} />
     </section>
   );
 }
@@ -327,7 +298,7 @@ function LoadedTool({ tool, related }: { tool: AITool; related: AITool[] }) {
               </a>
             )}
           </section>
-          <BadgeSection id={tool._id} />
+          <BadgeSection id={tool._id} name={tool.name} />
         </aside>
       </div>
       {!!related.length && (

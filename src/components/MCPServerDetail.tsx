@@ -12,6 +12,7 @@ import { recordResourceClick, recordResourceView } from '@/lib/engagement';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { ListingLogo } from './listing/ListingLogo';
+import { BadgeEmbed } from './badge/BadgeEmbed';
 import {
   ArrowLeft,
   BadgeCheck,
@@ -626,6 +627,12 @@ const MCPServerDetail: React.FC = () => {
                 </CardContent>
             </Card>
         </div>
+
+        {/* Badge Section */}
+        <Card className={`${cardClass} mt-8`}>
+          <CardHeader><CardTitle className={cardTitleClass}>Add a badge to your site</CardTitle></CardHeader>
+          <CardContent><BadgeEmbed kind='mcp' id={server.id} name={server.name} /></CardContent>
+        </Card>
 
         {/* Contributor Section */}
         <ContributorCTA serverName={server.name} githubUrl={server.githubUrl} />
