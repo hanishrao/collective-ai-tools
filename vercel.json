@@ -8,6 +8,9 @@
     },
     "api/render-text.mjs": {
       "maxDuration": 15
+    },
+    "api/badge.mjs": {
+      "maxDuration": 15
     }
   },
   "rewrites": [
@@ -66,6 +69,18 @@
     {
       "source": "/llms-full.txt",
       "destination": "/api/render-text?kind=llms-full"
+    },
+    {
+      "source": "/badge",
+      "destination": "/api/render-public?pagePath=/badge"
+    },
+    {
+      "source": "/badge-v2/:kind/:id.svg",
+      "destination": "/api/badge?kind=:kind&id=:id"
+    },
+    {
+      "source": "/widget/top-tools.html",
+      "destination": "/api/badge?kind=widget"
     },
     {
       "source": "/api/(.*)",

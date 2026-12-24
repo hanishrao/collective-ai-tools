@@ -4,10 +4,10 @@ export const toolPath = (id: string) => `/tools/${encodeURIComponent(id)}`;
 
 const SITE_URL = 'https://collectiveai.tools';
 export const BADGE_ALT = 'Featured on Collective AI Tools';
-export const badgePath = (id: string) => `/api/badge/${encodeURIComponent(id)}.svg`;
+export const badgePath = (id: string) => `/badge-v2/tool/${encodeURIComponent(id)}.svg?theme=dark`;
 
 export const badgeSnippet = (id: string) =>
-  `<a href="${SITE_URL}${toolPath(id)}?utm_source=badge" target="_blank" rel="noopener"><img src="${SITE_URL}${badgePath(id)}" alt="${BADGE_ALT}" width="220" height="56"></a>`;
+  `<a href="${SITE_URL}${toolPath(id)}?utm_source=badge" target="_blank" rel="noopener"><img src="${SITE_URL}${badgePath(id)}" alt="${BADGE_ALT}" width="280" height="64"></a>`;
 
 /** Plain-text presentation for legacy descriptions imported from Markdown lists. */
 export function cleanToolDescription(description: string): string {

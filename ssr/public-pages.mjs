@@ -36,6 +36,7 @@ export const PUBLIC_PATHS = [
   '/prompt-studio',
   '/about',
   '/faq',
+  '/badge',
 ];
 const escape = value =>
   String(value ?? '').replace(
@@ -212,6 +213,14 @@ export async function loadPublicPage(path, getJson, query = {}) {
     }
     if (path === '/about') return aboutPage();
     if (path === '/faq') return faqPage();
+    if (path === '/badge')
+      return page(
+        '/badge',
+        'Get your badge | Collective AI Tools',
+        'Claim a Featured on Collective AI Tools badge for your tool or MCP server, plus a Top Tools widget for blogs.',
+        '<h1>Get your badge</h1><p>Listed here? Put the cat on your site or README. Dark and light badges in HTML or Markdown, updating with real pricing and leaderboard rank.</p><p><a href="/submit">Submit a tool</a> or <a href="/leaderboard">see the leaderboard</a>.</p>',
+        [breadcrumbJsonLd([{ name: 'Badge', path: '/badge' }])]
+      );
     if (path === '/') {
       const [tools, mcp, prompts, skills, repos, stats] = await Promise.all([
         getJson('/api/ai-tools?limit=12&sort=popular'),
