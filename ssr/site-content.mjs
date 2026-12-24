@@ -6,7 +6,7 @@ export const GITHUB_URL = 'https://github.com/hanishrao/collective-ai-tools';
 export const CONTRIBUTING_URL = `${GITHUB_URL}/blob/main/CONTRIBUTING.md`;
 export const TELEGRAM_URL = 'https://t.me/collectiveaitools';
 export const LOGO_URL = `${SITE}/mascot/head.webp`;
-export const OG_IMAGE_URL = `${SITE}/mascot/poster.webp`;
+export const OG_IMAGE_URL = `${SITE}/og-image.png?v=2`;
 
 export const HOME_DESCRIPTION =
   'The open index of AI tools and MCP servers. Community curated, pricing checked, no pay-to-rank. Search tools, prompts, agent skills, and trending repositories.';

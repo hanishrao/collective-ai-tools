@@ -23,7 +23,7 @@ const Footer: React.FC = () => {
         <div>
           <Link to="/" className="flex items-center gap-2.5" aria-label="Collective AI Tools home">
             <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-[5px] bg-amber-400 shadow-[2px_2px_0_rgb(255_255_255/0.35)]">
-              <img src="/mascot/poster.webp" alt="" width={40} height={40} className="h-full w-full object-cover [image-rendering:pixelated]" />
+              <img src="/favicon-v2.svg" alt="" width={40} height={40} className="h-full w-full object-cover [image-rendering:pixelated]" />
             </span>
             <span className="text-lg font-black tracking-tight">Collective AI Tools</span>
           </Link>

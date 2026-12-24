@@ -73,7 +73,7 @@ export default function Login() {
       <div className="mx-auto w-full max-w-md space-y-7 rounded-xl border border-black/10 bg-white p-6 shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)] sm:p-8">
         <div className="text-center">
           <span aria-hidden="true" className="mx-auto mb-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[3px_3px_0_#ffb020] dark:bg-amber-400 dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)]">
-            <img src="/mascot/poster.webp" alt="" width={56} height={56} className="h-full w-full object-cover [image-rendering:pixelated]" />
+            <img src="/mascot/cat.svg" alt="" width={56} height={56} className="h-full w-full object-contain p-1 [image-rendering:pixelated]" />
           </span>
           <p className="pixel-label mb-3 inline-flex items-center gap-2 rounded-[3px] bg-zinc-950 px-2.5 py-1 text-[11px] font-black text-amber-300 dark:bg-amber-400 dark:text-zinc-950">
             <span aria-hidden="true" className="h-1.5 w-1.5 bg-amber-400 dark:bg-zinc-950" />

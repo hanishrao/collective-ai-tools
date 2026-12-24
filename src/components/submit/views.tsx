@@ -18,7 +18,7 @@ export function CatMark({ className = 'h-11 w-11' }: { className?: string }) {
       className={`flex shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400 ${className}`}
     >
       <img
-        src='/mascot/poster.webp'
+        src='/favicon-v2.svg'
         alt=''
         width={44}
         height={44}

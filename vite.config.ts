@@ -18,7 +18,7 @@ export default defineConfig({
       injectRegister: false,
       injectManifest: {
         globPatterns: ['**/*.{js,css,ico,png,svg,webp,html,webmanifest}'],
-        globIgnores: ['**/README.md', '**/sitemap-pages.xml', '**/favicon.ico', '**/favicon-16x16.png', '**/favicon-32x32.png', '**/icons/icon-192x192.png', '**/icons/icon-512x512.png', '**/favicon.svg', '**/icons/cat-any.svg', '**/icons/cat-maskable.svg', '**/mascot/poster.webp', '**/mascot/sprite.webp', '**/mascot/intro.webp', '**/mascot/loop.webp'],
+        globIgnores: ['**/README.md', '**/sitemap-pages.xml', '**/favicon.ico', '**/favicon-16x16.png', '**/favicon-32x32.png', '**/icons/icon-192x192.png', '**/icons/icon-512x512.png', '**/favicon.svg', '**/icons/cat-any.svg', '**/icons/cat-maskable.svg', '**/mascot/*.webp'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
       manifest: {

@@ -68,8 +68,7 @@ it('never giggles or shakes: poke and hover only say hi', async () => {
   expect(figure).not.toHaveClass('is-tilt');
   expect(figure).not.toHaveClass('is-sleep');
   expect(screen.getByRole('link', { name: /hi/i })).toBeInTheDocument();
-  expect(container.querySelector('img[src="/mascot/intro.webp"]')).toBeNull();
-  expect(container.querySelector('img[src="/mascot/loop.webp"]')).toBeNull();
+  expect([...container.querySelectorAll('img')].map((img) => img.getAttribute('src'))).toEqual(['/mascot/cat.svg']);
 });
 
 it('moves only the eyes: look direction cycles left and right', async () => {

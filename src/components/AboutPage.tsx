@@ -28,11 +28,11 @@ export default function AboutPage() {
             className='flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[3px_3px_0_#ffb020] dark:bg-amber-400 dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)]'
           >
             <img
-              src='/mascot/poster.webp'
+              src='/mascot/cat.svg'
               alt=''
               width={56}
               height={56}
-              className='h-full w-full object-cover [image-rendering:pixelated]'
+              className='h-full w-full object-contain p-1 [image-rendering:pixelated]'
             />
           </span>
           <div className='min-w-0'>
