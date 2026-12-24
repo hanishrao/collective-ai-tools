@@ -12,7 +12,7 @@
     "api/badge.mjs": {
       "maxDuration": 15
     },
-    "api/mcp.mjs": {
+    "api/mcp-server.mjs": {
       "maxDuration": 15
     }
   },
@@ -83,7 +83,7 @@
     },
     {
       "source": "/mcp",
-      "destination": "/api/mcp"
+      "destination": "/api/mcp-server"
     },
     {
       "source": "/badge",
