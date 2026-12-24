@@ -1451,6 +1451,7 @@ Use these hashtags in search to filter out the tools
 - [AutoBlogging Pro](https://autoblogging.pro/) - AI-Powered Content Automation for WordPress Blogs `#freemium`
 - [BirchSeek](https://birchseek.com/) - Writes SEO articles from your Search Console and the pages that rank today, checks each claim against the page it cites, waits for your approval at topic, brief, draft and publish, and publishes to your own site or lets AI agents drive it through MCP. `#paid` `#seo` `#mcp`
 - [Blawgy](https://blawgy.com/) - Writes and publishes SEO blog posts to WordPress, Shopify, Webflow, Wix, Framer, Ghost and Duda, with an MCP server so any AI agent can research keywords, manage the plan and publish. `#paid` `#seo`
+- [Blazly](https://www.blazly.ai/) - AI agents for SEO, GEO and AI search visibility: tracks brands in ChatGPT, Gemini, Claude, Grok and AI Overviews, audits sites, fixes issues and publishes blogs. `#freemium` `#seo` `#mcp`
 - [BuyBacklinks](https://buybacklinks.dev/) - Submits AI tools and SaaS products to up to 444 free English and Chinese directories with per-listing screenshots, account handover, and pay-per-verified pricing (first directory submission free without sign-up). `#freemium` `#seo`
 - [Frase](https://www.frase.io/) - Content optimization tool that helps businesses create SEO-friendly content quickly and easily. `#paid`
 - [Frizerly](https://www.thefrizerly.com/) - AI agent that learns your business and competitors to automatically publish SEO blogs. `#paid`
