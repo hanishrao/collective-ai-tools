@@ -1110,6 +1110,7 @@ Use these hashtags in search to filter out the tools
 
 - [Court Rules](https://www.courtrules.app) - Free reference for U.S. federal court rules, local rules, judge standing orders, and court holidays, with a deadline calculator and an MCP server. `#freemium`
 - [Derli Legal Search](https://www.derli.com.cn/) - 500 million legal data points for practitioners. `#paid`
+- [ExhibitView Legaltech Intelligence](https://mcp.exhibitview.net/) - Free, read-only MCP server for sourced legaltech funding rounds, acquisitions and legal conferences, with a source link on every record. `#free` `#opensource` `#mcp`
 - [Tongyi Farlaw](https://tongyi.aliyun.com/) - Industry-specific model for professional legal help. `#free`
 
 **[⬆️ Back to Top](#table-of-contents)**
