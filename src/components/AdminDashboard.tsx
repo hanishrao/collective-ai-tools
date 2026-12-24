@@ -88,7 +88,7 @@ export default function AdminDashboard() {
         <div className="h-16 flex items-center justify-between gap-3 px-5 border-b border-black/10 dark:border-white/10">
           <span className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400">
-              <img src="/mascot/poster.webp" alt="" width={36} height={36} className="h-full w-full object-cover [image-rendering:pixelated]" />
+              <img src="/favicon-v2.svg" alt="" width={36} height={36} className="h-full w-full object-cover [image-rendering:pixelated]" />
             </span>
             <span className="min-w-0">
               <span className="block truncate text-base font-black leading-tight text-zinc-950 dark:text-zinc-50">Admin Panel</span>

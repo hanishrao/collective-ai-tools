@@ -49,7 +49,7 @@ function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400">
-        <img src="/mascot/poster.webp" alt="" width={36} height={36} className="h-full w-full object-cover [image-rendering:pixelated]" />
+        <img src="/favicon-v2.svg" alt="" width={36} height={36} className="h-full w-full object-cover [image-rendering:pixelated]" />
       </span>
       <span className="leading-none">
         <span className="block whitespace-nowrap text-[15px] font-black tracking-tight text-zinc-950 dark:text-zinc-50">Collective AI</span>

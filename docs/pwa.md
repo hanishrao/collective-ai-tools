@@ -36,3 +36,10 @@ longer referenced, and are excluded from the service-worker precache.
 Installed PWAs may need uninstall/reinstall for the home-screen icon and
 splash to refresh; in-browser favicon/install art updates via the v2
 filenames and service-worker cache v2.
+
+## OG image (manual add)
+
+Social previews point at `/og-image.png?v=2` (1200×630, cat-only, no
+board). The connector cannot push binaries, so copy the generated
+`og-image.png` delivered with the PR into `public/og-image.png` and
+commit it; the `?v=2` cache-busts old board previews.

@@ -181,14 +181,14 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
 
   return (
     <section aria-labelledby="discover-feed-title">
-      <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-3 flex flex-col gap-3 max-sm:mb-2 max-sm:flex-row max-sm:items-center max-sm:justify-between max-sm:gap-2 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300">Browse by type</p>
-          <h2 id="discover-feed-title" className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+          <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300 max-sm:hidden">Browse by type</p>
+          <h2 id="discover-feed-title" className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 max-sm:mt-0 max-sm:text-lg">
             {sort === 'newest' ? 'Latest additions' : 'Popular right now'}
           </h2>
         </div>
-        <div role="tablist" aria-label="Section order" className="inline-flex w-fit rounded-lg border border-black/10 bg-white p-1 dark:border-white/10 dark:bg-[#14120e]">
+        <div role="tablist" aria-label="Section order" className="inline-flex w-fit shrink-0 rounded-lg border border-black/10 bg-white p-1 max-sm:p-0.5 dark:border-white/10 dark:bg-[#14120e]">
           {TABS.map((tab) => (
             <button
               key={tab.key}
@@ -197,7 +197,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
               aria-selected={sort === tab.key}
               onClick={() => setSort(tab.key)}
               className={cn(
-                'rounded-md px-4 py-1.5 text-sm font-bold transition-colors',
+                'rounded-md px-4 py-1.5 text-sm font-bold transition-colors max-sm:px-2.5 max-sm:py-1 max-sm:text-xs',
                 sort === tab.key ? 'bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950' : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50',
               )}
             >
@@ -207,7 +207,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
         </div>
       </div>
 
-      <div className="sticky top-14 z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-[#fffaf0]/92 px-4 py-2 backdrop-blur [scrollbar-width:none] dark:bg-[#100e0a]/92 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div className="sticky top-14 z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto max-sm:mb-4 max-sm:gap-1.5 bg-[#fffaf0]/92 px-4 py-2 backdrop-blur max-sm:py-1.5 [scrollbar-width:none] dark:bg-[#100e0a]/92 sm:mx-0 sm:flex-wrap sm:px-0">
         {SOURCES.map((source) => {
           const active = activeChip === source.type;
           const section = state[source.type];
@@ -218,7 +218,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
               aria-pressed={active}
               onClick={() => jumpTo(source.type)}
               className={cn(
-                'inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors',
+                'inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-1 max-sm:text-[13px]',
                 active
                   ? 'border-zinc-950 bg-zinc-950 text-white dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950'
                   : 'border-black/10 bg-white text-zinc-600 hover:border-amber-500/50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:text-zinc-50',
@@ -226,7 +226,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
             >
               {CHIP_LABELS[source.type]}
               {section?.loaded && section.total > 0 && (
-                <span className="font-mono text-[11px] tabular-nums opacity-65">{section.total.toLocaleString()}</span>
+                <span className="font-mono text-[11px] tabular-nums opacity-65 max-sm:text-[10px]">{section.total.toLocaleString()}</span>
               )}
             </button>
           );

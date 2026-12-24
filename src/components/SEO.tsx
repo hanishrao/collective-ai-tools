@@ -224,7 +224,7 @@ const SEO_DEFAULTS = {
     'The open index of AI tools and MCP servers. Community curated, pricing checked, no pay-to-rank.',
   keywords:
     'AI tools, artificial intelligence, productivity, automation, machine learning, AI directory',
-  image: 'https://collectiveai.tools/mascot/poster.webp',
+  image: 'https://collectiveai.tools/og-image.png?v=2',
   url: 'https://collectiveai.tools',
   type: 'website',
   author: 'Collective AI Tools Team',

@@ -7,7 +7,7 @@
    - Static assets: stale-while-revalidate.
    - Never cache auth/admin/private routes or non-GET requests. */
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const PRECACHE = `cat-precache-${VERSION}`;
 const PAGES = `cat-pages-${VERSION}`;
 const API = `cat-api-${VERSION}`;
