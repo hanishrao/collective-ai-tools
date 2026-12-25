@@ -778,8 +778,8 @@ body[data-theme='dark'] .public-ssr .public-cards li { border-color: #3f3a30; }
 .ml-figure {
   position: relative;
   container-type: inline-size;
-  width: 152px;
-  margin: 0 18px -24px auto;
+  width: 112px;
+  margin: 0 18px -20px auto;
   z-index: 1;
 }
 .ml-stack {
@@ -816,7 +816,7 @@ body[data-theme='dark'] .public-ssr .public-cards li { border-color: #3f3a30; }
   border-radius: 14px;
   background: #ffffff;
   box-shadow: 4px 4px 0 #ffb020;
-  padding: 12px 12px 8px;
+  padding: 10px 12px 6px;
 }
 body[data-theme='dark'] .ml-card {
   border-color: rgb(255 176 32 / 0.4);
@@ -828,7 +828,7 @@ body[data-theme='dark'] .ml-card {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 2px 4px 10px;
+  padding: 2px 4px 7px;
 }
 .ml-card-title {
   display: inline-flex;
@@ -842,7 +842,7 @@ body[data-theme='dark'] .ml-card {
 body[data-theme='dark'] .ml-card-title { color: #faf7ee; }
 .ml-card-more {
   display: block;
-  padding: 8px 8px 4px;
+  padding: 6px 8px 2px;
   text-align: right;
   font-size: 12px;
   font-weight: 700;
@@ -859,7 +859,7 @@ body[data-theme='dark'] .ml-card-more:hover,
 body[data-theme='dark'] .ml-card-more:focus-visible { color: #ffc95e; }
 .ml-list {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 .ml-shimmer {
   border-radius: 8px;
@@ -883,7 +883,7 @@ body[data-theme='dark'] .ml-empty { color: #a8a29e; }
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 8px;
+  padding: 4px 8px;
   border-radius: 8px;
   font-size: 14px;
   color: #292524;
@@ -1160,8 +1160,8 @@ body[data-theme='dark'] .ml-sheet {
 /* Phase 1: cat-led black/amber identity */
 :root { --cat-amber: #ffb020; --cat-ink: #17130a; }
 body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-::selection { background: var(--cat-amber); color: var(--cat-ink); }
-::-moz-selection { background: var(--cat-amber); color: var(--cat-ink); }
+::selection { background: rgb(255 176 32 / 0.35); }
+::-moz-selection { background: rgb(255 176 32 / 0.35); }
 .pixel-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
 .pixel-shadow { box-shadow: 3px 3px 0 rgb(255 176 32 / .65); }
 /* Phase 2: honour reduced motion everywhere, not just the discover/mascot reveals. */
