@@ -193,7 +193,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
         </div>
       </div>
 
-      <div className="sticky top-14 z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto max-sm:mb-4 max-sm:gap-1.5 bg-[#fffaf0]/92 px-4 py-2 backdrop-blur max-sm:py-1.5 [scrollbar-width:none] dark:bg-[#100e0a]/92 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div className="sticky top-[72px] z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto border-y border-black/10 max-sm:mb-4 max-sm:gap-1.5 bg-[#fffaf0]/95 px-4 py-2.5 shadow-[0_8px_24px_rgb(0_0_0/0.06)] backdrop-blur max-sm:py-2 [scrollbar-width:none] dark:border-white/10 dark:bg-[#100e0a]/95 sm:mx-0 sm:flex-wrap sm:rounded-2xl sm:border sm:px-3">
         {SOURCES.map((source) => {
           const active = activeChip === source.type;
           const section = state[source.type];

@@ -4,7 +4,7 @@ export function DiscoverHero() {
   const { t } = useLocale();
   return (
     <header className="relative">
-      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400 max-sm:mb-2 max-sm:text-[10px]">
+      <p className="mb-3 inline-flex rounded-full bg-amber-400 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950 shadow-[2px_2px_0_rgb(23_19_10/0.25)] max-sm:mb-2 max-sm:text-[10px] dark:shadow-[2px_2px_0_rgb(255_255_255/0.25)]">
         {t('heroPill')}
       </p>
       <h1 className="text-[2rem] font-black leading-[1.05] max-sm:text-[1.65rem] max-sm:leading-[1.02] tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-5xl lg:text-[2.9rem] xl:text-[3.2rem]">
