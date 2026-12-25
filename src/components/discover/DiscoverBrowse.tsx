@@ -219,14 +219,14 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
         })}
       </div>
 
-      <div className="space-y-12">
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-12">
         {SOURCES.map((source) => {
           const section = state[source.type];
           const allItems = section?.items ?? [];
           const items = showFavorites ? allItems.filter((item) => isFavoriteAny(item.type, item.title)) : allItems;
           const title = sectionTitle(source.type, sort);
           return (
-            <section key={source.type} id={`browse-${source.type}`} aria-labelledby={`browse-${source.type}-title`} className="scroll-mt-32">
+            <section key={source.type} id={`browse-${source.type}`} aria-labelledby={`browse-${source.type}-title`} className={cn('min-w-0 scroll-mt-32', source.type === 'dataset' && 'lg:col-span-2')}>
               <div className="mb-3 flex items-end justify-between gap-3">
                 <h3 id={`browse-${source.type}-title`} className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
                   {title}
@@ -244,9 +244,9 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                 </Link>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]">
+              <div className={cn('overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]', source.type === 'dataset' && 'lg:grid lg:grid-cols-2')}>
                 {items.map((item, index) => (
-                  <div key={`${item.type}-${item.id}`} className="[content-visibility:auto] [contain-intrinsic-size:auto_76px]">
+                  <div key={`${item.type}-${item.id}`} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_76px]">
                     <DiscoverCard
                       item={item}
                       rank={index + 1}
@@ -270,7 +270,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                   <button
                     type="button"
                     onClick={() => void showMore(source.type)}
-                    className="w-full border-t border-black/5 px-4 py-3.5 text-sm font-bold text-amber-700 transition-colors hover:bg-amber-50 dark:border-white/5 dark:text-amber-300 dark:hover:bg-white/5"
+                    className="w-full border-t border-black/5 px-4 py-3.5 text-sm font-bold text-amber-700 transition-colors hover:bg-amber-50 dark:border-white/5 dark:text-amber-300 dark:hover:bg-white/5 lg:col-span-2"
                   >
                     {t('showMore')} {chip(source.type)} ↓
                   </button>
