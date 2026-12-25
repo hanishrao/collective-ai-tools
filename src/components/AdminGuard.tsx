@@ -18,9 +18,19 @@ export default function AdminGuard() {
     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
 
-  if (user.role !== 'admin') {
-    return <Navigate to="/" replace />;
+  if (user.role === 'admin') {
+    return <Outlet />;
   }
 
-  return <Outlet />;
+  // Maintainers may only review submissions. Their landing page (/admin) and
+  // every other /admin/* route redirect to the submissions queue.
+  if (user.role === 'maintainer') {
+    const pathname = location.pathname.replace(/\/+$/, '') || '/';
+    if (pathname === '/admin/submissions') {
+      return <Outlet />;
+    }
+    return <Navigate to="/admin/submissions" replace />;
+  }
+
+  return <Navigate to="/" replace />;
 }

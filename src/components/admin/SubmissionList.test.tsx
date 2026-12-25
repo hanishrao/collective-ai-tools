@@ -34,7 +34,9 @@ it('lets an admin categorize and approve an uncategorized tool', async () => {
 
 it('keeps rejection available without a category', async () => {
   render(<SubmissionList />);
-  await userEvent.click(await screen.findByRole('button', { name: 'Reject' }));
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole('button', { name: 'Reject' }));
+  await user.click(await screen.findByRole('button', { name: 'Reject & send mail' }));
   expect(await screen.findByText(/No pending submissions/)).toBeInTheDocument();
 });
 
@@ -68,4 +70,79 @@ it('reports category loading failures while leaving rejection available', async 
   expect(await screen.findByRole('alert')).toHaveTextContent('Failed to load categories');
   expect(await screen.findByRole('button', { name: 'Reject' })).toBeEnabled();
   expect(screen.getByRole('button', { name: 'Approve' })).toBeDisabled();
+});
+
+it('prefills the rejection editor, sends edits, and confirms the email was sent', async () => {
+  const original = fetchMock.getMockImplementation();
+  if (!original) throw new Error('Fetch mock is not initialized');
+  fetchMock.mockImplementation(async (url, init) => init?.method === 'POST'
+    ? { ok: true, json: async () => ({ message: 'Submission rejected', emailSent: true }) } as Response
+    : original(url, init));
+  render(<SubmissionList />);
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole('button', { name: 'Reject' }));
+  const subject = await screen.findByLabelText('Email subject');
+  const body = screen.getByLabelText('Email body');
+  expect(subject).toHaveValue('Your submission "Example" was not approved');
+  expect((body as HTMLTextAreaElement).value).toContain('Hi User,');
+  expect((body as HTMLTextAreaElement).value).toContain('"Example"');
+  expect(screen.getByLabelText('Send email to submitter')).toBeChecked();
+
+  await user.clear(subject);
+  await user.type(subject, 'About your Example submission');
+  await user.clear(body);
+  await user.type(body, 'Hi User, Example is a duplicate of an existing listing.');
+  await user.click(screen.getByRole('button', { name: 'Reject & send mail' }));
+
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/submissions/submission/reject', expect.objectContaining({
+    method: 'POST',
+    body: JSON.stringify({
+      emailSubject: 'About your Example submission',
+      emailBody: 'Hi User, Example is a duplicate of an existing listing.',
+      sendEmail: true,
+    }),
+  })));
+  expect(await screen.findByRole('status')).toHaveTextContent('Rejected "Example" and sent the rejection email to user@example.com');
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(await screen.findByText(/No pending submissions/)).toBeInTheDocument();
+});
+
+it('warns when the rejection email was not sent', async () => {
+  const original = fetchMock.getMockImplementation();
+  if (!original) throw new Error('Fetch mock is not initialized');
+  fetchMock.mockImplementation(async (url, init) => init?.method === 'POST'
+    ? { ok: true, json: async () => ({ message: 'Submission rejected', emailSent: false, emailError: 'SMTP connection refused' }) } as Response
+    : original(url, init));
+  render(<SubmissionList />);
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole('button', { name: 'Reject' }));
+  await user.click(await screen.findByRole('button', { name: 'Reject & send mail' }));
+  const warning = await screen.findByRole('alert');
+  expect(warning).toHaveTextContent('the email was NOT sent');
+  expect(warning).toHaveTextContent('SMTP may not be configured');
+  expect(warning).toHaveTextContent('SMTP connection refused');
+  expect(await screen.findByText(/No pending submissions/)).toBeInTheDocument();
+});
+
+it('adapts the button label and payload when email is unchecked, and Cancel closes the editor', async () => {
+  const original = fetchMock.getMockImplementation();
+  if (!original) throw new Error('Fetch mock is not initialized');
+  fetchMock.mockImplementation(async (url, init) => init?.method === 'POST'
+    ? { ok: true, json: async () => ({ message: 'Submission rejected', emailSent: false }) } as Response
+    : original(url, init));
+  render(<SubmissionList />);
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole('button', { name: 'Reject' }));
+  await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.getByText('Example')).toBeInTheDocument();
+
+  await user.click(screen.getByRole('button', { name: 'Reject' }));
+  await user.click(await screen.findByLabelText('Send email to submitter'));
+  await user.click(screen.getByRole('button', { name: 'Reject without email' }));
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/submissions/submission/reject', expect.objectContaining({
+    method: 'POST',
+    body: expect.stringContaining('"sendEmail":false'),
+  })));
+  expect(await screen.findByRole('status')).toHaveTextContent('Rejected "Example" without sending an email');
 });
