@@ -9,34 +9,48 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
-      workbox: {
-        globPatterns: ['**/*.{js,css,ico,png,svg}'],
-        // Navigation must reach the public HTML renderer, not a cached SPA shell.
-        navigateFallback: null,
+      // Custom SW (src/sw.js): SSR navigations stay network-first,
+      // offline cat fallback, public API cache, private routes untouched.
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.js',
+      registerType: 'prompt',
+      injectRegister: false,
+      injectManifest: {
+        globPatterns: ['**/*.{js,css,ico,png,svg,webp,html,webmanifest}'],
+        globIgnores: ['**/README.md', '**/sitemap-pages.xml', '**/favicon.ico', '**/favicon-16x16.png', '**/favicon-32x32.png', '**/icons/icon-192x192.png', '**/icons/icon-512x512.png', '**/favicon.svg', '**/icons/cat-any.svg', '**/icons/cat-maskable.svg', '**/mascot/*.webp'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
       manifest: {
+        id: '/',
         name: 'Collective AI Tools',
         short_name: 'Collective AI',
-        description: 'Discover the best AI tools and resources. A comprehensive, searchable directory of AI applications.',
-        theme_color: '#3B82F6',
-        background_color: '#ffffff',
+        description: 'The open index of AI tools and MCP servers. Pricing checked, no pay-to-rank.',
+        lang: 'en',
+        dir: 'ltr',
+        start_url: '/?source=pwa',
+        scope: '/',
         display: 'standalone',
+        orientation: 'portrait-primary',
+        theme_color: '#100e0a',
+        background_color: '#100e0a',
+        categories: ['productivity', 'developer', 'utilities'],
         icons: [
-          {
-            src: '/icons/icon-192x192.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/icons/icon-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any'
-          }
-        ]
-      }
+          { src: '/icons/cat-any-v2.svg', sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/icons/cat-maskable-v2.svg', sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'maskable' },
+          { src: '/favicon-v2.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+        ],
+        shortcuts: [
+          { name: 'AI Tools', short_name: 'Tools', url: '/tools', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+          { name: 'MCP Servers', short_name: 'MCP', url: '/mcp-catalog', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+          { name: 'Leaderboard', short_name: 'Leaderboard', url: '/leaderboard', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+          { name: 'Prompts', short_name: 'Prompts', url: '/prompts', icons: [{ src: '/icons/cat-any-v2.svg', sizes: '192x192', type: 'image/svg+xml' }] },
+        ],
+        screenshots: [
+          { src: '/icons/cat-screenshot-narrow-v2.svg', sizes: '540x960', type: 'image/svg+xml', form_factor: 'narrow', label: 'Collective AI Tools cat' },
+          { src: '/icons/cat-screenshot-wide-v2.svg', sizes: '960x540', type: 'image/svg+xml', form_factor: 'wide', label: 'Collective AI Tools cat' },
+        ],
+      },
     })
   ],
   server: {

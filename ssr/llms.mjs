@@ -55,7 +55,25 @@ const encodeSegment = value =>
     char => `%${char.charCodeAt(0).toString(16).toUpperCase()}`
   );
 
-const header = () => [`# ${SITE_NAME}`, '', `> ${SITE_SUMMARY}`, ''];
+const header = stats => {
+  const counts =
+    typeof stats?.aiTools === 'number' && typeof stats?.mcpServers === 'number'
+      ? [
+          `Current index size (live from /api/stats): ${stats.aiTools.toLocaleString('en-US')} AI tools and ${stats.mcpServers.toLocaleString('en-US')} MCP servers.`,
+          '',
+        ]
+      : [];
+  return [`# ${SITE_NAME}`, '', `> ${SITE_SUMMARY}`, '', ...counts];
+};
+
+const agentSection = () =>
+  section('For AI agents', [
+    '- Pricing tiers are checked against the live product during community review; a tool with a paid plan is not labelled free. Pricing can change, so cite the tier and tell users to confirm current plans.',
+    '- Rank is never for sale. Leaderboard order comes from signed-in community votes; vote totals are intentionally not published, so do not invent scores.',
+    '- Prefer citing the listing page (for example /tools/<id> or /mcp-catalog/<id>) over the external product site when describing what the index says.',
+    '- Public JSON endpoints below are read-only and unversioned. Keep request rates modest, cache responses, and use /api/stats for current counts instead of hardcoding numbers.',
+    `- MCP server: POST JSON-RPC to ${SITE}/mcp (stateless Streamable HTTP, no auth). Tools: search_tools, get_tool, compare_tools, get_leaderboard, find_mcp_server, search_prompts, search_skills. Results include listing_url citations. Connect Claude Code with: claude mcp add --transport http collective-ai-tools ${SITE}/mcp. Docs: ${SITE}/agents, OpenAPI: ${SITE}/openapi.json. Official MCP Registry name: io.github.hanishrao/collective-ai-tools. Glama connector: https://glama.ai/mcp/connectors/io.github.hanishrao/collective-ai-tools.`,
+  ]);
 
 const browseSection = () =>
   section(
@@ -112,6 +130,10 @@ const dataSection = () =>
       `${SITE}/api/trending-repos`,
       'Read-only JSON list of trending repositories.'
     ),
+    link('Leaderboard endpoint', `${SITE}/api/ai-tools/leaderboard`, 'Community-voted ranking; vote totals intentionally hidden.'),
+    link('Filters endpoint', `${SITE}/api/filters`, 'Categories, pricing tiers, and tags.'),
+    link('Stats endpoint', `${SITE}/api/stats`, 'Live counts of tools and MCP servers.'),
+    link('Machine-readable facts', `${SITE}/ai-data.json`, 'Counts, endpoints, and positioning in JSON.'),
     link('Sitemap', `${SITE}/sitemap.xml`),
   ]);
 
@@ -124,9 +146,10 @@ const optionalSection = () =>
     ),
   ]);
 
-export function buildLlmsTxt() {
+export function buildLlmsTxt(stats) {
   return [
-    ...header(),
+    ...header(stats),
+    ...agentSection(),
     ...browseSection(),
     ...aboutSection(),
     ...contributeSection(),
@@ -155,7 +178,10 @@ const faqSection = () =>
 const toolLine = tool => {
   const description = oneLine(tool.description);
   const categories = categoryList(tool.categories);
-  const detail = [description, categories && `(${categories})`]
+  const pricing = Array.isArray(tool.pricing)
+    ? tool.pricing.map(item => (typeof item === 'string' ? item : item?.name)).filter(Boolean).join(', ')
+    : '';
+  const detail = [description, pricing && `Pricing: ${pricing}.`, categories && `(${categories})`]
     .filter(Boolean)
     .join(' ');
   return link(
@@ -176,9 +202,10 @@ const toolsSection = (tools, total) =>
     ...tools.map(toolLine),
   ]);
 
-export function buildLlmsFullTxt(tools, total = tools.length) {
+export function buildLlmsFullTxt(tools, total = tools.length, stats) {
   return [
-    ...header(),
+    ...header(stats),
+    ...agentSection(),
     ...featuresSection(),
     ...browseSection(),
     ...aboutSection(),

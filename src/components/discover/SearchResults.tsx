@@ -6,13 +6,14 @@ import { useDiscoverSearch } from './useDiscoverSearch';
 import { TYPE_ACCENT } from './theme';
 import type { DiscoverGroup } from './types';
 import { useAllFavorites } from '@/hooks/useFavorites';
+import { useLocale } from '@/lib/i18n';
 
 function GroupBody({ group }: { group: DiscoverGroup }) {
   if (group.status === 'loading') {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="overflow-hidden rounded-xl border border-black/10 dark:border-white/10">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="h-36 rounded-2xl bg-black/3 dark:bg-white/4 animate-pulse" />
+          <div key={i} className="h-[76px] animate-pulse border-b border-black/5 bg-black/[0.03] dark:border-white/5 dark:bg-white/[0.04]" />
         ))}
       </div>
     );
@@ -32,15 +33,16 @@ function GroupBody({ group }: { group: DiscoverGroup }) {
     );
   }
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {group.items.map((item) => (
-        <DiscoverCard key={`${item.type}-${item.id}`} item={item} />
+    <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e]">
+      {group.items.map((item, index) => (
+        <DiscoverCard key={`${item.type}-${item.id}`} item={item} rank={index + 1} showType={false} />
       ))}
     </div>
   );
 }
 
 export function SearchResults({ query, showFavorites }: { query: string; showFavorites?: boolean }) {
+  const { t } = useLocale();
   const { groups } = useDiscoverSearch(query);
   const { isFavoriteAny } = useAllFavorites();
   const visible = groups.filter((g) => g.status !== 'idle');
@@ -63,8 +65,8 @@ export function SearchResults({ query, showFavorites }: { query: string; showFav
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className={cn('h-2 w-2 rounded-full', accent.dot)} />
-                <h2 id={`discover-${group.type}`} className="text-lg font-bold text-gray-900 dark:text-white">
-                  {filteredGroup.label}
+                <h2 id={`discover-${group.type}`} className="text-lg font-black text-zinc-950 dark:text-zinc-50">
+                  {t(`type${group.type[0].toUpperCase()}${group.type.slice(1)}`)}
                   {filteredGroup.status === 'success' && (
                     <span className={cn('ml-2 text-sm font-semibold', accent.text)}>{filteredGroup.items.length}</span>
                   )}
@@ -74,7 +76,7 @@ export function SearchResults({ query, showFavorites }: { query: string; showFav
                 to={group.seeAllHref}
                 className={cn('group inline-flex items-center gap-1 text-sm font-medium', accent.text)}
               >
-                See all
+                {t('seeAll')}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>

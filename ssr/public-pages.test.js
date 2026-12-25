@@ -54,8 +54,8 @@ const getJson = vi.fn(async path => {
     return { data: tool, related: [{ ...tool, _id: 'related' }] };
   if (path.startsWith('/api/ai-tools/leaderboard'))
     return {
-      data: [{ ...tool, recordedViews: 12, rank: 1 }],
-      metric: 'recordedViews',
+      data: [{ ...tool, rank: 1 }],
+      metric: 'votes',
     };
   if (path.startsWith('/api/ai-tools'))
     return { data: [tool], pagination: { total: 1, totalPages: 1 } };
@@ -111,8 +111,7 @@ describe('public HTML', () => {
     ['/prompts', 'Explain this code clearly'],
     ['/skills', 'Example Skill'],
     ['/trending', 'Example Repo'],
-    ['/leaderboard', '12'],
-    ['/prompt-studio', 'Prompt Studio'],
+    ['/leaderboard', 'Rank 1'],
   ])(
     'delivers real content and exactly one self canonical for %s without JavaScript',
     async (path, content) => {
@@ -190,7 +189,7 @@ describe('public HTML', () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
-  it('treats missing tools as 404 and upstream failures as temporary 503', async () => {
+  it('treats missing tools as 404 and upstream failures as degraded 200', async () => {
     expect(
       (
         await loadPublicPage(`/tools/${id}`, async () => {
@@ -198,24 +197,72 @@ describe('public HTML', () => {
         })
       ).status
     ).toBe(404);
-    expect(
-      (
-        await loadPublicPage('/skills', async () => {
-          throw new Error('timeout');
-        })
-      ).status
-    ).toBe(503);
+    const degraded = await loadPublicPage('/skills', async () => {
+      throw Object.assign(new Error('rate limited'), { status: 429 });
+    });
+    expect(degraded.status).toBe(200);
+    expect(degraded.degraded).toBe(true);
+    expect(degraded.title).toContain('Skills');
     expect(
       (await loadPublicPage('/tools', async () => ({ invalid: true }))).status
-    ).toBe(503);
+    ).toBe(200);
+  });
+
+  it.each([
+    ['/tools', '/api/ai-tools?limit=48', 'tool'],
+    ['/mcp-catalog', '/api/mcp?limit=20', 'server'],
+  ])(
+    'SSR fetches only the first page on %s, never the whole catalog',
+    async (path, endpoint, prefix) => {
+      const limit = Number(endpoint.split('limit=')[1]);
+      const items = Array.from({ length: limit }, (_, index) => ({
+        _id: `${prefix}-${index}`,
+        id: `${prefix}-${index}`,
+        name: `${prefix} ${index}`,
+        description: 'Entry',
+        githubUrl: 'https://github.com/example/entry',
+      }));
+      const requested = [];
+      const page = await loadPublicPage(path, async url => {
+        requested.push(url);
+        return { data: items, pagination: { total: 1725, totalPages: 36 } };
+      });
+      expect(requested).toEqual([endpoint]);
+      expect(page.content).toContain(`${prefix} ${limit - 1}`);
+      const itemList = page.structuredData.find(
+        entity => entity['@type'] === 'CollectionPage'
+      );
+      expect(itemList.mainEntity.numberOfItems).toBe(limit);
+    }
+  );
+
+  it('category pages fetch by slug and report the pagination total', async () => {
+    const requested = [];
+    const page = await loadPublicPage(
+      '/tools',
+      async url => {
+        requested.push(url);
+        return { data: [tool], pagination: { total: 75, totalPages: 2 } };
+      },
+      { category: 'Writing' }
+    );
+    expect(requested).toEqual(['/api/ai-tools?limit=48&category=writing']);
+    expect(page.description).toContain('Browse 75 Writing AI tools');
+    expect(page.path).toBe('/tools?category=Writing');
   });
 
   it('does not fabricate leaderboard results when no activity exists', async () => {
     const page = await loadPublicPage('/leaderboard', async () => ({
       data: [],
-      metric: 'recordedViews',
+      metric: 'votes',
     }));
     expect(page.content).toContain('warming up');
+  });
+
+  it('renders the leaderboard ranked list without view counts', async () => {
+    const page = await loadPublicPage('/leaderboard', getJson);
+    expect(page.content).toContain('Rank 1');
+    expect(page.content).not.toMatch(/\d+ views|recorded/i);
   });
 
   it('keeps the homepage usable when an optional discovery source fails', async () => {
@@ -279,16 +326,16 @@ describe('public renderer HTTP boundary', () => {
       );
       expect(renderApp).toHaveBeenCalledWith(
         category ? '/tools?category=Writing' : '/tools',
-        { '/api/ai-tools?limit=1000': { data: [tool] } }
+        { [category ? '/api/ai-tools?limit=48&category=writing' : '/api/ai-tools?limit=48']: { data: [tool] } }
       );
       expect(res.statusCode).toBe(200);
       expect(res.body).toContain('data-rendered="react"');
-      expect(res.body).toContain('href="https://collectiveai.tools/tools"');
+      expect(res.body).toContain(category ? 'href="https://collectiveai.tools/tools?category=Writing"' : 'href="https://collectiveai.tools/tools"');
       expect(res.body).not.toContain('private-cookie');
       expect(res.body).not.toContain('ignore-me');
     }
   );
-  it('returns an uncached 503 if React rendering fails', async () => {
+  it('degrades to public HTML 200 if React rendering fails', async () => {
     const handler = createPublicHandler({
       readTemplate: async () => template,
       renderApp: async () => {
@@ -297,12 +344,13 @@ describe('public renderer HTTP boundary', () => {
     });
     const res = response();
     await handler(
-      { method: 'GET', query: { pagePath: '/prompt-studio' } },
+      { method: 'GET', query: { pagePath: '/about' } },
       res
     );
-    expect(res.statusCode).toBe(503);
-    expect(res.headers['Cache-Control']).toBe('no-store');
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['Cache-Control']).toContain('s-maxage=60');
     expect(res.body).not.toContain('Render failed');
+    expect(res.body).toContain('About Collective AI Tools');
   });
   it('uses only the configured API origin, never forwards user credentials, and caches public HTML', async () => {
     const fetchImpl = vi.fn(async () => ({
@@ -336,15 +384,17 @@ describe('public renderer HTTP boundary', () => {
     });
     expect(res.body).not.toContain('evil.com');
   });
-  it('does not cache upstream failures and refuses mutations', async () => {
+  it('serves degraded 200 on upstream 429 and refuses mutations', async () => {
     const handler = createPublicHandler({
       readTemplate: async () => template,
       fetchImpl: async () => ({ ok: false, status: 429 }),
     });
     const res = response();
     await handler({ method: 'GET', query: { pagePath: '/tools' } }, res);
-    expect(res.statusCode).toBe(503);
-    expect(res.headers['Cache-Control']).toBe('no-store');
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['Cache-Control']).toContain('s-maxage=60');
+    expect(res.body).toContain('AI Tools Directory');
+    expect(res.body).not.toContain('Temporarily unavailable');
     const denied = response();
     await handler({ method: 'POST', query: { pagePath: '/tools' } }, denied);
     expect(denied.statusCode).toBe(405);
@@ -353,7 +403,7 @@ describe('public renderer HTTP boundary', () => {
     const handler = createPublicHandler({ readTemplate: async () => template });
     const head = response();
     await handler(
-      { method: 'HEAD', query: { pagePath: '/prompt-studio' } },
+      { method: 'HEAD', query: { pagePath: '/about' } },
       head
     );
     expect(head.statusCode).toBe(200);
@@ -369,7 +419,7 @@ describe('public renderer HTTP boundary', () => {
       readTemplate: async () => {
         throw new Error('Missing template');
       },
-    })({ method: 'GET', query: { pagePath: '/prompt-studio' } }, missing);
+    })({ method: 'GET', query: { pagePath: '/about' } }, missing);
     expect(missing.statusCode).toBe(503);
     expect(missing.headers['Cache-Control']).toBe('no-store');
   });
@@ -469,7 +519,7 @@ describe('about and faq pages', () => {
 
 describe('site-wide and detail structured data', () => {
   it('adds Organization JSON-LD to every successful page', async () => {
-    for (const path of ['/', '/tools', '/about', '/prompt-studio']) {
+    for (const path of ['/', '/tools', '/about', '/faq']) {
       const { doc } = await render(path);
       expect(jsonLd(doc).map(d => d['@type'])).toContain('Organization');
     }
@@ -526,7 +576,7 @@ describe('homepage metadata', () => {
     for (const selector of [
       'meta[name="description"]',
       'meta[property="og:description"]',
-      'meta[property="twitter:description"]',
+      'meta[name="twitter:description"]',
     ])
       expect(doc.querySelector(selector).content).toBe(page.description);
   });

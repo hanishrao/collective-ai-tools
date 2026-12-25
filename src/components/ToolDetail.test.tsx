@@ -121,3 +121,26 @@ it('shows missing tools without recording a view and marks the page noindex', as
     expect.anything()
   );
 });
+
+it('offers an embeddable badge snippet linking to the tool page and copies it', async () => {
+  const user = userEvent.setup();
+  show();
+  await screen.findByRole('heading', { name: 'Existing Tool' });
+  expect(
+    screen.getByRole('heading', { name: 'Add a badge to your site' })
+  ).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: 'Featured on Collective AI Tools' })).toHaveAttribute(
+    'src',
+    '/badge-v2/tool/legacy.svg?theme=dark'
+  );
+  const snippet = screen.getByLabelText(/Badge HTML/) as HTMLTextAreaElement;
+  expect(snippet.value).toContain(
+    'href="https://collectiveai.tools/tools/legacy?utm_source=badge"'
+  );
+  expect(snippet.value).toContain(
+    'src="https://collectiveai.tools/badge-v2/tool/legacy.svg?theme=dark"'
+  );
+  await user.click(screen.getByRole('button', { name: 'Copy badge code' }));
+  expect(await navigator.clipboard.readText()).toBe(snippet.value);
+  expect(await screen.findByText('Copied badge code.')).toBeInTheDocument();
+});

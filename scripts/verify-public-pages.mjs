@@ -45,7 +45,7 @@ try {
       page.on('console', message => {
         if (message.type() === 'error' && /hydration|Minified React error|did not match/i.test(message.text())) errors.push(message.text());
       });
-      const paths = ['/', '/tools', `/tools/${id}`, '/mcp-catalog', '/mcp-catalog/example-mcp', '/prompts', '/skills', '/trending', '/leaderboard', '/prompt-studio', '/?q=example', '/tools?category=Writing', '/mcp-catalog?type=client'];
+      const paths = ['/', '/tools', `/tools/${id}`, '/mcp-catalog', '/mcp-catalog/example-mcp', '/prompts', '/skills', '/trending', '/leaderboard', '/?q=example', '/tools?category=Writing', '/mcp-catalog?type=client'];
       for (const path of paths) {
         if (javaScriptEnabled) scriptsReady = new Promise(resolve => { releaseScripts = resolve; });
         const response = await page.goto(base + path, { waitUntil: 'commit' });

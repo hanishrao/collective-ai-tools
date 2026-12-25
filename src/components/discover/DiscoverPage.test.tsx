@@ -5,6 +5,7 @@ import DiscoverPage from './DiscoverPage';
 
 vi.mock('./SearchResults', () => ({ SearchResults: ({ query }: { query: string }) => <div>results:{query}</div> }));
 vi.mock('./DiscoverBrowse', () => ({ DiscoverBrowse: () => <div>browse</div> }));
+vi.mock('./MascotLeaderboard', () => ({ MascotLeaderboard: () => null }));
 vi.mock('@/components/SEO', () => ({ default: () => null }));
 vi.mock('@/lib/analytics', () => ({ captureEvent: vi.fn() }));
 

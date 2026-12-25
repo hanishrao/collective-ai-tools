@@ -1,0 +1,290 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Collective AI Tools API",
+    "version": "1.0.0",
+    "description": "Read-only public JSON API for the open index of AI tools and MCP servers. Pricing tiers are checked during community review; leaderboard vote totals are intentionally not published. Agents should prefer the MCP endpoint at https://collectiveai.tools/mcp and cite listing pages.",
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://collectiveai.tools"
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "summary": "Collective MCP server (Streamable HTTP, JSON-RPC 2.0, stateless, no auth). Tools: search_tools, get_tool, compare_tools, get_leaderboard, find_mcp_server, search_prompts, search_skills.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "method": {
+                    "type": "string",
+                    "examples": [
+                      "initialize",
+                      "tools/list",
+                      "tools/call"
+                    ]
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response; tool results include listing_url citations"
+          }
+        }
+      }
+    },
+    "/api/ai-tools": {
+      "get": {
+        "summary": "List/search AI tools",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pricing",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/ai-tools/{id}": {
+      "get": {
+        "summary": "One AI tool by id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tool listing with pricing tier and categories"
+          }
+        }
+      }
+    },
+    "/api/ai-tools/leaderboard": {
+      "get": {
+        "summary": "Community-voted leaderboard (vote totals hidden)",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mcp": {
+      "get": {
+        "summary": "List/search MCP servers",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/prompts": {
+      "get": {
+        "summary": "List/search prompts",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/skills": {
+      "get": {
+        "summary": "List/search agent skills",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/trending-repos": {
+      "get": {
+        "summary": "Trending GitHub repositories",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        }
+      }
+    },
+    "/api/filters": {
+      "get": {
+        "summary": "Categories, pricing tiers, and tags",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        }
+      }
+    },
+    "/api/stats": {
+      "get": {
+        "summary": "Live counts of tools and MCP servers",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          }
+        }
+      }
+    }
+  }
+}

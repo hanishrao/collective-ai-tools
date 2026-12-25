@@ -5,25 +5,27 @@ export const SITE_NAME = 'Collective AI Tools';
 export const GITHUB_URL = 'https://github.com/hanishrao/collective-ai-tools';
 export const CONTRIBUTING_URL = `${GITHUB_URL}/blob/main/CONTRIBUTING.md`;
 export const TELEGRAM_URL = 'https://t.me/collectiveaitools';
-export const LOGO_URL = `${SITE}/logo.webp`;
+export const LOGO_URL = `${SITE}/mascot/head.webp`;
+export const OG_IMAGE_URL = `${SITE}/og-image.png?v=2`;
 
 export const HOME_DESCRIPTION =
-  'Search a community-curated, open-source directory of AI tools, MCP servers, prompts, agent skills, and trending GitHub repositories.';
+  'The open index of AI tools and MCP servers. Community curated, pricing checked, no pay-to-rank. Search tools, prompts, agent skills, and trending repositories.';
 
 export const SITE_SUMMARY =
-  'An open-source, community-curated directory of AI tools and resources for developers, researchers, and enthusiasts: AI tools, an MCP server catalog, prompts, agent skills, and trending GitHub repositories.';
+  'Collective AI Tools is the open index of AI tools and MCP servers: an open-source, community-curated directory with pricing tags checked during review and no pay-to-rank. It also lists prompts, agent skills, and trending GitHub repositories.';
 
 export const PAGES = [
   {
     path: '/tools',
     name: 'AI Tools Directory',
     description:
-      'Browse and search community-curated AI tools by category and pricing.',
+      'Browse AI tools by category and pricing tier. Community curated, pricing checked, no pay-to-rank.',
   },
   {
     path: '/mcp-catalog',
     name: 'MCP Catalog',
-    description: 'Model Context Protocol servers you can browse and search.',
+    description:
+      'Model Context Protocol servers and clients for Claude, Cursor, Codex, and other AI agents, with authors, categories, and GitHub stars.',
   },
   {
     path: '/prompts',
@@ -38,25 +40,26 @@ export const PAGES = [
   },
   {
     path: '/trending',
-    name: 'Trending Repositories',
-    description: 'Trending AI repositories on GitHub.',
+    name: 'Trending Repos, Models & Datasets',
+    description: 'Daily trending AI repositories on GitHub plus Hugging Face models and datasets ranked by trending score, downloads, and likes.',
   },
   {
     path: '/leaderboard',
     name: 'Leaderboard',
     description:
-      'AI tools ranked by cumulative recorded tool-page views, not unique visitors or quality ratings.',
+      'AI tools ranked by signed-in community votes. No pay-to-rank and vote totals are intentionally hidden.',
   },
   {
-    path: '/prompt-studio',
-    name: 'Prompt Studio',
-    description: 'Interactive editor for exploring prompt patterns.',
+    path: '/agents',
+    name: 'For Agents (MCP Server & API)',
+    description:
+      'Connect Claude, Cursor, or Codex to the index over MCP at collectiveai.tools/mcp: search tools with checked pricing, compare tools, find MCP servers, prompts, and skills. Read-only, no auth, cite the listing.',
   },
 ];
 
 export const ABOUT = {
   title: 'About Collective AI Tools',
-  lead: 'Collective AI Tools is an open-source, community-curated directory of AI tools and resources for developers, researchers, and enthusiasts. Anyone can contribute listings, and the code is published under the MIT license.',
+  lead: 'Collective AI Tools is the open index of AI tools and MCP servers: an open-source, community-curated directory for developers, researchers, and enthusiasts. Pricing tags are checked during review, rank is never for sale, and anyone can contribute listings under the MIT-licensed codebase.',
   featuresHeading: 'What you can do here',
   openSourceHeading: 'Open source and community',
   openSource: [
@@ -72,17 +75,27 @@ export const FAQ_ITEMS = [
   {
     question: 'What is Collective AI Tools?',
     answer:
-      'Collective AI Tools is an open-source, community-curated directory of AI tools and resources for developers, researchers, and enthusiasts. It brings tools, MCP servers, prompts, agent skills, and trending GitHub repositories into one searchable place.',
+      'Collective AI Tools is the open index of AI tools and MCP servers. It is an open-source, community-curated directory that brings tools, MCP servers, prompts, agent skills, and trending GitHub repositories into one searchable place for people and AI agents.',
   },
   {
     question: 'What can I find on Collective AI Tools?',
     answer:
-      'You can browse the AI tools directory by category, explore the MCP catalog, read and share prompts in the prompts library, discover agent skills for AI coding tools, follow trending AI repositories on GitHub, and see which tool pages are viewed most on the leaderboard.',
+      'You can browse the AI tools directory by category, explore the MCP catalog, read and share prompts in the prompts library, discover agent skills for AI coding tools, follow trending AI repositories on GitHub, and vote tools up or down on the leaderboard.',
   },
   {
     question: 'What is an MCP server and what is the MCP catalog?',
     answer:
       'The Model Context Protocol (MCP) is an open protocol that lets AI applications connect to external tools and data sources. An MCP server exposes such capabilities to an AI client. The MCP catalog on this site lists MCP servers you can browse and search.',
+  },
+  {
+    question: 'What does pricing checked mean?',
+    answer:
+      'Every listing declares a pricing tier such as Free, Freemium, Paid, or Open Source. Reviewers check that tag against the live product before a listing is merged, so a tool with a paid plan is not labelled free. Pricing can still change after review, so confirm current plans with the provider.',
+  },
+  {
+    question: 'Can a tool pay for a higher rank?',
+    answer:
+      'No. Collective AI Tools does not sell rank, votes, or verified status. Leaderboard order comes from signed-in community votes, and any future sponsorship would be labelled and kept separate from ranking.',
   },
   {
     question: 'How are tools curated?',
@@ -102,7 +115,7 @@ export const FAQ_ITEMS = [
   {
     question: 'How does the leaderboard work?',
     answer:
-      'The leaderboard ranks tools by cumulative recorded tool-page views. It does not measure unique visitors, weekly trends, or quality ratings. Older seeded counts are excluded, and tools with equal counts share a rank.',
+      'Signed-in users vote each tool up or down, one vote per account, and can change or remove it at any time. Tools are ranked by net votes, with recorded tool-page views breaking ties. Scores are not shown, so the ranking reflects the community rather than a number to chase.',
   },
   {
     question: 'What is on the Trending page?',
@@ -112,6 +125,6 @@ export const FAQ_ITEMS = [
   {
     question: 'Is there an API or a machine-readable version of the site?',
     answer:
-      'The site is built on read-only JSON endpoints that crawlers may fetch, such as /api/ai-tools, /api/mcp, /api/prompts, /api/skills, and /api/trending-repos. These endpoints are not a documented or versioned API, so keep request rates modest. A plain-text summary is available at /llms.txt and a fuller listing of tools at /llms-full.txt.',
+      'Agents can use the same public data as the website: read-only JSON at /api/ai-tools, /api/mcp, /api/prompts, /api/skills, /api/trending-repos, /api/ai-tools/leaderboard, /api/filters, and /api/stats. These endpoints are not a versioned API, so keep request rates modest and cite the listing page. A plain-text summary is at /llms.txt, a fuller listing at /llms-full.txt, and machine-readable facts at /ai-data.json.',
   },
 ];

@@ -29,7 +29,7 @@ describe('shared public React rendering', () => {
     });
     expect(html).toContain('Search tools, MCP servers, prompts, skills, repos');
     expect(html).toContain('Hydration test tool');
-    expect(html).toContain('actually worth using');
+    expect(html).toContain('actually worth');
     expect(html).not.toContain('public-ssr');
     expect(html).not.toContain('animate-pulse');
   });
@@ -68,14 +68,14 @@ describe('shared public React rendering', () => {
   it.each([
     [
       '/tools',
-      '/api/ai-tools?limit=1000',
+      '/api/ai-tools?limit=48',
       { data: [tool] },
       'Hydration test tool',
     ],
     [
       '/leaderboard',
       '/api/ai-tools/leaderboard',
-      { data: [{ ...tool, rank: 1, recordedViews: 42 }] },
+      { data: [{ ...tool, rank: 1 }], metric: 'votes' },
       'Hydration test tool',
     ],
     [
@@ -101,7 +101,7 @@ describe('shared public React rendering', () => {
     ],
     [
       '/prompts',
-      '/api/prompts?limit=50&sort=rating',
+      '/api/prompts?limit=500&sort=rating',
       {
         prompts: [
           {
@@ -132,7 +132,7 @@ describe('shared public React rendering', () => {
     ],
     [
       '/mcp-catalog',
-      '/api/mcp?limit=1000',
+      '/api/mcp?limit=20',
       {
         data: [
           {

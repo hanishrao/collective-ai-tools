@@ -76,6 +76,24 @@ jspm_packages/
 public/*
 !public/robots.txt
 !public/sitemap-pages.xml
+!public/mascot/
+!public/favicon.svg
+!public/favicon-v2.svg
+!public/offline.html
+!public/openapi.json
+!public/manifest-es.webmanifest
+!public/manifest-hi.webmanifest
+!public/manifest-zh.webmanifest
+!public/manifest-ja.webmanifest
+!public/icons/
+public/icons/*
+!public/icons/cat-any.svg
+!public/icons/cat-maskable.svg
+!public/icons/cat-any-v2.svg
+!public/icons/cat-maskable-v2.svg
+!public/icons/apple-touch-icon-v2.svg
+!public/icons/cat-screenshot-narrow-v2.svg
+!public/icons/cat-screenshot-wide-v2.svg
 
 # Storybook build outputs
 .out

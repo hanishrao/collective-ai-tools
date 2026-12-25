@@ -53,6 +53,8 @@ export interface MCPServer {
   requirements?: string[];
   documentation?: string;
   license?: string;
+  logoUrl?: string;
+  ogImageUrl?: string;
 }
 
 export interface AITool {
@@ -74,6 +76,10 @@ export interface AITool {
   pricingDetails?: string;
   pricingUrl?: string;
   pricingCheckedAt?: string;
+  logoUrl?: string;
+  ogImageUrl?: string;
+  recordedViews?: number;
+  websiteClicks?: number;
 }
 
 export interface APIResponse<T> {

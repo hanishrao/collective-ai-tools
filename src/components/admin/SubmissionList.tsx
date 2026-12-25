@@ -92,7 +92,7 @@ export default function SubmissionList() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Pending Submissions</h1>
+      <h1 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">Pending Submissions</h1>
 
       {categoryError && <p role="alert" className="text-red-600">{categoryError}</p>}
       {error && (
@@ -103,7 +103,7 @@ export default function SubmissionList() {
 
       {submissions.length === 0 ? (
         <Card>
-            <CardContent className="p-12 text-center text-gray-500">
+            <CardContent className="p-12 text-center text-sm font-medium text-zinc-500 dark:text-zinc-400">
                 No pending submissions found. Good job!
             </CardContent>
         </Card>
@@ -119,26 +119,26 @@ export default function SubmissionList() {
                                         {submission.type === 'mcp' ? <Code className="h-3 w-3" /> : <Wrench className="h-3 w-3" />}
                                         {submission.type === 'mcp' ? 'MCP Server' : submission.type === 'client' ? 'MCP Client' : 'AI Tool'}
                                     </Badge>
-                                    <span className="text-sm text-gray-500">
+                                    <span className="text-sm text-zinc-500">
                                         by {submission.user?.name} ({submission.user?.email})
                                     </span>
-                                    <span className="text-sm text-gray-400">
+                                    <span className="text-sm text-zinc-400">
                                         {new Date(submission.createdAt).toLocaleDateString()}
                                     </span>
                                 </div>
                                 <h3 className="text-xl font-bold">{submission.data.name}</h3>
-                                <p className="text-gray-600 dark:text-gray-300">{submission.data.description}</p>
-                                {submission.type === 'tool' && <details className="rounded-lg border border-gray-200 p-3 dark:border-gray-700">
+                                <p className="text-zinc-600 dark:text-zinc-300">{submission.data.description}</p>
+                                {submission.type === 'tool' && <details className="rounded-lg border border-black/10 bg-[#fbf8ef]/60 p-3 dark:border-white/10 dark:bg-[#100e0a]/60">
                                   <summary className="cursor-pointer text-sm font-medium">Review tool details</summary>
                                   <div className="mt-3 space-y-3 text-sm">
                                     {TOOL_DETAIL_LISTS.map(({ key, label }) => submission.data[key]?.length ? <div key={key}><h4 className="font-semibold">{label}</h4><ul className="list-disc pl-5">{submission.data[key]?.map((value, index) => <li key={index} className="whitespace-pre-wrap break-words">{value}</li>)}</ul></div> : null)}
                                     <p className="whitespace-pre-wrap">{submission.data.pricingDetails || 'No pricing notes supplied.'}</p>
-                                    {submission.data.pricingUrl && <a href={submission.data.pricingUrl} target="_blank" rel="noopener noreferrer" className="block text-blue-600 underline">Pricing source</a>}
+                                    {submission.data.pricingUrl && <a href={submission.data.pricingUrl} target="_blank" rel="noopener noreferrer" className="block text-amber-700 dark:text-amber-300 underline">Pricing source</a>}
                                     {submission.data.pricingCheckedAt && <p>Contributor checked pricing: {submission.data.pricingCheckedAt}</p>}
                                   </div>
                                 </details>}
                                 <div className="flex items-center gap-4 text-sm mt-2">
-                                     <a href={submission.data.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-blue-600 hover:underline">
+                                     <a href={submission.data.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-semibold text-amber-700 hover:underline dark:text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500 rounded-sm">
                                         <ExternalLink className="h-4 w-4" />
                                         View Resource
                                      </a>
@@ -169,7 +169,7 @@ export default function SubmissionList() {
                                 </Button>
                                 <Button 
                                     size="sm"
-                                    className="bg-green-600 hover:bg-green-700 text-white"
+                                    className="bg-zinc-950 text-amber-300 shadow-[2px_2px_0_#ffb020] hover:bg-zinc-900 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300"
                                     onClick={() => handleAction(submission._id, 'approve')}
                                     disabled={!!processingId || (submission.type === 'tool' && !selectedCategories[submission._id]?.length)}
                                 >

@@ -1,4 +1,4 @@
-export type DiscoverType = 'tool' | 'mcp' | 'prompt' | 'skill' | 'repo';
+export type DiscoverType = 'tool' | 'mcp' | 'prompt' | 'skill' | 'repo' | 'model' | 'dataset';
 
 export interface DiscoverItem {
   id: string;
@@ -10,6 +10,12 @@ export interface DiscoverItem {
   external: boolean;
   meta?: string;
   verified?: boolean;
+  pricing?: string;
+  category?: string;
+  logoUrl?: string;
+  externalUrl?: string;
+  stars?: number;
+  createdAt?: string;
 }
 
 export type GroupStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error';

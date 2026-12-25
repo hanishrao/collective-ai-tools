@@ -2,6 +2,10 @@
 
 First off, thank you for considering contributing! It's people like you that make Collective AI Tools such a great resource. We welcome any type of contribution, not only code.
 
+### Before you contribute: a quick star goes a long way
+
+Forking lets you edit, but starring is what helps the project grow. More stars push the repo higher in GitHub search and trending, so the tools you add get discovered by far more people. It takes one click and helps your contribution travel further.
+
 ## How Can I Contribute?
 
 The most common and impactful way to contribute is by adding new AI tools to our list.

@@ -42,20 +42,26 @@ async function renderSubmit() {
   return view;
 }
 
+const tiers = ['Enterprise', 'Free', 'Open Source'].map(name => ({ _id: name, name, slug: name }));
+
 describe('SubmitTool', () => {
   beforeEach(() => {
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => ({
         categories: [{ _id: 'dev', name: 'Developer Tools' }],
+        pricing: tiers,
       }),
     } as Response);
   });
 
-  it('asks anonymous visitors to sign in', async () => {
+  it('lets anonymous visitors fill the form with a preview, gating only submit', async () => {
     mockedUseAuth.mockReturnValue(authValue(null));
     await renderSubmit();
-    expect(screen.getByText('Sign in to Submit')).toBeInTheDocument();
+    expect(screen.getByLabelText('Listing preview')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Sign in to submit' })
+    ).toBeInTheDocument();
   });
 
   it('renders the submit form for signed-in users', async () => {
@@ -74,7 +80,7 @@ describe('SubmitTool', () => {
       if (url.includes('/api/filters')) {
         return {
           ok: true,
-          json: async () => ({ categories: [{ _id: 'dev', name: 'Developer Tools' }] }),
+          json: async () => ({ categories: [{ _id: 'dev', name: 'Developer Tools' }], pricing: tiers }),
         } as Response;
       }
       if (url.includes('/api/submissions') && init?.method === 'POST') {
@@ -96,10 +102,22 @@ describe('SubmitTool', () => {
     );
     await user.click(screen.getByPlaceholderText('Search and select categories...'));
     await user.click(screen.getByRole('button', { name: 'Developer Tools' }));
+    await user.click(screen.getByRole('button', { name: /Select pricing/ }));
+    await user.click(screen.getByRole('option', { name: 'Free' }));
     await user.click(screen.getByRole('button', { name: 'Submit Resource' }));
 
     await waitFor(() => {
       expect(screen.getByText('Submission Received!')).toBeInTheDocument();
     });
+  });
+
+  it('lists fetched pricing tiers except Enterprise', async () => {
+    mockedUseAuth.mockReturnValue(authValue(signedInUser));
+    await renderSubmit();
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: /Select pricing/ }));
+    expect(screen.getByRole('option', { name: 'Free' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Open Source' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Enterprise' })).not.toBeInTheDocument();
   });
 });

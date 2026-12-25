@@ -6,26 +6,21 @@
 
 import React, { useState, useEffect } from 'react';
 import { usePublicData } from '@/context/PublicDataContext';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { recordResourceClick } from '@/lib/engagement';
 import { withUtm } from '@/lib/outbound';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { 
   Search, 
   Filter, 
-  Code, 
   Globe, 
   ChevronDown,
   ExternalLink,
-  Terminal,
   User,
   ArrowUpDown,
   Database,
-  Zap,
-  TrendingUp,
   ArrowRight
 } from 'lucide-react';
 import PageHeader from './PageHeader';
@@ -33,6 +28,8 @@ import SEO from './SEO';
 import { listStructuredData } from '../../ssr/structured-data.mjs';
 import { fetchMCPServers, fetchFilters, MCPServer, FilterOption } from '@/lib/api';
 import { Select } from './ui/select';
+import { ListingLogo } from './listing/ListingLogo';
+import { Link } from 'react-router-dom';
 
 const MCPCatalog: React.FC = () => {
   const [params] = useSearchParams();
@@ -45,18 +42,14 @@ const MCPCatalog: React.FC = () => {
 
   // Data States
   const [categories, setCategories] = useState<FilterOption[]>([]);
-  const initial = usePublicData<{ data: MCPServer[]; pagination?: { total: number } }>('/api/mcp?limit=1000');
+  const initial = usePublicData<{ data: MCPServer[]; pagination?: { total: number } }>('/api/mcp?limit=20');
   const [displayedServers, setDisplayedServers] = useState<MCPServer[]>(initial?.data.slice(0, 20) ?? []);
   const [loading, setLoading] = useState(!initial);
-  const [popularMCP, setPopularMCP] = useState<MCPServer[]>([]);
-  const [trendingMCP, setTrendingMCP] = useState<MCPServer[]>([]);
   
   // Pagination State
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(Math.max(1, Math.ceil((initial?.pagination?.total ?? initial?.data.length ?? 0) / 20)));
   const ITEMS_PER_PAGE = 20;
-
-  const [loadingHighlights, setLoadingHighlights] = useState(true);
 
   // Initial Data Load (Filters & Highlights)
   useEffect(() => {
@@ -65,25 +58,6 @@ const MCPCatalog: React.FC = () => {
      
     }).catch(console.error);
 
-    const fetchHighlights = async () => {
-        try {
-            setLoadingHighlights(true);
-            const [popRes, trendRes] = await Promise.all([
-                fetch('/api/mcp?limit=3&sort=popular'),
-                fetch('/api/mcp?limit=3&sort=trending')
-            ]);
-            const popData = await popRes.json();
-            const trendData = await trendRes.json();
-            if (popData.data) setPopularMCP(popData.data);
-            if (trendData.data) setTrendingMCP(trendData.data);
-        } catch (error) {
-             
-            console.error('Failed to fetch highlights:', error);
-        } finally {
-            setLoadingHighlights(false);
-        }
-    };
-    fetchHighlights();
   }, []);
 
   // Debounce search
@@ -130,156 +104,82 @@ const MCPCatalog: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navigate = useNavigate();
 
-  const handleCardClick = (server: MCPServer) => {
-      const serverId = server.id || server._id;
-      navigate(`/mcp-catalog/${serverId}`);
-  };
-
-  const renderHighlightItem = (item: MCPServer, type: 'popular' | 'trending') => (
-    <div 
-      key={item._id || item.id}
-      role="button"
-      tabIndex={0}
-      aria-label={item.name}
-      onClick={() => handleCardClick(item)}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCardClick(item); } }}
-      className="group relative flex items-center gap-4 p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-gray-800 hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 cursor-pointer shadow-xs hover:shadow-md"
-    >
-      <div className={`shrink-0 h-10 w-10 rounded-lg flex items-center justify-center ${type === 'popular' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400'}`}>
-        {type === 'popular' ? <TrendingUp className="h-5 w-5" /> : <Zap className="h-5 w-5" />}
-      </div>
-      <div className="flex-1 min-w-0">
-        <h4 className="text-sm font-bold text-gray-900 dark:text-white truncate group-hover:text-blue-600 transition-colors">
-          {item.name}
-        </h4>
-        <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
-          {item.description}
-        </p>
-      </div>
-      <ArrowRight className="h-4 w-4 text-gray-300 group-hover:text-blue-500 transition-all transform group-hover:translate-x-1" />
-    </div>
-  );
-
-  const renderCard = (server: MCPServer) => (
-    <Card 
-        key={server._id || server.id} 
-        className="group hover:shadow-lg transition-all duration-300 h-full border hover:border-blue-200 dark:hover:border-blue-800 flex flex-col cursor-pointer"
-        onClick={() => handleCardClick(server)}
-    >
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-3 flex-1 overflow-hidden">
-            <div className="p-2.5 bg-emerald-50 dark:bg-emerald-900/30 rounded-lg text-emerald-600 dark:text-emerald-400 shrink-0">
-              {server.type === 'MCP Client' ? <Terminal className="h-5 w-5" /> : <Code className="h-5 w-5" />}
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <CardTitle className="text-base font-semibold truncate" title={server.name}>
-                  {server.name}
-                </CardTitle>
-                {server.isOfficial && (
-                  <Badge variant="secondary" className="px-1.5 py-0 h-5 text-[10px] bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-0">
-                    Official
-                  </Badge>
-                )}
-              </div>
-              <div className="flex items-center gap-2 mt-1 text-xs text-gray-500 dark:text-gray-400">
-                <span className="flex items-center gap-1">
-                  <User className="h-3 w-3" />
-                  {server.author}
-                </span>
-                {(server.stars || 0) > 0 && (
-                   <span className="flex items-center gap-1 ml-2 text-yellow-500">
-                     ★ {server.stars?.toLocaleString()}
-                   </span>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </CardHeader>
-      
-      <CardContent className="flex-1 flex flex-col pt-0 pb-4">
-        <CardDescription className="text-sm text-gray-600 dark:text-gray-300 mb-4 line-clamp-2 min-h-[2.5em]">
-          {server.description}
-        </CardDescription>
-        
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {server.tags?.slice(0, 3).map((tag) => (
-            <Badge key={tag} variant="outline" className="text-[10px] px-2 py-0.5 h-5 bg-gray-50/50 dark:bg-gray-800/50 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 font-normal">
-              {tag}
-            </Badge>
-          ))}
-          {(server.tags?.length || 0) > 3 && (
-            <Badge variant="outline" className="text-[10px] px-2 py-0.5 h-5 bg-gray-50/50 dark:bg-gray-800/50 text-gray-500 border-gray-200 dark:border-gray-700 font-normal">
-              +{(server.tags?.length ?? 0) - 3}
-            </Badge>
-          )}
-        </div>
-
-        <div className="mt-auto pt-4 flex items-center justify-between border-t border-gray-100 dark:border-gray-800">
-          <div className="flex items-center gap-2 text-xs text-gray-500">
-             <span className="flex items-center gap-1">
-                 {server.categories && server.categories.length > 0 && (
-                     <Badge variant="secondary" className="text-[10px] px-1.5 h-5 font-normal opacity-70">
-                        {server.categories[0].name}
-                     </Badge>
-                 )}
-             </span>
-          </div>
-          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()} role="presentation">
-            {server.url && (
-                <a
-                  href={withUtm(server.url)}
-                  onClick={() => { void recordResourceClick(server._id, selectedType === 'client' ? 'client' : 'mcp'); }}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-1.5 text-gray-400 hover:text-blue-600 transition-colors"
-                  title="Visit Website"
-                >
-                  <Globe className="h-4 w-4" />
-                </a>
+  const renderCard = (server: MCPServer, index: number) => {
+    const rank = (page - 1) * ITEMS_PER_PAGE + index + 1;
+    return (
+      <article
+        key={server._id || server.id}
+        className="group relative flex min-h-[76px] items-center gap-3 border-b border-black/8 bg-white px-3 py-3 transition-colors last:border-b-0 hover:bg-amber-50/70 dark:border-white/8 dark:bg-[#14120e] dark:hover:bg-amber-400/5 sm:gap-4 sm:px-4"
+      >
+        <span aria-label={`Rank ${rank}`} className={`w-8 shrink-0 text-center font-mono text-sm font-black tabular-nums ${rank <= 3 ? 'text-amber-600 dark:text-amber-300' : 'text-zinc-400 dark:text-zinc-500'}`}>
+          {String(rank).padStart(2, '0')}
+        </span>
+        <ListingLogo title={server.name} logoUrl={server.logoUrl} url={server.githubUrl ?? server.url} />
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <h3 className="min-w-0 text-[15px] font-bold leading-tight text-zinc-950 dark:text-zinc-50">
+              <Link
+                to={`/mcp-catalog/${server.id || server._id}`}
+                className="truncate after:absolute after:inset-0 focus:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-amber-500"
+              >
+                {server.name}
+              </Link>
+            </h3>
+            {server.isOfficial && (
+              <Badge className="border-0 bg-zinc-950 px-1.5 py-0 font-mono text-[10px] font-black uppercase text-amber-300 dark:bg-amber-400 dark:text-zinc-950">Official</Badge>
             )}
-            <a
-              href={server.githubUrl ? withUtm(server.githubUrl) : undefined}
-              onClick={() => { if (server.githubUrl) void recordResourceClick(server._id, selectedType === 'client' ? 'client' : 'mcp'); }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-              title="View Source"
-            >
+            <span className="rounded-[3px] border border-amber-600/40 bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-black uppercase text-amber-950 dark:border-amber-400/40 dark:bg-amber-400/15 dark:text-amber-200">
+              {server.location ?? server.type}
+            </span>
+          </div>
+          <p className="mt-0.5 line-clamp-1 text-sm text-zinc-600 dark:text-zinc-400">{server.description}</p>
+          <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 font-mono text-[11px] text-zinc-500">
+            <span className="inline-flex items-center gap-1"><User aria-hidden="true" className="h-3 w-3" />{server.author}</span>
+            {server.categories?.[0]?.name && <span className="truncate">{server.categories[0].name}</span>}
+            {(server.stars || 0) > 0 && <span className="font-bold text-amber-700 dark:text-amber-300">★ {server.stars?.toLocaleString()}</span>}
+            {server.tags?.slice(0, 2).map((tag) => <span key={tag} className="hidden truncate sm:inline">#{tag}</span>)}
+          </div>
+        </div>
+        <div className="relative z-10 flex shrink-0 items-center gap-1">
+          {server.url && (
+            <a href={withUtm(server.url)} onClick={() => { void recordResourceClick(server._id, selectedType === 'client' ? 'client' : 'mcp'); }} target="_blank" rel="noopener noreferrer" className="rounded-md p-2 text-zinc-400 hover:bg-black/5 hover:text-amber-700 dark:hover:bg-white/8 dark:hover:text-amber-300" title="Visit Website" aria-label={`Visit ${server.name} website`}>
+              <Globe className="h-4 w-4" />
+            </a>
+          )}
+          {server.githubUrl && (
+            <a href={withUtm(server.githubUrl)} onClick={() => { void recordResourceClick(server._id, selectedType === 'client' ? 'client' : 'mcp'); }} target="_blank" rel="noopener noreferrer" className="rounded-md p-2 text-zinc-400 hover:bg-black/5 hover:text-zinc-950 dark:hover:bg-white/8 dark:hover:text-zinc-50" title="View Source" aria-label={`View ${server.name} source`}>
               <ExternalLink className="h-4 w-4" />
             </a>
-          </div>
+          )}
+          <span aria-hidden="true" className="hidden items-center gap-1 text-sm font-semibold text-zinc-500 group-hover:text-amber-700 dark:group-hover:text-amber-300 sm:inline-flex">Details <ArrowRight className="h-4 w-4" /></span>
         </div>
-      </CardContent>
-    </Card>
-  );
+      </article>
+    );
+  };
 
   return (
     <>
       <SEO
-        title="MCP Catalog - Clients & Servers | Collective AI Tools"
-        description="Discover Model Context Protocol (MCP) clients and servers. A curated list of tools for building AI context-aware applications."
+        title="MCP Servers Catalog | Collective AI Tools"
+        description="Browse Model Context Protocol servers and clients for Claude, Cursor, Codex, and other AI agents, with authors, categories, and GitHub stars."
         keywords="MCP servers, MCP clients, Model Context Protocol, AI tools"
         url="https://collectiveai.tools/mcp-catalog"
         type="website"
-        structuredData={listStructuredData('MCP Catalog', '/mcp-catalog')}
+        structuredData={listStructuredData('MCP Servers Catalog', '/mcp-catalog', displayedServers.map(server => ({ name: server.name, path: `/mcp-catalog/${server.id || server._id}` })))}
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-12 pt-12">
         {/* Header */}
         <PageHeader 
             title="MCP Catalog"
-            description="Discover Model Context Protocol (MCP) clients and servers for your AI agents."
+            description="Model Context Protocol servers and clients for Claude, Cursor, Codex, and other AI agents."
             icon={Database}
-            accent="emerald"
+            accent="amber"
         />
 
         {/* Search and Filters */}
-        <div className="sticky top-20 z-30 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border border-gray-200 dark:border-gray-800 rounded-xl p-4 mb-8 shadow-xs">
+        <div className="sticky top-20 z-30 rounded-xl border border-black/10 bg-[#fbf8ef]/95 p-4 mb-8 shadow-[4px_4px_0_rgb(255_176_32/0.35)] backdrop-blur dark:border-white/10 dark:bg-[#100e0a]/95">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
@@ -380,7 +280,7 @@ const MCPCatalog: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e]">
                  {displayedServers.map(renderCard)}
             </div>
             
@@ -410,43 +310,6 @@ const MCPCatalog: React.FC = () => {
           </div>
         )}
 
-        {/* Highlights Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20 border-t border-gray-100 dark:border-gray-800 pt-12">
-            <div>
-                <div className="flex items-center gap-2 mb-4 px-1">
-                    <TrendingUp className="h-5 w-5 text-emerald-500" />
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">Popular Resources</h3>
-                </div>
-                <div className="space-y-3">
-                    {loadingHighlights ? (
-                        [1,2,3].map(i => <div key={i} className="h-20 rounded-xl bg-gray-100 dark:bg-white/5 animate-pulse" />)
-                    ) : popularMCP.length > 0 ? (
-                        popularMCP.map(item => renderHighlightItem(item, 'popular'))
-                    ) : (
-                        <div className="p-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-dashed border-gray-200 dark:border-gray-800 text-center text-sm text-gray-500">
-                            No popular items found.
-                        </div>
-                    )}
-                </div>
-            </div>
-            <div>
-                <div className="flex items-center gap-2 mb-4 px-1">
-                    <Zap className="h-5 w-5 text-amber-500" />
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">Trending MCP Tools</h3>
-                </div>
-                <div className="space-y-3">
-                    {loadingHighlights ? (
-                        [1,2,3].map(i => <div key={i} className="h-20 rounded-xl bg-gray-100 dark:bg-white/5 animate-pulse" />)
-                    ) : trendingMCP.length > 0 ? (
-                        trendingMCP.map(item => renderHighlightItem(item, 'trending'))
-                    ) : (
-                        <div className="p-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-dashed border-gray-200 dark:border-gray-800 text-center text-sm text-gray-500">
-                            No trending items this week.
-                        </div>
-                    )}
-                </div>
-            </div>
-        </div>
       </div>
     </>
   );

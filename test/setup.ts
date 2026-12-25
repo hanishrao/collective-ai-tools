@@ -46,11 +46,13 @@ const sessionStorageMock = {
 };
 global.sessionStorage = sessionStorageMock as Storage;
 
-global.IntersectionObserver = vi.fn().mockImplementation((_callback) => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}));
+class ObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+global.IntersectionObserver = ObserverStub as unknown as typeof IntersectionObserver;
 
 afterEach(() => {
   cleanup();
