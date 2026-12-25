@@ -59,7 +59,7 @@ export default function DiscoverPage() {
           <div className="min-w-0">
             <DiscoverHero />
 
-            <div className="mt-6 max-w-3xl max-sm:mt-4">
+            <div className="mt-7 max-w-3xl max-sm:mt-5">
               <div className="relative flex w-full items-center">
                 <MascotPeek />
                 <Search aria-hidden="true" className="pointer-events-none absolute left-4 z-10 h-5 w-5 text-zinc-500" />
@@ -76,7 +76,7 @@ export default function DiscoverPage() {
                 </kbd>
               </div>
 
-              <div className="-mx-4 mt-3 flex items-center gap-2 max-sm:mt-2 max-sm:gap-1.5 overflow-x-auto whitespace-nowrap px-4 text-sm [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&>*]:shrink-0">
+              <div className="-mx-4 mt-4 flex items-center gap-2 max-sm:mt-3 max-sm:gap-1.5 overflow-x-auto whitespace-nowrap px-4 text-sm [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&>*]:shrink-0">
                 {INTENTS.map((intent) => (
                   <button
                     key={intent.labelKey}
@@ -98,7 +98,7 @@ export default function DiscoverPage() {
         </div>
 
 
-        <div className="mt-8 max-sm:mt-5">
+        <div className="mt-5 max-sm:mt-4">
           {query.trim() ? <SearchResults query={query} showFavorites={showFavorites} /> : showFavorites ? <SavedFavorites /> : <DiscoverBrowse showFavorites={false} />}
         </div>
 

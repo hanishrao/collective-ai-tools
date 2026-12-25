@@ -170,12 +170,11 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
     <section aria-labelledby="discover-feed-title">
       <div className="mb-3 flex flex-col gap-3 max-sm:mb-2 max-sm:flex-row max-sm:items-center max-sm:justify-between max-sm:gap-2 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="pixel-label text-[11px] font-black text-amber-700 dark:text-amber-300 max-sm:hidden">{t('browseByType')}</p>
-          <h2 id="discover-feed-title" className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 max-sm:mt-0 max-sm:text-lg">
+          <h2 id="discover-feed-title" className="text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 max-sm:text-lg">
             {sort === 'newest' ? t('latestAdditions') : t('popularNow')}
           </h2>
         </div>
-        <div role="tablist" aria-label={t('browseByType')} className="inline-flex w-fit shrink-0 rounded-lg border border-black/10 bg-white p-1 max-sm:p-0.5 dark:border-white/10 dark:bg-[#14120e]">
+        <div role="tablist" aria-label={t('latestAdditions')} className="inline-flex w-fit shrink-0 rounded-lg border border-black/10 bg-white p-1 max-sm:p-0.5 dark:border-white/10 dark:bg-[#14120e]">
           {TABS.map((tab) => (
             <button
               key={tab.key}
