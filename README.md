@@ -1113,6 +1113,7 @@ Use these hashtags in search to filter out the tools
 
 ## Legal
 
+- [ALL AI FORMS](https://allaiforms.com/) - Catalog of U.S. state and federal forms, templates, contracts, letters and workflow guides, with a free read-only catalog API and remote MCP server for search. `#forms` `#mcp` `#freemium`
 - [Court Rules](https://www.courtrules.app) - Free reference for U.S. federal court rules, local rules, judge standing orders, and court holidays, with a deadline calculator and an MCP server. `#freemium`
 - [Derli Legal Search](https://www.derli.com.cn/) - 500 million legal data points for practitioners. `#paid`
 - [ExhibitView Legaltech Intelligence](https://mcp.exhibitview.net/) - Free, read-only MCP server for sourced legaltech funding rounds, acquisitions and legal conferences, with a source link on every record. `#free` `#opensource` `#mcp`
