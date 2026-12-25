@@ -76,6 +76,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
       : {},
   );
   const [sort, setSort] = useState<SortKey>('newest');
+  const [activeChip, setActiveChip] = useState<DiscoverType>('tool');
   const [expanding, setExpanding] = useState<Partial<Record<DiscoverType, boolean>>>({});
   const { isFavoriteAny } = useAllFavorites();
   const stateRef = useRef(state);
@@ -136,15 +137,34 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
     [expanding, fetchPage, sort],
   );
 
-  // Chips are plain jump links: no selected state, since two-column
-  // layout shows several sections at once and a highlight reads as a filter.
   const jumpTo = useCallback((type: DiscoverType) => {
+    setActiveChip(type);
     const node = document.getElementById(`browse-${type}`);
     if (!node) return;
     const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     node.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }, []);
 
+  // Scrollspy: highlight the chip of the section currently in view.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const type = entry.target.id.replace('browse-', '') as DiscoverType;
+            setActiveChip(type);
+          }
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+    for (const source of SOURCES) {
+      const node = document.getElementById(`browse-${source.type}`);
+      if (node) observer.observe(node);
+    }
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section aria-labelledby="discover-feed-title">
@@ -175,13 +195,20 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
 
       <div className="sticky top-14 z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto max-sm:mb-4 max-sm:gap-1.5 bg-[#fffaf0]/92 px-4 py-2 backdrop-blur max-sm:py-1.5 [scrollbar-width:none] dark:bg-[#100e0a]/92 sm:mx-0 sm:flex-wrap sm:px-0">
         {SOURCES.map((source) => {
+          const active = activeChip === source.type;
           const section = state[source.type];
           return (
             <button
               key={source.type}
               type="button"
+              aria-pressed={active}
               onClick={() => jumpTo(source.type)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:border-amber-500/50 hover:text-zinc-950 max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-1 max-sm:text-[13px] dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:text-zinc-50"
+              className={cn(
+                'inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-1 max-sm:text-[13px]',
+                active
+                  ? 'border-zinc-950 bg-zinc-950 text-white dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950'
+                  : 'border-black/10 bg-white text-zinc-600 hover:border-amber-500/50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:text-zinc-50',
+              )}
             >
               {chip(source.type)}
               {section?.loaded && section.total > 0 && (
@@ -192,14 +219,14 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
         })}
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-12">
+      <div className="space-y-12">
         {SOURCES.map((source) => {
           const section = state[source.type];
           const allItems = section?.items ?? [];
           const items = showFavorites ? allItems.filter((item) => isFavoriteAny(item.type, item.title)) : allItems;
           const title = sectionTitle(source.type, sort);
           return (
-            <section key={source.type} id={`browse-${source.type}`} aria-labelledby={`browse-${source.type}-title`} className={cn('min-w-0 scroll-mt-32', source.type === 'dataset' && 'lg:col-span-2')}>
+            <section key={source.type} id={`browse-${source.type}`} aria-labelledby={`browse-${source.type}-title`} className="scroll-mt-32">
               <div className="mb-3 flex items-end justify-between gap-3">
                 <h3 id={`browse-${source.type}-title`} className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
                   {title}
@@ -217,9 +244,9 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                 </Link>
               </div>
 
-              <div className={cn('overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]', source.type === 'dataset' && 'lg:grid lg:grid-cols-2')}>
+              <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]">
                 {items.map((item, index) => (
-                  <div key={`${item.type}-${item.id}`} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_76px]">
+                  <div key={`${item.type}-${item.id}`} className="[content-visibility:auto] [contain-intrinsic-size:auto_76px]">
                     <DiscoverCard
                       item={item}
                       rank={index + 1}
@@ -243,7 +270,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                   <button
                     type="button"
                     onClick={() => void showMore(source.type)}
-                    className="w-full border-t border-black/5 px-4 py-3.5 text-sm font-bold text-amber-700 transition-colors hover:bg-amber-50 dark:border-white/5 dark:text-amber-300 dark:hover:bg-white/5 lg:col-span-2"
+                    className="w-full border-t border-black/5 px-4 py-3.5 text-sm font-bold text-amber-700 transition-colors hover:bg-amber-50 dark:border-white/5 dark:text-amber-300 dark:hover:bg-white/5"
                   >
                     {t('showMore')} {chip(source.type)} ↓
                   </button>
