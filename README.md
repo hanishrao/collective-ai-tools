@@ -1502,6 +1502,7 @@ Use these hashtags in search to filter out the tools
 - [Not Human Search](https://nothumansearch.ai/) - Agent-first search engine indexing 8,000+ MCP servers and AI tools, ranked by agentic readiness. REST API + MCP server. `#free`
 - [search-console-mcp](https://github.com/sudomichael/search-console-mcp) - Google Search Console for any MCP client - 30-second login, no Google Cloud project. Read-only. `#opensource` `#mcp`
 - [ToolWorthy](https://www.toolworthy.ai/) - Discover and compare AI software by task and industry; free browsing with separate paid maker listings. `#freemium`
+- [ZoneIA](https://zoneia.fr/) - French-language directory of 480+ AI tools, with dated prices and their sources, comparisons, and a read-only API and remote MCP server without a key. `#free` `#mcp`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
