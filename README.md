@@ -973,6 +973,7 @@ Use these hashtags in search to filter out the tools
 - [Cover Letter Copilot](https://coverlettercopilot.ai/) - Your AI-Powered Cover Letter Generator `#freemium`
 - [Deepbrain AI](https://www.deepbrain.io/) - Innovate HR Process with AI Interview. `#paid`
 - [Greetigo](https://greetigo.com/employee-birthday-tracker) - Keeps a small team's birthdays and work anniversaries and emails the manager the day before and on the day, with an AI-drafted message ready. `#freemium`
+- [India Jobs MCP](https://apify.com/getascraper/india-job-inventory-feed) - Searches job listings from Naukri, Instahyre, Internshala and Apna and flags new or closed jobs, as a hosted MCP server for AI agents. Needs an Apify account. `#freemium` `#mcp`
 - [Interview Cat](https://mianshiya.com/) - Answer suggestions based on real-time listening. ``
 - [Interview Star](https://xingmian.com/) - Big data and algorithm interview modeling. `#paid`
 - [Jobs Every Hour](https://jobseveryhour.com/) - Free search of about 850,000 open jobs read from 25,000 employers' own career pages, with remote, entry-level, visa-sponsorship and salary filters, a free JSON API and a remote MCP server for AI assistants. `#free`
