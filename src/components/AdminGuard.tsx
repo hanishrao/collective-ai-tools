@@ -22,11 +22,11 @@ export default function AdminGuard() {
     return <Outlet />;
   }
 
-  // Maintainers may only review submissions. Their landing page (/admin) and
-  // every other /admin/* route redirect to the submissions queue.
+  // Maintainers review submissions and edit/delete listings. Their landing
+  // page (/admin) and every other /admin/* route redirect to submissions.
   if (user.role === 'maintainer') {
     const pathname = location.pathname.replace(/\/+$/, '') || '/';
-    if (pathname === '/admin/submissions') {
+    if (pathname === '/admin/submissions' || pathname === '/admin/listings') {
       return <Outlet />;
     }
     return <Navigate to="/admin/submissions" replace />;

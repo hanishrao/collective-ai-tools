@@ -54,7 +54,7 @@ export default function DiscoverPage() {
         type="website"
         structuredData={homeStructuredData()}
       />
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-6 max-sm:pt-3 sm:px-6 lg:px-8 lg:pt-8">
+      <div className="relative mx-auto max-w-[1440px] px-4 pb-20 pt-6 max-sm:pt-3 sm:px-6 lg:px-8 lg:pt-8">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
           <div className="min-w-0">
             <DiscoverHero />

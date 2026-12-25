@@ -33,6 +33,7 @@ const AdminGuard = lazy(() => import('./components/AdminGuard'));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
 const AdminOverview = lazy(() => import('./components/admin/AdminOverview'));
 const SubmissionList = lazy(() => import('./components/admin/SubmissionList'));
+const AdminListings = lazy(() => import('./components/admin/AdminListings'));
 const AdminUsers = lazy(() => import('./components/admin/AdminUsers'));
 const AdminPrompts = lazy(() => import('./components/admin/AdminPrompts'));
 const AdminMCPServers = lazy(() => import('./components/admin/resources/AdminMCPServers'));
@@ -176,6 +177,7 @@ function App() {
               <Route element={<AdminDashboard />}>
                 <Route index element={<AdminOverview />} />
                 <Route path="submissions" element={<SubmissionList />} />
+                <Route path="listings" element={<AdminListings />} />
                 <Route path="users" element={<AdminUsers />} />
                 <Route path="prompts" element={<AdminPrompts />} />
                 <Route path="resources/mcp-servers" element={<AdminMCPServers />} />

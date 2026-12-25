@@ -23,7 +23,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="border-t-4 border-amber-400 bg-zinc-950 text-zinc-100">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr] lg:px-8">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr] lg:px-8">
         <div>
           <Link to="/" className="flex items-center gap-2.5" aria-label="Collective AI Tools home">
             <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-[5px] bg-amber-400 shadow-[2px_2px_0_rgb(255_255_255/0.35)]">
@@ -78,7 +78,7 @@ const Footer: React.FC = () => {
         </nav>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-zinc-500 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-zinc-500 sm:px-6 lg:px-8">
           <p>© {currentYear} Collective AI Tools. {t('builtOpen')}</p>
           <LanguagePicker />
           <p className="font-mono">{t('pricingVerified')}</p>

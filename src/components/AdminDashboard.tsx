@@ -8,6 +8,7 @@ import {
   FileText,
   Settings,
   Puzzle,
+  List,
   Menu,
   X,
   LogOut
@@ -31,6 +32,11 @@ export default function AdminDashboard() {
       path: '/admin/submissions',
       label: 'Submissions',
       icon: FileText
+    },
+    {
+      path: '/admin/listings',
+      label: 'Listings',
+      icon: List
     },
     {
       path: '/admin/skills',
@@ -66,10 +72,11 @@ export default function AdminDashboard() {
     }
   ];
 
-  // Maintainers only review submissions, so that is the only nav entry they see.
+  // Maintainers review submissions and manage listings; those are their
+  // only nav entries.
   const isMaintainer = user?.role === 'maintainer';
   const visibleNavItems = isMaintainer
-    ? navItems.filter(item => item.path === '/admin/submissions')
+    ? navItems.filter(item => item.path === '/admin/submissions' || item.path === '/admin/listings')
     : navItems;
 
   return (

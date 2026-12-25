@@ -22,6 +22,7 @@ function renderAdmin(path: string) {
           <Route element={<AdminDashboard />}>
             <Route index element={<p>Overview page</p>} />
             <Route path="submissions" element={<p>Submissions page</p>} />
+            <Route path="listings" element={<p>Listings page</p>} />
             <Route path="users" element={<p>Users page</p>} />
           </Route>
         </Route>
@@ -36,9 +37,16 @@ it('sends a maintainer landing on /admin to submissions and shows only that nav 
   renderAdmin('/admin');
   expect(await screen.findByText('Submissions page')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Submissions/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Listings/ })).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: /Overview/ })).not.toBeInTheDocument();
   expect(screen.queryByRole('link', { name: /Users/ })).not.toBeInTheDocument();
   expect(screen.queryByRole('link', { name: /Settings/ })).not.toBeInTheDocument();
+});
+
+it('lets a maintainer open listings', async () => {
+  auth.role = 'maintainer';
+  renderAdmin('/admin/listings');
+  expect(await screen.findByText('Listings page')).toBeInTheDocument();
 });
 
 it('redirects a maintainer away from other admin routes', async () => {

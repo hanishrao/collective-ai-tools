@@ -169,7 +169,7 @@ const MCPCatalog: React.FC = () => {
         structuredData={listStructuredData('MCP Servers Catalog', '/mcp-catalog', displayedServers.map(server => ({ name: server.name, path: `/mcp-catalog/${server.id || server._id}` })))}
       />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-12 pt-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-12 pt-12">
         {/* Header */}
         <PageHeader 
             title="MCP Catalog"

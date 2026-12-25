@@ -128,7 +128,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#fbf8ef]/95 backdrop-blur dark:border-white/10 dark:bg-[#100e0a]/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-6">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-4 sm:px-6 lg:px-6">
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
