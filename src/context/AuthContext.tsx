@@ -1,11 +1,13 @@
     import React, { createContext, useContext, useState, useEffect } from 'react';
 
-interface User {
+export type UserRole = 'user' | 'maintainer' | 'admin';
+
+export interface User {
   id: string;
   name: string;
   email: string;
   avatar: string;
-  role: 'user' | 'admin';
+  role: UserRole;
 }
 
 interface AuthContextType {

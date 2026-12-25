@@ -3,6 +3,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, XCircle, ExternalLink, Code, Wrench, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { CategoryPicker } from '../submit/CategoryPicker';
 import type { CategoryOption } from '../submit/form';
 import { TOOL_DETAIL_LISTS } from '../submit/ToolDetailsFields';
@@ -34,6 +36,12 @@ export default function SubmissionList() {
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ kind: 'success' | 'warning'; text: string } | null>(null);
+  const [rejectTarget, setRejectTarget] = useState<Submission | null>(null);
+  const [emailSubject, setEmailSubject] = useState('');
+  const [emailBody, setEmailBody] = useState('');
+  const [sendEmail, setSendEmail] = useState(true);
+  const [rejectError, setRejectError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchSubmissions() {
@@ -64,25 +72,95 @@ export default function SubmissionList() {
       .catch(() => setCategoryError('Failed to load categories. Reload to try again.'));
   }, []);
 
-  async function handleAction(id: string, action: 'approve' | 'reject') {
+  async function handleApprove(id: string) {
     setProcessingId(id);
     setError(null);
+    setNotice(null);
     try {
-        const res = await fetch(`/api/admin/submissions/${id}/${action}`, {
+        const res = await fetch(`/api/admin/submissions/${id}/approve`, {
             method: 'POST',
-            ...(action === 'approve' ? {
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ categories: selectedCategories[id] || [] }),
-            } : {})
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ categories: selectedCategories[id] || [] }),
         });
         if (res.ok) {
             setSubmissions(prev => prev.filter(s => s._id !== id));
         } else {
             const data = await res.json().catch(() => ({}));
-            setError(data.error || data.details || `Failed to ${action} submission (${res.status})`);
+            setError(data.error || data.details || `Failed to approve submission (${res.status})`);
         }
     } catch (err) {
         setError(`Network error: ${err instanceof Error ? err.message : 'Unknown error'}`);
+    } finally {
+        setProcessingId(null);
+    }
+  }
+
+  function openRejectEditor(submission: Submission) {
+    const submitter = submission.user?.name || 'there';
+    setRejectTarget(submission);
+    setEmailSubject(`Your submission "${submission.data.name}" was not approved`);
+    setEmailBody([
+      `Hi ${submitter},`,
+      '',
+      `Thanks for submitting "${submission.data.name}" to Collective AI Tools. After review, we won't be adding it to the directory at this time.`,
+      '',
+      'This can happen when a listing does not fit the directory, duplicates an existing entry, or its pricing or details could not be verified. You are welcome to resubmit with more detail if things change.',
+      '',
+      'Thanks again for contributing,',
+      'The Collective AI Tools team',
+    ].join('\n'));
+    setSendEmail(true);
+    setRejectError(null);
+  }
+
+  useEffect(() => {
+    if (!rejectTarget) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !processingId) setRejectTarget(null);
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [rejectTarget, processingId]);
+
+  function closeRejectEditor() {
+    if (processingId) return;
+    setRejectTarget(null);
+    setRejectError(null);
+  }
+
+  async function handleReject() {
+    if (!rejectTarget) return;
+    const target = rejectTarget;
+    setProcessingId(target._id);
+    setRejectError(null);
+    setError(null);
+    setNotice(null);
+    try {
+        const res = await fetch(`/api/admin/submissions/${target._id}/reject`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ emailSubject, emailBody, sendEmail }),
+        });
+        if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            setRejectError(data.error || data.details || `Failed to reject submission (${res.status})`);
+            return;
+        }
+        const data = await res.json().catch(() => ({}));
+        setSubmissions(prev => prev.filter(s => s._id !== target._id));
+        setRejectTarget(null);
+        if (!sendEmail) {
+            setNotice({ kind: 'success', text: `Rejected "${target.data.name}" without sending an email.` });
+        } else if (data.emailSent === true) {
+            setNotice({ kind: 'success', text: `Rejected "${target.data.name}" and sent the rejection email to ${target.user?.email}.` });
+        } else {
+            setNotice({
+                kind: 'warning',
+                text: `Rejected "${target.data.name}", but the email was NOT sent. SMTP may not be configured on the backend.${data.emailError ? ` (${data.emailError})` : ''}`,
+            });
+        }
+    } catch (err) {
+        setRejectError(`Network error: ${err instanceof Error ? err.message : 'Unknown error'}`);
     } finally {
         setProcessingId(null);
     }
@@ -98,6 +176,16 @@ export default function SubmissionList() {
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
           {error}
+        </div>
+      )}
+      {notice && (
+        <div
+          role={notice.kind === 'warning' ? 'alert' : 'status'}
+          className={notice.kind === 'warning'
+            ? 'bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-lg dark:bg-amber-400/10 dark:border-amber-400/40 dark:text-amber-200'
+            : 'bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg dark:bg-emerald-500/10 dark:border-emerald-400/30 dark:text-emerald-200'}
+        >
+          {notice.text}
         </div>
       )}
 
@@ -161,7 +249,7 @@ export default function SubmissionList() {
                                     size="sm" 
                                     variant="outline"
                                     className="text-red-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
-                                    onClick={() => handleAction(submission._id, 'reject')}
+                                    onClick={() => openRejectEditor(submission)}
                                     disabled={!!processingId}
                                 >
                                     {processingId === submission._id ? <Loader2 className="h-4 w-4 animate-spin" /> : <XCircle className="h-4 w-4 mr-1" />}
@@ -170,7 +258,7 @@ export default function SubmissionList() {
                                 <Button 
                                     size="sm"
                                     className="bg-zinc-950 text-amber-300 shadow-[2px_2px_0_#ffb020] hover:bg-zinc-900 dark:bg-amber-400 dark:text-zinc-950 dark:shadow-[2px_2px_0_rgb(255_255_255/0.35)] dark:hover:bg-amber-300"
-                                    onClick={() => handleAction(submission._id, 'approve')}
+                                    onClick={() => handleApprove(submission._id)}
                                     disabled={!!processingId || (submission.type === 'tool' && !selectedCategories[submission._id]?.length)}
                                 >
                                     {processingId === submission._id ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle className="h-4 w-4 mr-1" />}
@@ -181,6 +269,81 @@ export default function SubmissionList() {
                     </CardContent>
                 </Card>
             ))}
+        </div>
+      )}
+
+      {rejectTarget && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
+          <button
+            type="button"
+            aria-label="Cancel rejection"
+            onClick={closeRejectEditor}
+            className="absolute inset-0 bg-black/55"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reject-dialog-title"
+            className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-black/10 bg-[#fffdf7] p-5 shadow-[4px_4px_0_rgb(255_176_32/0.45)] dark:border-white/10 dark:bg-[#14120e] sm:rounded-2xl sm:p-6"
+          >
+            <h2 id="reject-dialog-title" className="text-lg font-black text-zinc-950 dark:text-zinc-50">
+              Reject &ldquo;{rejectTarget.data.name}&rdquo;
+            </h2>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              Submitted by {rejectTarget.user?.name} ({rejectTarget.user?.email}). Edit the email below, or reject without sending one.
+            </p>
+            <div className="mt-4 space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="reject-email-subject" className="block text-sm font-semibold text-zinc-950 dark:text-zinc-50">Email subject</label>
+                <Input
+                  id="reject-email-subject"
+                  value={emailSubject}
+                  onChange={e => setEmailSubject(e.target.value)}
+                  disabled={!!processingId}
+                  autoFocus
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="reject-email-body" className="block text-sm font-semibold text-zinc-950 dark:text-zinc-50">Email body</label>
+                <Textarea
+                  id="reject-email-body"
+                  value={emailBody}
+                  onChange={e => setEmailBody(e.target.value)}
+                  disabled={!!processingId}
+                  rows={10}
+                />
+              </div>
+              <label htmlFor="reject-send-email" className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                <input
+                  id="reject-send-email"
+                  type="checkbox"
+                  checked={sendEmail}
+                  onChange={e => setSendEmail(e.target.checked)}
+                  disabled={!!processingId}
+                  className="h-4 w-4 shrink-0 accent-amber-500"
+                />
+                Send email to submitter
+              </label>
+              {rejectError && (
+                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-400/30 dark:bg-red-500/10 dark:text-red-300">
+                  {rejectError}
+                </p>
+              )}
+              <div className="flex flex-wrap justify-end gap-3 pt-1">
+                <Button variant="outline" onClick={closeRejectEditor} disabled={!!processingId}>
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => void handleReject()}
+                  disabled={!!processingId}
+                  className="bg-red-600 text-white shadow-[2px_2px_0_rgb(23_19_10/0.35)] hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-400"
+                >
+                  {processingId === rejectTarget._id ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  {sendEmail ? 'Reject & send mail' : 'Reject without email'}
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>

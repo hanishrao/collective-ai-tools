@@ -240,6 +240,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
                 </span>
               )}
               {user.role === 'admin' && <Link to="/admin" className="whitespace-nowrap text-xs font-bold text-amber-700 dark:text-amber-300">Admin</Link>}
+              {user.role === 'maintainer' && <Link to="/admin/submissions" className="whitespace-nowrap text-xs font-bold text-amber-700 dark:text-amber-300">Submissions</Link>}
               <button type="button" onClick={() => void logout().catch(() => undefined)} className="p-1.5 text-zinc-500 hover:text-red-600" title={t('logOut')} aria-label={t('logOut')}>
                 <LogOut className="h-4 w-4" />
               </button>
@@ -308,7 +309,9 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
                     <div className="flex items-center justify-between rounded-lg bg-black/5 p-3 dark:bg-white/8">
                       <div>
                         <p className="text-sm font-bold text-zinc-900 dark:text-zinc-50">{user.name}</p>
-                        <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-semibold text-amber-700 dark:text-amber-300">{t('myDashboard')}</Link>
+                        <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="block text-sm font-semibold text-amber-700 dark:text-amber-300">{t('myDashboard')}</Link>
+                        {user.role === 'admin' && <Link to="/admin" onClick={() => setIsMobileMenuOpen(false)} className="block text-sm font-semibold text-amber-700 dark:text-amber-300">Admin</Link>}
+                        {user.role === 'maintainer' && <Link to="/admin/submissions" onClick={() => setIsMobileMenuOpen(false)} className="block text-sm font-semibold text-amber-700 dark:text-amber-300">Submissions</Link>}
                       </div>
                       <button type="button" onClick={() => void logout().catch(() => undefined)} className="p-2 text-zinc-500 hover:text-red-600" aria-label={t('logOut')}>
                         <LogOut className="h-5 w-5" />
