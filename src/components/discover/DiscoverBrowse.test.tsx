@@ -70,7 +70,8 @@ describe('DiscoverBrowse stacked sections', () => {
     // Both sections remain visible after the jump.
     expect(screen.getByText('card:tool:Tool New')).toBeInTheDocument();
     expect(screen.getByText('card:repo:Repo One')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Repos/ })).toHaveAttribute('aria-pressed', 'true');
+    // Chips are plain jump links: no selected/pressed state.
+    expect(screen.getByRole('button', { name: /^Repos/ })).not.toHaveAttribute('aria-pressed');
   });
 
   it('re-fetches sections with the chosen sort', async () => {

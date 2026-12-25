@@ -76,7 +76,6 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
       : {},
   );
   const [sort, setSort] = useState<SortKey>('newest');
-  const [activeChip, setActiveChip] = useState<DiscoverType>('tool');
   const [expanding, setExpanding] = useState<Partial<Record<DiscoverType, boolean>>>({});
   const { isFavoriteAny } = useAllFavorites();
   const stateRef = useRef(state);
@@ -137,34 +136,15 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
     [expanding, fetchPage, sort],
   );
 
+  // Chips are plain jump links: no selected state, since two-column
+  // layout shows several sections at once and a highlight reads as a filter.
   const jumpTo = useCallback((type: DiscoverType) => {
-    setActiveChip(type);
     const node = document.getElementById(`browse-${type}`);
     if (!node) return;
     const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     node.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }, []);
 
-  // Scrollspy: highlight the chip of the section currently in view.
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const type = entry.target.id.replace('browse-', '') as DiscoverType;
-            setActiveChip(type);
-          }
-        }
-      },
-      { rootMargin: '-30% 0px -60% 0px' },
-    );
-    for (const source of SOURCES) {
-      const node = document.getElementById(`browse-${source.type}`);
-      if (node) observer.observe(node);
-    }
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section aria-labelledby="discover-feed-title">
@@ -195,20 +175,13 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
 
       <div className="sticky top-14 z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto max-sm:mb-4 max-sm:gap-1.5 bg-[#fffaf0]/92 px-4 py-2 backdrop-blur max-sm:py-1.5 [scrollbar-width:none] dark:bg-[#100e0a]/92 sm:mx-0 sm:flex-wrap sm:px-0">
         {SOURCES.map((source) => {
-          const active = activeChip === source.type;
           const section = state[source.type];
           return (
             <button
               key={source.type}
               type="button"
-              aria-pressed={active}
               onClick={() => jumpTo(source.type)}
-              className={cn(
-                'inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-1 max-sm:text-[13px]',
-                active
-                  ? 'border-zinc-950 bg-zinc-950 text-white dark:border-amber-400 dark:bg-amber-400 dark:text-zinc-950'
-                  : 'border-black/10 bg-white text-zinc-600 hover:border-amber-500/50 hover:text-zinc-950 dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:text-zinc-50',
-              )}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:border-amber-500/50 hover:text-zinc-950 max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-1 max-sm:text-[13px] dark:border-white/10 dark:bg-[#14120e] dark:text-zinc-300 dark:hover:text-zinc-50"
             >
               {chip(source.type)}
               {section?.loaded && section.total > 0 && (
