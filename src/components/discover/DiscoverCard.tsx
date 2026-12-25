@@ -66,16 +66,17 @@ export function DiscoverCard({
               </span>
             )}
           </h3>
-          <PricingBadge pricing={item.pricing} />
+        </div>
+        <p className="mt-0.5 line-clamp-1 text-sm text-zinc-600 dark:text-zinc-400">{item.subtitle}</p>
+        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+          {item.meta && <span className="truncate">{translateCategory(locale, item.meta)}</span>}
+          {item.meta && item.pricing && <span aria-hidden="true">·</span>}
+          <PricingBadge pricing={item.pricing} className="px-1.5 py-px text-[10px]" />
           {showType && (
             <span className="rounded-[3px] bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-amber-300 dark:bg-amber-400 dark:text-zinc-950">
               {t(`type${item.type[0].toUpperCase()}${item.type.slice(1)}`)}
             </span>
           )}
-        </div>
-        <p className="mt-0.5 line-clamp-1 text-sm text-zinc-600 dark:text-zinc-400">{item.subtitle}</p>
-        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
-          {item.meta && <span className="truncate">{translateCategory(locale, item.meta)}</span>}
           {item.stars ? (
             <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
               <Star aria-hidden="true" className="h-3 w-3 fill-current" />

@@ -213,7 +213,6 @@ function Rankings({ onRetry }: { onRetry: () => void }) {
                 <h2 className='min-w-0 break-words text-base font-bold group-hover:text-amber-700 dark:group-hover:text-amber-300'>
                   {tool.name}
                 </h2>
-                <PricingBadge pricing={tool.pricing?.[0]?.name} />
                 <ArrowUpRight
                   aria-hidden='true'
                   className='h-4 w-4 shrink-0 text-gray-400'
@@ -222,11 +221,20 @@ function Rankings({ onRetry }: { onRetry: () => void }) {
               <p className='mt-0.5 line-clamp-1 break-words text-sm text-zinc-600 dark:text-zinc-400'>
                 {cleanToolDescription(tool.description)}
               </p>
-              {Boolean(tool.categories?.length) && (
-                <p className='mt-1 break-words font-mono text-[11px] text-zinc-500'>
-                  {tool.categories?.map(category => category.name).join(' · ')}
-                </p>
-              )}
+              <div className='mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-zinc-500'>
+                {Boolean(tool.categories?.length) && (
+                  <span className='break-words'>
+                    {tool.categories?.map(category => category.name).join(' · ')}
+                  </span>
+                )}
+                {Boolean(tool.categories?.length) && tool.pricing?.[0]?.name && (
+                  <span aria-hidden='true'>·</span>
+                )}
+                <PricingBadge
+                  pricing={tool.pricing?.[0]?.name}
+                  className='px-1.5 py-px text-[10px]'
+                />
+              </div>
             </div>
           </Link>
           <div className='flex shrink-0 flex-col items-center justify-center gap-1 pr-3 sm:pr-6'>

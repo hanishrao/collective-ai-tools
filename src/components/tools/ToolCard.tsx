@@ -48,11 +48,12 @@ const ToolCard: React.FC<ToolCardProps> = ({
             {tool.name}
           </a>
         </h3>
-        <PricingBadge pricing={tool.pricing} />
       </div>
       <p className="mt-0.5 line-clamp-1 text-sm text-zinc-600 dark:text-zinc-400">{tool.description}</p>
-      <div className="mt-1 flex min-w-0 flex-wrap gap-x-2 font-mono text-[11px] text-zinc-500">
+      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-zinc-500">
         {tool.category && <span className="truncate">{tool.category}</span>}
+        {tool.category && tool.pricing && <span aria-hidden="true">·</span>}
+        <PricingBadge pricing={tool.pricing} className="px-1.5 py-px text-[10px]" />
         {tool.tags.filter((tag) => tag.toLowerCase() !== tool.pricing?.toLowerCase()).slice(0, 2).map((tag) => (
           <span key={tag} className="hidden truncate sm:inline">#{tag}</span>
         ))}
