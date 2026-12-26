@@ -8,7 +8,7 @@ import {
   ExternalLink,
   Eye,
 } from 'lucide-react';
-import type { AITool } from '@/lib/api';
+import { aiToolsEndpoint, type AITool } from '@/lib/api';
 import { captureEvent } from '@/lib/analytics';
 import { recordResourceClick } from '@/lib/engagement';
 import {
@@ -363,7 +363,7 @@ function ToolDetailContent({ id }: { id: string }) {
       setError('');
       try {
         const response = await fetch(
-          `/api/ai-tools/${encodeURIComponent(id)}`,
+          aiToolsEndpoint(`/api/ai-tools/${encodeURIComponent(id)}`),
           { signal: controller.signal }
         );
         if (!response.ok)

@@ -1,4 +1,4 @@
-import type { AITool, MCPServer } from '@/lib/api';
+import { aiToolsEndpoint, type AITool, type MCPServer } from '@/lib/api';
 import type { DiscoverItem, DiscoverType } from './types';
 import { toolPath } from '@/lib/toolDetails';
 import {
@@ -70,7 +70,9 @@ export function adaptHuggingFace(item: HuggingFaceItem, kind: HuggingFaceKind): 
 }
 
 async function getJson(url: string, signal: AbortSignal): Promise<any> {
-  const res = await fetch(url, { signal });
+  // aiToolsEndpoint adds lang=zh on zh pages for ai-tools reads only;
+  // search/browse for every other source passes through unchanged.
+  const res = await fetch(aiToolsEndpoint(url), { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }

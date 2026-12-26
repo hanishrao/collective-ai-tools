@@ -4,7 +4,23 @@
  * Collective AI Tools (https://collectiveai.tools)
  */
 
+// @ts-ignore shared plain-JS module also used by SSR
+import { parseLocalePath, withAiToolsLang } from '../../ssr/i18n.mjs';
+
 export const API_BASE_URL = '/api';
+
+/**
+ * Central ai-tools URL builder: on zh pages (locale from the URL prefix,
+ * e.g. /zh/tools) appends lang=zh so the backend returns Chinese listing
+ * descriptions. Every other locale/endpoint is returned unchanged.
+ */
+export function aiToolsEndpoint(endpoint: string): string {
+  const locale =
+    typeof window === 'undefined'
+      ? 'en'
+      : (parseLocalePath(window.location.pathname) as { locale: string }).locale;
+  return withAiToolsLang(endpoint, locale) as string;
+}
 
 export interface Pagination {
   total: number;
@@ -177,7 +193,7 @@ export async function fetchAITools(params: {
   if (params.pricing) query.set('pricing', params.pricing);
   if (params.sort) query.set('sort', params.sort);
 
-  const res = await fetchWithRetry(`${API_BASE_URL}/ai-tools?${query.toString()}`);
+  const res = await fetchWithRetry(aiToolsEndpoint(`${API_BASE_URL}/ai-tools?${query.toString()}`));
   if (!res.ok) throw new Error('Failed to fetch AI tools');
   return res.json();
 }

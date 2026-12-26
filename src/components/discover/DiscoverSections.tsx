@@ -5,6 +5,7 @@ import { DiscoverCard } from './DiscoverCard';
 import { adaptTool } from './sources';
 import type { DiscoverItem } from './types';
 import { fetchLeaderboard } from '@/lib/leaderboard';
+import { aiToolsEndpoint } from '@/lib/api';
 import { useLocale } from '@/lib/i18n';
 // @ts-ignore shared plain-JS module
 import { translateCategory } from '../../../ssr/i18n.mjs';
@@ -93,7 +94,7 @@ export function DiscoverSections() {
         ),
       )
       .catch(() => undefined);
-    fetch('/api/ai-tools?limit=5&page=1&sort=popular&pricing=free', { signal })
+    fetch(aiToolsEndpoint('/api/ai-tools?limit=5&page=1&sort=popular&pricing=free'), { signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j) => setFree((j.data ?? []).map(adaptTool)))
       .catch(() => undefined);

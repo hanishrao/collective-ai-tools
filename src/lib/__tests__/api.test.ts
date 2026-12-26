@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fetchFilters, fetchMCPServers, fetchAITools } from '../api';
+import { aiToolsEndpoint, fetchFilters, fetchMCPServers, fetchAITools } from '../api';
+// @ts-ignore shared plain-JS module also used by SSR
+import { withAiToolsLang } from '../../../ssr/i18n.mjs';
 
 const fetchMock = vi.mocked(fetch);
 
@@ -173,5 +175,41 @@ describe('api', () => {
       await assertion;
       expect(fetchMock).toHaveBeenCalledTimes(4);
     });
+  });
+});
+
+describe('ai-tools lang=zh URL building', () => {
+  afterEach(() => window.history.pushState({}, '', '/'));
+
+  it('appends lang=zh to ai-tools list/detail/leaderboard/search on zh, preserving params', () => {
+    expect(withAiToolsLang('/api/ai-tools?limit=12&sort=popular', 'zh'))
+      .toBe('/api/ai-tools?limit=12&sort=popular&lang=zh');
+    expect(withAiToolsLang('/api/ai-tools?limit=5&search=hello%20world', 'zh'))
+      .toBe('/api/ai-tools?limit=5&search=hello%20world&lang=zh');
+    expect(withAiToolsLang('/api/ai-tools/abc123', 'zh')).toBe('/api/ai-tools/abc123?lang=zh');
+    expect(withAiToolsLang('/api/ai-tools/leaderboard', 'zh')).toBe('/api/ai-tools/leaderboard?lang=zh');
+    expect(withAiToolsLang('/api/ai-tools?', 'zh')).toBe('/api/ai-tools?lang=zh');
+  });
+
+  it('does not duplicate lang and leaves other locales/endpoints untouched', () => {
+    expect(withAiToolsLang('/api/ai-tools?lang=zh&limit=5', 'zh')).toBe('/api/ai-tools?lang=zh&limit=5');
+    for (const locale of ['en', 'es', 'hi', 'ja'])
+      expect(withAiToolsLang('/api/ai-tools?limit=5', locale)).toBe('/api/ai-tools?limit=5');
+    expect(withAiToolsLang('/api/mcp?limit=5', 'zh')).toBe('/api/mcp?limit=5');
+    expect(withAiToolsLang('/api/prompts?limit=5', 'zh')).toBe('/api/prompts?limit=5');
+    expect(withAiToolsLang('/api/ai-tools/votes/mine', 'zh')).toBe('/api/ai-tools/votes/mine');
+    expect(withAiToolsLang('/api/ai-tools/abc123/vote', 'zh')).toBe('/api/ai-tools/abc123/vote');
+    expect(withAiToolsLang('/api/admin/ai-tools?limit=5', 'zh')).toBe('/api/admin/ai-tools?limit=5');
+  });
+
+  it('derives zh from the /zh URL prefix for client fetches', async () => {
+    window.history.pushState({}, '', '/zh/tools');
+    expect(aiToolsEndpoint('/api/ai-tools/leaderboard')).toBe('/api/ai-tools/leaderboard?lang=zh');
+    fetchMock.mockResolvedValue(mockResponse(listBody));
+    await fetchAITools({ limit: 48, search: 'agent' });
+    expect(fetchMock).toHaveBeenCalledWith('/api/ai-tools?limit=48&search=agent&lang=zh', {});
+
+    window.history.pushState({}, '', '/es/tools');
+    expect(aiToolsEndpoint('/api/ai-tools/leaderboard')).toBe('/api/ai-tools/leaderboard');
   });
 });

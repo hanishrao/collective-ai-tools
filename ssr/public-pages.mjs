@@ -25,7 +25,7 @@ import {
 } from './structured-data.mjs';
 import {
   ABOUT_I18N, FAQ_I18N, LOCALES, alternateLinks, localeByCode, localizePath,
-  pageMeta, parseLocalePath, t, translateCategory,
+  pageMeta, parseLocalePath, t, translateCategory, withAiToolsLang,
 } from './i18n.mjs';
 import { BLOG_DESCRIPTION, blogIndexJsonLd, blogPostingJsonLd } from './blog.mjs';
 import { loadBlogPosts } from './blog-loader.mjs';
@@ -345,16 +345,16 @@ export async function loadPublicPage(rawPath, getJson, query = {}) {
   if (typeof rawPath !== 'string' || !rawPath.startsWith('/'))
     return localizePage(failure('/', 404), 'en', '/');
   const { locale, path } = parseLocalePath(rawPath);
-  const result = await loadBasePublicPage(path, getJson, query);
+  const result = await loadBasePublicPage(path, getJson, query, locale);
   return localizePage(result, locale, path);
 }
 
-async function loadBasePublicPage(path, getJson, query = {}) {
+async function loadBasePublicPage(path, getJson, query = {}, locale = 'en') {
   if (!isPublicPath(path)) return failure('/', 404);
   try {
     if (path.startsWith('/tools/')) {
       const result = await getJson(
-        `/api/ai-tools/${encodeURIComponent(path.split('/')[2])}`
+        withAiToolsLang(`/api/ai-tools/${encodeURIComponent(path.split('/')[2])}`, locale)
       );
       const tool = result.data;
       if (
@@ -417,7 +417,7 @@ async function loadBasePublicPage(path, getJson, query = {}) {
       );
     if (path === '/') {
       const [tools, mcp, prompts, skills, repos, stats] = await Promise.all([
-        getJson('/api/ai-tools?limit=12&sort=popular'),
+        getJson(withAiToolsLang('/api/ai-tools?limit=12&sort=popular', locale)),
         getJson('/api/mcp?limit=12&sort=popular').catch(() => null),
         getJson('/api/prompts?limit=12&sort=rating').catch(() => null),
         getJson('/api/skills').catch(() => null),
@@ -462,7 +462,7 @@ async function loadBasePublicPage(path, getJson, query = {}) {
         .replace(/^-|-$/g, '');
       const result = await getJson(
         isTool
-          ? `/api/ai-tools?limit=48${category ? `&category=${encodeURIComponent(categorySlug)}` : ''}`
+          ? withAiToolsLang(`/api/ai-tools?limit=48${category ? `&category=${encodeURIComponent(categorySlug)}` : ''}`, locale)
           : '/api/mcp?limit=20'
       );
       const allItems = array(result.data);
@@ -557,7 +557,7 @@ async function loadBasePublicPage(path, getJson, query = {}) {
       );
     }
     if (path === '/leaderboard') {
-      const result = await getJson('/api/ai-tools/leaderboard');
+      const result = await getJson(withAiToolsLang('/api/ai-tools/leaderboard', locale));
       if (result.metric !== 'votes')
         throw new Error('Invalid leaderboard');
       const tools = array(result.data);
