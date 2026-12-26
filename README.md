@@ -1481,6 +1481,7 @@ Use these hashtags in search to filter out the tools
 - [Serplux](https://serplux.com/) - AI Growth Agents to Boost Traffic, Rankings & Sales - 24/7 `#paid`
 - [Surfer SEO](https://surferseo.com/) - SEO tool that helps users optimize their content for better search engine rankings. `#paid`
 - [The SEO Agent](https://www.theseoagent.ai) - Finds keywords with real search data, shows an outline to approve, writes a fact-checked article, publishes to WordPress, Webflow, Shopify, Ghost, and others, and has a hosted MCP server. `#paid` `#seo` `#mcp`
+- [UseAITools](https://useaitools.me/audit/) - B2B `/llms.txt`, Markdown content-negotiation, and JSON-LD `@graph` auditor for checking AI search readiness on documentation sites. `#free` `#seo` `#geo`
 - [Verand](https://verand.ai/) - Writes articles from your own expertise, blocks non-compliant claims before they publish, and tracks your rankings and mentions in AI answers. `#paid` `#seo`
 
 **[⬆️ Back to Top](#table-of-contents)**
