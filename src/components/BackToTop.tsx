@@ -50,8 +50,8 @@ const BackToTop: React.FC<BackToTopProps> = ({
     <button
       onClick={scrollToTop}
       className={cn(
-        "fixed bottom-5 right-5 z-50 sm:bottom-8 sm:right-8",
-        "relative h-12 w-12 rounded-md p-1",
+        "fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-50 sm:bottom-8 sm:right-8",
+        "h-12 w-12 rounded-md p-1",
         "bg-zinc-950 text-amber-300 dark:bg-amber-400 dark:text-zinc-950",
         "shadow-[3px_3px_0_#ffb020] dark:shadow-[3px_3px_0_rgb(255_255_255/0.35)]",
         "transition-transform duration-200 ease-in-out motion-reduce:transition-none",

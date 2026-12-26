@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
   const link = 'inline-flex min-h-10 items-center text-sm text-zinc-300 transition-colors hover:text-amber-300';
 
   return (
-    <footer className="border-t-4 border-amber-400 bg-[#100e0a] text-zinc-100">
+    <footer className="border-t-4 border-amber-400 bg-[#100e0a] pb-[env(safe-area-inset-bottom)] text-zinc-100 shadow-[0_100vh_0_0_#100e0a]">
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr] lg:gap-10 lg:px-8">
         <div className="col-span-2 lg:col-span-1">
           <Link to="/" className="flex items-center gap-2.5" aria-label="Collective AI Tools home">
