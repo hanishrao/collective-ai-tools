@@ -202,12 +202,12 @@ function Rankings({ onRetry }: { onRetry: () => void }) {
             className='group flex min-w-0 flex-1 items-start gap-3 p-4 transition-colors hover:bg-gray-50 focus-visible:outline-offset-[-4px] focus-visible:outline-amber-500 sm:gap-6 sm:p-6 dark:hover:bg-gray-700/40'
           >
             <span
-              className={`w-8 shrink-0 text-center font-mono text-sm font-black tabular-nums ${tool.rank <= 3 ? 'text-amber-600 dark:text-amber-300' : 'text-zinc-400 dark:text-zinc-500'}`}
+              className={`w-6 shrink-0 text-center font-mono text-xs font-black tabular-nums sm:w-8 sm:text-sm ${tool.rank <= 3 ? 'text-amber-600 dark:text-amber-300' : 'text-zinc-400 dark:text-zinc-500'}`}
               aria-label={`Rank ${tool.rank}`}
             >
               {String(tool.rank).padStart(2, '0')}
             </span>
-            <ListingLogo title={tool.name} logoUrl={tool.logoUrl} url={tool.website ?? tool.url} />
+            <ListingLogo title={tool.name} logoUrl={tool.logoUrl} url={tool.website ?? tool.url} className="h-12 w-12 text-sm sm:h-11 sm:w-11 sm:text-[13px]" />
             <div className='min-w-0 flex-1'>
               <div className='flex items-center gap-2'>
                 <h2 className='min-w-0 break-words text-base font-bold group-hover:text-amber-700 dark:group-hover:text-amber-300'>
@@ -218,10 +218,10 @@ function Rankings({ onRetry }: { onRetry: () => void }) {
                   className='h-4 w-4 shrink-0 text-gray-400'
                 />
               </div>
-              <p className='mt-0.5 line-clamp-1 break-words text-sm text-zinc-600 dark:text-zinc-400'>
+              <p className='mt-1 line-clamp-2 break-words text-sm leading-snug sm:mt-0.5 sm:line-clamp-1 text-zinc-600 dark:text-zinc-400'>
                 {cleanToolDescription(tool.description)}
               </p>
-              <div className='mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-zinc-500'>
+              <div className='mt-1.5 flex min-w-0 flex-nowrap items-center gap-x-2 overflow-hidden font-mono text-xs sm:mt-1 sm:flex-wrap sm:text-[11px] text-zinc-500'>
                 {Boolean(tool.categories?.length) && (
                   <span className='break-words'>
                     {tool.categories?.map(category => category.name).join(' · ')}
@@ -232,7 +232,7 @@ function Rankings({ onRetry }: { onRetry: () => void }) {
                 )}
                 <PricingBadge
                   pricing={tool.pricing?.[0]?.name}
-                  className='px-1.5 py-px text-[10px]'
+                  className='shrink-0 px-1.5 py-px text-[11px] sm:text-[10px]'
                 />
               </div>
             </div>

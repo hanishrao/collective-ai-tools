@@ -1092,14 +1092,14 @@ body:not([data-theme='dark']) .ml-layer {
 /* Phone entry point: the cat's head sits behind the search box so the box hides its chin. */
 .ml-peek {
   position: absolute;
-  right: 1.25rem;
-  bottom: calc(100% - 14px);
+  right: 0.75rem;
+  bottom: calc(100% - 10px);
   z-index: 0;
   -webkit-tap-highlight-color: transparent;
 }
 .ml-peek-head {
   display: block;
-  width: 80px;
+  width: 56px;
   height: auto;
   image-rendering: pixelated;
 }
@@ -1109,6 +1109,7 @@ body:not([data-theme='dark']) .ml-layer {
   border-radius: 6px;
 }
 .ml-peek-hint {
+  display: none;
   left: auto;
   right: calc(100% + 12px);
   top: 4px;

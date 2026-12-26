@@ -49,12 +49,12 @@ const ALL_LINKS = [
 
 function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400">
+    <span className="flex items-center gap-2 sm:gap-2.5">
+      <span className="flex h-8 w-8 items-center sm:h-9 sm:w-9 justify-center overflow-hidden rounded-[5px] bg-zinc-950 shadow-[2px_2px_0_#ffb020] dark:bg-amber-400">
         <img src="/favicon-v2.svg" alt="" width={36} height={36} className="h-full w-full object-cover [image-rendering:pixelated]" />
       </span>
       <span className="leading-none">
-        <span className="block whitespace-nowrap text-[15px] font-black tracking-tight text-zinc-950 dark:text-zinc-50">Collective AI</span>
+        <span className="block whitespace-nowrap text-[13px] font-black tracking-tight sm:text-[15px] text-zinc-950 dark:text-zinc-50">Collective AI</span>
         <span className="mt-0.5 block font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-amber-700 dark:text-amber-300">Tools</span>
       </span>
     </span>
@@ -128,11 +128,11 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#fbf8ef]/95 backdrop-blur dark:border-white/10 dark:bg-[#100e0a]/95">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-4 sm:px-6 lg:px-6">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-1.5 px-3 sm:gap-2 sm:px-6 lg:px-6">
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
-          className="-ml-2 rounded-md p-2 text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8 lg:hidden"
+          className="-ml-1.5 rounded-md p-1.5 text-zinc-700 hover:bg-black/5 dark:text-zinc-200 dark:hover:bg-white/8 lg:hidden"
           aria-label={t('openMenu')}
         >
           <Menu className="h-6 w-6" />
@@ -201,7 +201,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
           </div>
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={() => {
@@ -224,7 +224,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPath }) => {
           >
             {t('submitTool')}
           </Link>
-          <button type="button" onClick={toggleTheme} className="rounded-md p-2 text-zinc-600 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/8" aria-label={t('toggleTheme')} title={t('toggleTheme')}>
+          <button type="button" onClick={toggleTheme} className="-mr-1 rounded-md p-1.5 text-zinc-600 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/8 sm:mr-0 sm:p-2" aria-label={t('toggleTheme')} title={t('toggleTheme')}>
             <Sun aria-hidden="true" className="h-5 w-5 dark:hidden" />
             <Moon aria-hidden="true" className="hidden h-5 w-5 dark:block" />
           </button>

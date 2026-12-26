@@ -38,7 +38,7 @@ export function LanguagePicker({ compact = false }: { compact?: boolean }) {
         }}
         className={
           compact
-            ? 'h-9 w-[58px] shrink-0 rounded-md border border-black/10 bg-white px-1 text-[11px] sm:w-[76px] sm:px-1.5 sm:text-xs font-bold text-zinc-700 dark:border-white/10 dark:bg-[#1a1711] dark:text-zinc-200'
+            ? 'h-9 w-[50px] shrink-0 rounded-md border border-black/10 bg-white px-1 text-[11px] sm:w-[76px] sm:px-1.5 sm:text-xs font-bold text-zinc-700 dark:border-white/10 dark:bg-[#1a1711] dark:text-zinc-200'
             : 'rounded-md border border-white/15 bg-zinc-900 px-2 py-1.5 text-sm font-semibold text-zinc-100'
         }
       >

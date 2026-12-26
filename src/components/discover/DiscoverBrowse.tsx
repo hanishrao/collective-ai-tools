@@ -230,11 +230,6 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
               <div className="mb-3 flex items-end justify-between gap-3">
                 <h3 id={`browse-${source.type}-title`} className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
                   {title}
-                  {section?.loaded && section.total > 0 && (
-                    <span className="ml-2 align-middle font-mono text-xs font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">
-                      {section.total.toLocaleString(locale === 'zh' ? 'zh-CN' : locale)}
-                    </span>
-                  )}
                 </h3>
                 <Link
                   to={source.seeAllHref}
@@ -246,7 +241,7 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
 
               <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[4px_4px_0_rgb(23_19_10/0.08)] dark:border-white/10 dark:bg-[#14120e] dark:shadow-[4px_4px_0_rgb(255_176_32/0.16)]">
                 {items.map((item, index) => (
-                  <div key={`${item.type}-${item.id}`} className="[content-visibility:auto] [contain-intrinsic-size:auto_76px]">
+                  <div key={`${item.type}-${item.id}`} className="[content-visibility:auto] [contain-intrinsic-size:auto_92px] sm:[contain-intrinsic-size:auto_76px]">
                     <DiscoverCard
                       item={item}
                       rank={index + 1}
