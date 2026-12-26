@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -8,6 +8,7 @@ import { usePublicData } from '@/context/PublicDataContext';
 import type { DiscoverItem, DiscoverType } from './types';
 import { useAllFavorites } from '@/hooks/useFavorites';
 import CatLoading from '@/components/pwa/CatLoading';
+import { SponsorCard } from '@/components/SponsorCard';
 import { useLocale } from '@/lib/i18n';
 
 const CHIP_KEYS: Record<DiscoverType, string> = {
@@ -226,7 +227,8 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
           const items = showFavorites ? allItems.filter((item) => isFavoriteAny(item.type, item.title)) : allItems;
           const title = sectionTitle(source.type, sort);
           return (
-            <section key={source.type} id={`browse-${source.type}`} aria-labelledby={`browse-${source.type}-title`} className="scroll-mt-32">
+            <Fragment key={source.type}>
+            <section id={`browse-${source.type}`} aria-labelledby={`browse-${source.type}-title`} className="scroll-mt-32">
               <div className="mb-3 flex items-end justify-between gap-3">
                 <h3 id={`browse-${source.type}-title`} className="text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
                   {title}
@@ -277,6 +279,8 @@ export function DiscoverBrowse({ showFavorites }: { showFavorites?: boolean }) {
                 </p>
               )}
             </section>
+            {source.type === 'tool' && <SponsorCard />}
+            </Fragment>
           );
         })}
       </div>

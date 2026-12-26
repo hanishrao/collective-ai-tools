@@ -9,6 +9,7 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import SEO from './SEO';
 import GiscusComments from './GiscusComments';
+import { SponsorCard } from './SponsorCard';
 import { blogPosts, formatBlogDate, getBlogPost, type BlogPost } from '../lib/blog';
 // @ts-ignore shared plain-JS modules also used by SSR
 import { BLOG_DESCRIPTION, blogIndexJsonLd, blogPostingJsonLd } from '../../ssr/blog.mjs';
@@ -165,6 +166,15 @@ const markdownComponents: Components = {
   ),
 };
 
+// Split after the first h2 section so the sponsor card sits mid-article;
+// short posts without two h2s render whole, card after the body.
+function splitBlogBody(body: string): [string, string] {
+  const headings = [...body.matchAll(/^## /gm)];
+  if (headings.length < 2) return [body, ''];
+  const at = headings[1].index;
+  return [body.slice(0, at), body.slice(at)];
+}
+
 export function BlogPostPage() {
   const { slug } = useParams();
   const post = getBlogPost(slug);
@@ -233,9 +243,22 @@ export function BlogPostPage() {
         </div>
 
         <div className='text-[17px] leading-[1.75] text-zinc-700 dark:text-zinc-200'>
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-            {post.body}
-          </ReactMarkdown>
+          {(() => {
+            const [first, rest] = splitBlogBody(post.body);
+            return (
+              <>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                  {first}
+                </ReactMarkdown>
+                <SponsorCard compact />
+                {rest && (
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                    {rest}
+                  </ReactMarkdown>
+                )}
+              </>
+            );
+          })()}
         </div>
 
         <GiscusComments />
