@@ -11,7 +11,7 @@ export function createPreviewServer({ fetchImpl = globalThis.fetch, dist = resol
   const readTemplate = () => readFile(resolve(dist, 'app-shell.html'), 'utf8');
   const render = createPublicHandler({ readTemplate, fetchImpl, renderApp });
   const renderText = createTextHandler({ fetchImpl });
-  const textKinds = { '/llms.txt': 'llms', '/llms-full.txt': 'llms-full', '/sitemap.xml': 'sitemap', '/ai-data.json': 'ai-data', '/ai-manifest.json': 'ai-manifest' };
+  const textKinds = { '/llms.txt': 'llms', '/llms-full.txt': 'llms-full', '/sitemap.xml': 'sitemap', '/ai-data.json': 'ai-data', '/ai-manifest.json': 'ai-manifest', '/blog/rss.xml': 'blog-rss' };
   return createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');

@@ -54,6 +54,7 @@ const Footer: React.FC = () => {
           <ul className="mt-2 space-y-0.5">
             <li><Link className={link} to="/about">{t('about')}</Link></li>
             <li><Link className={link} to="/faq">{t('faq')}</Link></li>
+            <li><Link className={link} to="/blog">{t('blog')}</Link></li>
             <li><Link className={link} to="/submit">{t('submitATool')}</Link></li>
             <li><Link className={link} to="/badge">{t('getBadge')}</Link></li>
             <li><a className={link} href="https://github.com/hanishrao/collective-ai-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li>

@@ -452,7 +452,7 @@ describe('deployment crawl configuration', () => {
     ).toContain('/api/render-public');
     expect(config.rewrites.at(-1).destination).toBe('/app-shell.html');
     expect(config.functions['api/render-public.mjs'].includeFiles).toBe(
-      '{dist/app-shell.html,ssr-build/**/*.js}'
+      '{dist/app-shell.html,ssr-build/**/*.js,src/content/blog/*.md}'
     );
   });
 });

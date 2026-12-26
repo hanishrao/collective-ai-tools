@@ -3,10 +3,11 @@
   "outputDirectory": "dist",
   "functions": {
     "api/render-public.mjs": {
-      "includeFiles": "{dist/app-shell.html,ssr-build/**/*.js}",
+      "includeFiles": "{dist/app-shell.html,ssr-build/**/*.js,src/content/blog/*.md}",
       "maxDuration": 15
     },
     "api/render-text.mjs": {
+      "includeFiles": "src/content/blog/*.md",
       "maxDuration": 15
     },
     "api/badge.mjs": {
@@ -116,6 +117,18 @@
     {
       "source": "/agents",
       "destination": "/api/render-public?pagePath=/agents"
+    },
+    {
+      "source": "/blog/rss.xml",
+      "destination": "/api/render-text?kind=blog-rss"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/render-public?pagePath=/blog"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/render-public?pagePath=/blog/:slug"
     },
     {
       "source": "/llms.txt",

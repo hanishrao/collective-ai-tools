@@ -39,6 +39,7 @@ const MORE = [
   { path: '/skills', labelKey: 'skills', descriptionKey: 'skillsDesc' },
   { path: '/prompts', labelKey: 'promptsLibrary', descriptionKey: 'promptsDesc' },
   { path: '/trending', labelKey: 'trending', descriptionKey: 'trendingDesc' },
+  { path: '/blog', labelKey: 'blog', descriptionKey: 'blogDesc' },
 ];
 
 const ALL_LINKS = [

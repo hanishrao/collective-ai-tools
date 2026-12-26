@@ -51,6 +51,8 @@ const AboutPage = lazy(() => import('./components/AboutPage'));
 const FaqPage = lazy(() => import('./components/FaqPage'));
 const AgentsPage = lazy(() => import('./components/AgentsPage'));
 const BadgePage = lazy(() => import('./components/badge/BadgePage'));
+const BlogIndexPage = lazy(() => import('./components/BlogPage').then(m => ({ default: m.BlogIndexPage })));
+const BlogPostPage = lazy(() => import('./components/BlogPage').then(m => ({ default: m.BlogPostPage })));
 
 
 function RouteFallback() {
@@ -171,6 +173,8 @@ function App() {
             <Route path="faq" element={<FaqPage />} />
             <Route path="agents" element={<AgentsPage />} />
             <Route path="badge" element={<BadgePage />} />
+            <Route path="blog" element={<BlogIndexPage />} />
+            <Route path="blog/:slug" element={<BlogPostPage />} />
             
             {/* Admin Routes */}
             <Route path="admin" element={<AdminGuard />}>

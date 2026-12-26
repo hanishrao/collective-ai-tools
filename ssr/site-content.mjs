@@ -50,6 +50,12 @@ export const PAGES = [
       'AI tools ranked by signed-in community votes. No pay-to-rank and vote totals are intentionally hidden.',
   },
   {
+    path: '/blog',
+    name: 'Blog',
+    description:
+      'Notes from running the open index: new tools worth knowing, useful MCP servers, and how pricing review works.',
+  },
+  {
     path: '/agents',
     name: 'For Agents (MCP Server & API)',
     description:

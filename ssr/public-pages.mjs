@@ -27,6 +27,8 @@ import {
   ABOUT_I18N, FAQ_I18N, LOCALES, alternateLinks, localeByCode, localizePath,
   pageMeta, parseLocalePath, t, translateCategory,
 } from './i18n.mjs';
+import { BLOG_DESCRIPTION, blogIndexJsonLd, blogPostingJsonLd } from './blog.mjs';
+import { loadBlogPosts } from './blog-loader.mjs';
 
 export { SITE, clean };
 export const PUBLIC_PATHS = [
@@ -41,6 +43,7 @@ export const PUBLIC_PATHS = [
   '/faq',
   '/agents',
   '/badge',
+  '/blog',
 ];
 const escape = value =>
   String(value ?? '').replace(
@@ -142,6 +145,62 @@ function faqPage() {
 }
 
 
+// Fallback HTML if React SSR fails: plain escaped text, markdown markers
+// stripped. The React tree is the primary render.
+const blogBodyHtml = body =>
+  body
+    .split(/\n{2,}/)
+    .map(block => {
+      const text = block.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '').trim();
+      if (!text) return '';
+      if (text.startsWith('## ')) return `<h2>${escape(text.slice(3))}</h2>`;
+      if (text.startsWith('# ')) return `<h2>${escape(text.slice(2))}</h2>`;
+      return `<p>${escape(text.replace(/\n/g, ' '))}</p>`;
+    })
+    .join('');
+
+function blogIndexPage() {
+  const posts = loadBlogPosts();
+  return page(
+    '/blog',
+    'Blog | Collective AI Tools',
+    BLOG_DESCRIPTION,
+    '<h1>Blog</h1><p>Notes from running the open index. No pay-to-rank, here either.</p>' +
+      posts
+        .map(
+          post =>
+            `<article><p>${escape(post.date)} · ${post.readingMinutes} min read</p><h2><a href="/blog/${post.slug}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></article>`
+        )
+        .join('') +
+      '<p><a href="/blog/rss.xml">RSS feed</a></p>',
+    [blogIndexJsonLd(posts), breadcrumbJsonLd([{ name: 'Blog', path: '/blog' }])]
+  );
+}
+
+function blogPostPage(slug) {
+  const post = loadBlogPosts().find(item => item.slug === slug);
+  if (!post) return failure(`/blog/${slug}`, 404);
+  return {
+    ...page(
+      `/blog/${post.slug}`,
+      `${post.title} | Collective AI Tools`,
+      post.description,
+      `<p><a href="/blog">← Blog</a></p><h1>${escape(post.title)}</h1><p>${escape(post.description)}</p><p>${escape(post.author)} · ${escape(post.date)} · ${post.readingMinutes} min read</p>` +
+        blogBodyHtml(post.body),
+      [
+        blogPostingJsonLd(post),
+        breadcrumbJsonLd([
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]),
+      ]
+    ),
+    type: 'article',
+    image: post.image,
+    article: { published: post.date, author: post.author, tags: post.tags },
+  };
+}
+
 function agentsPage() {
   return page(
     '/agents',
@@ -174,7 +233,8 @@ export function isPublicPath(path) {
   return (
     PUBLIC_PATHS.includes(base) ||
     /^\/tools\/[a-fA-F0-9]{24}$/.test(base) ||
-    /^\/mcp-catalog\/[a-zA-Z0-9][a-zA-Z0-9._~-]*$/.test(base)
+    /^\/mcp-catalog\/[a-zA-Z0-9][a-zA-Z0-9._~-]*$/.test(base) ||
+    /^\/blog\/[a-z0-9][a-z0-9-]*$/.test(base)
   );
 }
 
@@ -310,6 +370,8 @@ async function loadBasePublicPage(path, getJson, query = {}) {
         mcpStructuredData(server, path)
       );
     }
+    if (path === '/blog') return blogIndexPage();
+    if (path.startsWith('/blog/')) return blogPostPage(path.split('/')[2]);
     if (path === '/about') return aboutPage();
     if (path === '/faq') return faqPage();
     if (path === '/agents') return agentsPage();
@@ -524,7 +586,10 @@ export function renderDocument(template, data) {
     .map(([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${escape(href)}">`).join('');
   const ogLocales = `<meta property="og:locale" content="${localeByCode(locale).ogLocale}">` +
     LOCALES.filter(l => l.code !== locale).map(l => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join('');
-  const metadata = `<title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><link rel="canonical" href="${escape(url)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${escape(SITE_NAME)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta property="og:image:alt" content="Collective AI Tools — open index of AI tools and MCP servers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(data.title)}"><meta name="twitter:description" content="${escape(data.description)}"><meta name="twitter:url" content="${escape(url)}"><meta name="twitter:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta name="robots" content="${data.status === 200 ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow'}">${alternates}${ogLocales}`;
+  const articleMeta = data.article
+    ? `<meta property="article:published_time" content="${escape(data.article.published)}"><meta property="article:author" content="${escape(data.article.author)}">${(data.article.tags ?? []).map(tag => `<meta property="article:tag" content="${escape(tag)}">`).join('')}`
+    : '';
+  const metadata = `<title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><link rel="canonical" href="${escape(url)}"><meta property="og:type" content="${escape(data.type || 'website')}"><meta property="og:site_name" content="${escape(SITE_NAME)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta property="og:image:alt" content="Collective AI Tools — open index of AI tools and MCP servers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(data.title)}"><meta name="twitter:description" content="${escape(data.description)}"><meta name="twitter:url" content="${escape(url)}"><meta name="twitter:image" content="${escape(data.image || OG_IMAGE_URL)}"><meta name="robots" content="${data.status === 200 ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow'}">${alternates}${ogLocales}${articleMeta}<link rel="alternate" type="application/rss+xml" title="Collective AI Tools Blog" href="${SITE}/blog/rss.xml">`;
   const entities =
     data.status === 200
       ? [...[data.structuredData ?? []].flat(), organizationJsonLd()]
@@ -537,7 +602,7 @@ export function renderDocument(template, data) {
     .join('');
   const lp = p => localizePath(locale, p);
   const nav =
-    `<header><a href="${lp('/')}">Collective AI Tools</a><nav aria-label="${escape(t(locale, 'menu'))}"><a href="${lp('/tools')}">${escape(t(locale, 'tools'))}</a><a href="${lp('/mcp-catalog')}">${escape(t(locale, 'mcpServers'))}</a><a href="${lp('/prompts')}">${escape(t(locale, 'typePrompt'))}</a><a href="${lp('/skills')}">${escape(t(locale, 'skills'))}</a><a href="${lp('/leaderboard')}">${escape(t(locale, 'leaderboard'))}</a><a href="${lp('/about')}">${escape(t(locale, 'about'))}</a><a href="${lp('/faq')}">${escape(t(locale, 'faq'))}</a><a href="${lp('/submit')}">${escape(t(locale, 'submitTool'))}</a></nav></header>`;
+    `<header><a href="${lp('/')}">Collective AI Tools</a><nav aria-label="${escape(t(locale, 'menu'))}"><a href="${lp('/tools')}">${escape(t(locale, 'tools'))}</a><a href="${lp('/mcp-catalog')}">${escape(t(locale, 'mcpServers'))}</a><a href="${lp('/prompts')}">${escape(t(locale, 'typePrompt'))}</a><a href="${lp('/skills')}">${escape(t(locale, 'skills'))}</a><a href="${lp('/leaderboard')}">${escape(t(locale, 'leaderboard'))}</a><a href="${lp('/blog')}">${escape(t(locale, 'blog'))}</a><a href="${lp('/about')}">${escape(t(locale, 'about'))}</a><a href="${lp('/faq')}">${escape(t(locale, 'faq'))}</a><a href="${lp('/submit')}">${escape(t(locale, 'submitTool'))}</a></nav></header>`;
   return template
     .replace(/<html lang="[^"]*">/i, `<html lang="${localeByCode(locale).htmlLang}">`)
     .replace(/<link rel="manifest" href="\/manifest\.webmanifest">/i,

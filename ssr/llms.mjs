@@ -10,6 +10,7 @@ import {
   SITE_SUMMARY,
   TELEGRAM_URL,
 } from './site-content.mjs';
+import { loadBlogPosts } from './blog-loader.mjs';
 
 const MAX_DESCRIPTION = 240;
 
@@ -81,6 +82,14 @@ const browseSection = () =>
     PAGES.map(page => link(page.name, SITE + page.path, page.description))
   );
 
+const blogSection = () =>
+  section('Blog', [
+    ...loadBlogPosts().map(post =>
+      link(post.title, `${SITE}/blog/${post.slug}`, `${post.date} — ${post.description}`)
+    ),
+    link('Blog RSS feed', `${SITE}/blog/rss.xml`),
+  ]);
+
 const aboutSection = () =>
   section('About', [
     link('About', `${SITE}/about`, 'What the site is and what it offers.'),
@@ -151,6 +160,7 @@ export function buildLlmsTxt(stats) {
     ...header(stats),
     ...agentSection(),
     ...browseSection(),
+    ...blogSection(),
     ...aboutSection(),
     ...contributeSection(),
     ...dataSection(),
@@ -208,6 +218,7 @@ export function buildLlmsFullTxt(tools, total = tools.length, stats) {
     ...agentSection(),
     ...featuresSection(),
     ...browseSection(),
+    ...blogSection(),
     ...aboutSection(),
     ...contributeSection(),
     ...dataSection(),

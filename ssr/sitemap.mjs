@@ -29,7 +29,7 @@ const validDate = value => {
 // locale URL is listed with hreflang alternates. Listing detail pages stay
 // English-only in the sitemap until descriptions are translated (phase 2);
 // localized detail URLs still work and carry hreflang in-page.
-export function buildSitemapXml({ tools = [], mcpServers = [] } = {}) {
+export function buildSitemapXml({ tools = [], mcpServers = [], blogPosts = [] } = {}) {
   const categories = [...new Set(tools.flatMap(tool =>
     (tool?.categories ?? []).map(c => (typeof c === 'string' ? c : c?.name)).filter(Boolean)))].sort();
   const localizedBasePaths = [
@@ -47,6 +47,12 @@ export function buildSitemapXml({ tools = [], mcpServers = [] } = {}) {
         loc: `${SITE}/tools/${encodeURIComponent(tool._id)}`,
         lastmod: validDate(tool.updatedAt),
       })),
+    // Blog is English-only: list canonical URLs without locale alternates.
+    { loc: `${SITE}/blog`, lastmod: validDate(blogPosts[0]?.date) },
+    ...blogPosts.map(post => ({
+      loc: `${SITE}/blog/${encodeURIComponent(post.slug)}`,
+      lastmod: validDate(post.date),
+    })),
     ...mcpServers
       .filter(server => server?.id || server?._id)
       .map(server => ({
