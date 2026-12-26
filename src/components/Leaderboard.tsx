@@ -16,6 +16,7 @@ import { Button } from './ui/button';
 import { ListingLogo } from './listing/ListingLogo';
 import { PricingBadge } from './listing/PricingBadge';
 import { listStructuredData } from '../../ssr/structured-data.mjs';
+import { SponsorCard } from './SponsorCard';
 
 type VoteValue = -1 | 0 | 1;
 type VoteMap = Record<string, VoteValue>;
@@ -277,6 +278,7 @@ export default function Leaderboard() {
           ranked by votes. Sign in to cast yours.
         </p>
       </header>
+      <div className='mb-4'><SponsorCard /></div>
       <section aria-label='Leaderboard rankings'>
         <Rankings
           key={attempt}

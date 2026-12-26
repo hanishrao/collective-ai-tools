@@ -94,6 +94,9 @@ const aboutSection = () =>
   section('About', [
     link('About', `${SITE}/about`, 'What the site is and what it offers.'),
     link('FAQ', `${SITE}/faq`, 'Answers to common questions.'),
+    link('Sponsor', `${SITE}/sponsor`, 'Sponsored placements: homepage, leaderboard, blog. Pricing via hello@collectiveai.tools.'),
+    link('Terms & Conditions', `${SITE}/terms`),
+    link('Privacy Policy', `${SITE}/privacy`),
   ]);
 
 const contributeSection = () =>

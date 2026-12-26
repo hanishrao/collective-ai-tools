@@ -49,3 +49,36 @@ describe('FaqPage', () => {
     expect(types()).toEqual(expect.arrayContaining(['FAQPage', 'Organization']));
   });
 });
+
+import { PrivacyPage, SponsorPage, TermsPage } from './InfoPages';
+
+describe('Terms / Privacy / Sponsor pages', () => {
+  it.each([
+    ['/terms', TermsPage, 'Terms & Conditions'],
+    ['/privacy', PrivacyPage, 'Privacy Policy'],
+    ['/sponsor', SponsorPage, 'Sponsor Collective AI Tools'],
+  ])('%s renders h1 + canonical', (path, Page, heading) => {
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <Page />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: heading })).toBeTruthy();
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      `https://collectiveai.tools${path}`
+    );
+  });
+
+  it('sponsor page lists placements and pricing contact', () => {
+    render(
+      <MemoryRouter initialEntries={['/sponsor']}>
+        <SponsorPage />
+      </MemoryRouter>
+    );
+    for (const name of ['Homepage', 'Leaderboard', 'Blog'])
+      expect(screen.getByRole('heading', { name })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Email for pricing/ }).getAttribute('href')).toContain(
+      'mailto:hello@collectiveai.tools'
+    );
+  });
+});

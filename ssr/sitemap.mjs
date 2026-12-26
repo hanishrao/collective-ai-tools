@@ -49,6 +49,10 @@ export function buildSitemapXml({ tools = [], mcpServers = [], blogPosts = [] } 
       })),
     // Blog is English-only: list canonical URLs without locale alternates.
     { loc: `${SITE}/blog`, lastmod: validDate(blogPosts[0]?.date) },
+    // Legal/sponsor pages are English-only, like the blog.
+    { loc: `${SITE}/terms` },
+    { loc: `${SITE}/privacy` },
+    { loc: `${SITE}/sponsor` },
     ...blogPosts.map(post => ({
       loc: `${SITE}/blog/${encodeURIComponent(post.slug)}`,
       lastmod: validDate(post.date),

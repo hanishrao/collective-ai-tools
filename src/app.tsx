@@ -53,6 +53,9 @@ const AgentsPage = lazy(() => import('./components/AgentsPage'));
 const BadgePage = lazy(() => import('./components/badge/BadgePage'));
 const BlogIndexPage = lazy(() => import('./components/BlogPage').then(m => ({ default: m.BlogIndexPage })));
 const BlogPostPage = lazy(() => import('./components/BlogPage').then(m => ({ default: m.BlogPostPage })));
+const TermsPage = lazy(() => import('./components/InfoPages').then(m => ({ default: m.TermsPage })));
+const PrivacyPage = lazy(() => import('./components/InfoPages').then(m => ({ default: m.PrivacyPage })));
+const SponsorPage = lazy(() => import('./components/InfoPages').then(m => ({ default: m.SponsorPage })));
 
 
 function RouteFallback() {
@@ -175,6 +178,9 @@ function App() {
             <Route path="badge" element={<BadgePage />} />
             <Route path="blog" element={<BlogIndexPage />} />
             <Route path="blog/:slug" element={<BlogPostPage />} />
+            <Route path="terms" element={<TermsPage />} />
+            <Route path="privacy" element={<PrivacyPage />} />
+            <Route path="sponsor" element={<SponsorPage />} />
             
             {/* Admin Routes */}
             <Route path="admin" element={<AdminGuard />}>

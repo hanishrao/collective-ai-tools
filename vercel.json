@@ -131,6 +131,18 @@
       "destination": "/api/render-public?pagePath=/blog/:slug"
     },
     {
+      "source": "/terms",
+      "destination": "/api/render-public?pagePath=/terms"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/api/render-public?pagePath=/privacy"
+    },
+    {
+      "source": "/sponsor",
+      "destination": "/api/render-public?pagePath=/sponsor"
+    },
+    {
       "source": "/llms.txt",
       "destination": "/api/render-text?kind=llms"
     },

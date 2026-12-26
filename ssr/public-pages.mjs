@@ -29,6 +29,7 @@ import {
 } from './i18n.mjs';
 import { BLOG_DESCRIPTION, blogIndexJsonLd, blogPostingJsonLd } from './blog.mjs';
 import { loadBlogPosts } from './blog-loader.mjs';
+import { INFO_PAGES, INFO_UPDATED, SPONSOR_PAGE } from './info-pages.mjs';
 
 export { SITE, clean };
 export const PUBLIC_PATHS = [
@@ -44,6 +45,9 @@ export const PUBLIC_PATHS = [
   '/agents',
   '/badge',
   '/blog',
+  '/terms',
+  '/privacy',
+  '/sponsor',
 ];
 const escape = value =>
   String(value ?? '').replace(
@@ -199,6 +203,32 @@ function blogPostPage(slug) {
     image: post.image,
     article: { published: post.date, author: post.author, tags: post.tags },
   };
+}
+
+
+const infoBody = lines =>
+  lines.map(line => line.startsWith('- ') ? `<li>${escape(line.slice(2))}</li>` : `<p>${escape(line)}</p>`).join('');
+function infoPage(info) {
+  let extra = '';
+  if (info.path === '/sponsor') {
+    extra =
+      heading('Placements', SPONSOR_PAGE.placements.map(p =>
+        `<article><h3>${escape(p.name)} — Sponsored</h3><p>${escape(p.where)}</p><p>${escape(p.benefit)}</p></article>`).join('')) +
+      `<p><a href="mailto:hello@collectiveai.tools?subject=Sponsor%20pricing">Email hello@collectiveai.tools for pricing</a></p>` +
+      SPONSOR_PAGE.faqs.map(([q, a]) => heading(q, `<p>${escape(a)}</p>`)).join('');
+  }
+  return page(
+    info.path,
+    info.title,
+    info.description,
+    `<h1>${escape(info.heading)}</h1><p>${escape(info.lead)}</p><p>Last updated ${escape(INFO_UPDATED)}</p>` +
+      extra +
+      info.sections.map(([title, lines]) => heading(title, infoBody(lines))).join(''),
+    [
+      { '@context': 'https://schema.org', '@type': 'WebPage', name: info.heading, url: SITE + info.path, description: info.description },
+      breadcrumbJsonLd([{ name: info.heading, path: info.path }]),
+    ]
+  );
 }
 
 function agentsPage() {
@@ -375,6 +405,8 @@ async function loadBasePublicPage(path, getJson, query = {}) {
     if (path === '/about') return aboutPage();
     if (path === '/faq') return faqPage();
     if (path === '/agents') return agentsPage();
+    const info = INFO_PAGES.find(item => item.path === path);
+    if (info) return infoPage(info);
     if (path === '/badge')
       return page(
         '/badge',
