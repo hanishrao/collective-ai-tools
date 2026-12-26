@@ -5,6 +5,15 @@ export const SITE_NAME = 'Collective AI Tools';
 export const GITHUB_URL = 'https://github.com/hanishrao/collective-ai-tools';
 export const CONTRIBUTING_URL = `${GITHUB_URL}/blob/main/CONTRIBUTING.md`;
 export const TELEGRAM_URL = 'https://t.me/collectiveaitools';
+export const SOCIAL_URLS = [
+  'https://x.com/collectiveaitls',
+  'https://instagram.com/collectiveaitls',
+  'https://threads.net/@collectiveaitls',
+  'https://facebook.com/collectiveaitools',
+  TELEGRAM_URL,
+  GITHUB_URL,
+  'https://linkedin.com/company/collective-ai-tools',
+];
 export const LOGO_URL = `${SITE}/mascot/head.webp`;
 export const OG_IMAGE_URL = `${SITE}/og-image.png?v=2`;
 

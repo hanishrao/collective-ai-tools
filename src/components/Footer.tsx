@@ -6,6 +6,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Facebook, Github, Instagram, Linkedin, Send } from 'lucide-react';
 import { LanguagePicker, useLocale } from '../lib/i18n';
 // @ts-ignore shared plain-JS module
 import { translateCategory } from '../../ssr/i18n.mjs';
@@ -13,6 +14,22 @@ import { translateCategory } from '../../ssr/i18n.mjs';
 const CATEGORIES = [
   'Developer Tools', 'Image Generator', 'Image Editing', 'Video', 'Writing', 'Marketing',
   'Productivity', 'Finance', 'Education', 'Design', 'Research', 'Audio & Speech',
+];
+
+const XIcon = () => (
+  <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>
+);
+const ThreadsIcon = () => (
+  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>
+);
+const SOCIALS = [
+  { label: 'Collective AI Tools on X', href: 'https://x.com/collectiveaitls', Icon: XIcon },
+  { label: 'Collective AI Tools on Instagram', href: 'https://instagram.com/collectiveaitls', Icon: () => <Instagram size={18} aria-hidden="true" /> },
+  { label: 'Collective AI Tools on Threads', href: 'https://threads.net/@collectiveaitls', Icon: ThreadsIcon },
+  { label: 'Collective AI Tools on Facebook', href: 'https://facebook.com/collectiveaitools', Icon: () => <Facebook size={18} aria-hidden="true" /> },
+  { label: 'Collective AI Tools on Telegram', href: 'https://t.me/collectiveaitools', Icon: () => <Send size={18} aria-hidden="true" /> },
+  { label: 'Collective AI Tools on GitHub', href: 'https://github.com/hanishrao/collective-ai-tools', Icon: () => <Github size={18} aria-hidden="true" /> },
+  { label: 'Collective AI Tools on LinkedIn', href: 'https://linkedin.com/company/collective-ai-tools', Icon: () => <Linkedin size={18} aria-hidden="true" /> },
 ];
 
 const Footer: React.FC = () => {
@@ -35,6 +52,16 @@ const Footer: React.FC = () => {
             {t('footerTagline')}
           </p>
           <p className="mt-4 font-mono text-xs text-zinc-500">{t('footerMeta')}</p>
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social links">
+            {SOCIALS.map(({ label, href, Icon }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-[5px] border border-white/15 text-zinc-300 transition-colors hover:border-amber-400 hover:text-amber-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 motion-safe:active:scale-[0.97]">
+                  <Icon />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label={t('directory')}>
@@ -57,8 +84,6 @@ const Footer: React.FC = () => {
             <li><Link className={link} to="/blog">{t('blog')}</Link></li>
             <li><Link className={link} to="/submit">{t('submitATool')}</Link></li>
             <li><Link className={link} to="/badge">{t('getBadge')}</Link></li>
-            <li><a className={link} href="https://github.com/hanishrao/collective-ai-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a className={link} href="https://t.me/collectiveaitools" target="_blank" rel="noopener noreferrer">Telegram</a></li>
             <li><Link className={link} to="/agents">{t('forAgents')}</Link></li>
           </ul>
         </nav>
