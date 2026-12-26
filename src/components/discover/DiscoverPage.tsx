@@ -14,7 +14,6 @@ import { MascotPeek } from './MascotPeek';
 import { HOME_DESCRIPTION } from '../../../ssr/site-content.mjs';
 import SavedFavorites from '../SavedFavorites';
 import { useLocale } from '@/lib/i18n';
-import { SocialLinks } from '@/components/SocialLinks';
 
 const INTENTS = [
   { labelKey: 'intentFree', query: 'free' },
@@ -92,8 +91,6 @@ export default function DiscoverPage() {
                   <Trophy aria-hidden="true" className="h-3.5 w-3.5" /> {t('leaderboard')}
                 </Link>
               </div>
-
-              <SocialLinks variant="hero" className="mt-3 -ml-2" />
             </div>
           </div>
           <MascotLeaderboard />
