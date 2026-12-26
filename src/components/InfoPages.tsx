@@ -18,11 +18,15 @@ interface InfoPage {
 }
 
 const linkify = (text: string) =>
-  text.split(/(hello@collectiveai\.tools|\/sponsor)/g).map((part, i) =>
+  text.split(/(hello@collectiveai\.tools|\/sponsor|\/privacy)/g).map((part, i) =>
     part === CONTACT_EMAIL ? (
       <a key={i} className='font-semibold text-amber-700 underline underline-offset-2 dark:text-amber-300' href={`mailto:${CONTACT_EMAIL}`}>
         {part}
       </a>
+    ) : part === '/privacy' ? (
+      <Link key={i} className='font-semibold text-amber-700 underline underline-offset-2 dark:text-amber-300' to='/privacy'>
+        Privacy Policy
+      </Link>
     ) : part === '/sponsor' ? (
       <Link key={i} className='font-semibold text-amber-700 underline underline-offset-2 dark:text-amber-300' to='/sponsor'>
         sponsor page

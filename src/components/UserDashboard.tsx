@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import SavedFavorites from './SavedFavorites';
@@ -66,7 +67,7 @@ function DashboardSession({
   accountId: string;
   name: string;
 }) {
-  const [tab, setTab] = useState<'submissions' | 'apps' | 'collections'>(
+  const [tab, setTab] = useState<'submissions' | 'apps' | 'collections' | 'privacy'>(
     'submissions'
   );
   const [status, setStatus] = useState<Status | ''>('');
@@ -102,7 +103,7 @@ function DashboardSession({
         </Link>
       </header>
       <nav aria-label='Dashboard sections' className='flex flex-wrap gap-2'>
-        {(['submissions', 'apps', 'collections'] as const).map(value => (
+        {(['submissions', 'apps', 'collections', 'privacy'] as const).map(value => (
           <button
             key={value}
             aria-pressed={tab === value}
@@ -112,11 +113,13 @@ function DashboardSession({
               setPage(1);
             }}
           >
-            My {value}
+            {value === 'privacy' ? 'Privacy & data' : `My ${value}`}
           </button>
         ))}
       </nav>
-      {tab === 'collections' ? (
+      {tab === 'privacy' ? (
+        <PrivacySection />
+      ) : tab === 'collections' ? (
         <SavedFavorites />
       ) : (
         <>
@@ -399,5 +402,90 @@ function DashboardResults({
         </div>
       </nav>
     </div>
+  );
+}
+
+
+function PrivacySection() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  const [confirming, setConfirming] = useState(false);
+  const [password, setPassword] = useState('');
+  const [typed, setTyped] = useState('');
+
+  async function exportData() {
+    setBusy('export'); setError('');
+    try {
+      const res = await fetch('/api/auth/me/export', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Export failed. Sign in again and retry.');
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url; a.download = 'collective-ai-tools-my-data.json'; a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) { setError(e instanceof Error ? e.message : 'Export failed.'); }
+    finally { setBusy(''); }
+  }
+
+  async function deleteAccount() {
+    setBusy('delete'); setError('');
+    try {
+      const res = await fetch('/api/auth/me', {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password, confirm: typed }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Delete failed.');
+      localStorage.removeItem('ct-auth-hint');
+      await logout().catch(() => {});
+      navigate('/', { replace: true });
+    } catch (e) { setError(e instanceof Error ? e.message : 'Delete failed.'); setBusy(''); }
+  }
+
+  return (
+    <section aria-label='Privacy and data' className='space-y-4 rounded-xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#14120e]'>
+      <h2 className='text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50'>Privacy &amp; your data</h2>
+      <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>
+        Download everything we hold about your account — profile, submissions, votes,
+        favorites, reviews, collections, and prompts — as JSON. Or delete your account:
+        votes, favorites, reviews, collections, and prompts are erased; published listings
+        stay in the index anonymized. See our <Link className='font-bold underline' to='/privacy'>Privacy Policy</Link>.
+      </p>
+      {error && <p role='alert' className='rounded-md border border-red-300 bg-red-50 p-3 text-sm font-medium text-red-700 dark:border-red-400/40 dark:bg-red-400/10 dark:text-red-300'>{error}</p>}
+      <div className='flex flex-wrap gap-3'>
+        <button className={control} disabled={busy !== ''} onClick={exportData}>
+          {busy === 'export' ? 'Preparing…' : 'Export my data'}
+        </button>
+        <button className='rounded-md border border-red-300 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50 dark:border-red-400/40 dark:text-red-300 dark:hover:bg-red-400/10'
+          disabled={busy !== ''} onClick={() => setConfirming(true)}>
+          Delete account
+        </button>
+      </div>
+      {confirming && (
+        <div role='dialog' aria-modal='true' aria-label='Confirm account deletion'
+          className='space-y-3 rounded-xl border border-red-300 bg-red-50 p-4 dark:border-red-400/40 dark:bg-red-400/10'>
+          <p className='font-bold text-red-800 dark:text-red-200'>This cannot be undone.</p>
+          <label className='block text-sm font-bold text-zinc-700 dark:text-zinc-200'>
+            Password (password accounts)
+            <input type='password' autoComplete='current-password' value={password}
+              onChange={e => setPassword(e.target.value)}
+              className='mt-1 block w-full rounded-md border border-black/15 bg-white px-3 py-2.5 dark:border-white/15 dark:bg-[#14120e]' />
+          </label>
+          <label className='block text-sm font-bold text-zinc-700 dark:text-zinc-200'>
+            Or type DELETE (Google/GitHub accounts)
+            <input value={typed} onChange={e => setTyped(e.target.value)} placeholder='DELETE'
+              className='mt-1 block w-full rounded-md border border-black/15 bg-white px-3 py-2.5 dark:border-white/15 dark:bg-[#14120e]' />
+          </label>
+          <div className='flex flex-wrap gap-3'>
+            <button disabled={busy !== '' || (!password && typed !== 'DELETE')} onClick={deleteAccount}
+              className='rounded-md bg-red-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50'>
+              {busy === 'delete' ? 'Deleting…' : 'Permanently delete'}
+            </button>
+            <button className={control} disabled={busy !== ''} onClick={() => setConfirming(false)}>Cancel</button>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

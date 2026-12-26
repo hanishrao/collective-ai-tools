@@ -12,7 +12,7 @@ export const TERMS = {
   sections: [
     ['Accounts', [
       'You can browse without an account. Submitting, voting, favoriting, reviewing, and collections need an account, created with email and password or Google/GitHub sign-in.',
-      'Keep your credentials to yourself. You are responsible for activity under your account. Tell us at hello@collectiveai.tools if you suspect unauthorized use.',
+      'You can export or delete your account and data any time from your dashboard (Privacy & data tab); see /privacy for your rights. Keep your credentials to yourself. You are responsible for activity under your account. Tell us at hello@collectiveai.tools if you suspect unauthorized use.',
     ]],
     ['Submissions and review', [
       'Submissions are reviewed before they go live. Reviewers check that the product is live, the description matches it, and the pricing tier (free, freemium, paid, open source) matches a plan you can actually buy or use today.',
@@ -57,42 +57,55 @@ export const PRIVACY = {
   title: 'Privacy Policy | Collective AI Tools',
   heading: 'Privacy Policy',
   description:
-    'What data Collective AI Tools collects, why, which providers process it, and how to request deletion or correction.',
-  lead: 'We collect the minimum needed to run accounts, reviews, and rankings. We do not sell personal data.',
+    'What data Collective AI Tools collects, lawful bases, retention, processors, and your GDPR rights: access, export, deletion, and complaint.',
+  lead: 'We collect the minimum needed to run accounts, reviews, and rankings. We do not sell personal data, and we do not use advertising trackers.',
   sections: [
-    ['What we collect', [
-      '- Account data: email, display name, avatar, and — for Google/GitHub sign-in — the provider account ID and profile details the provider shares.',
-      '- Your activity: submissions, votes, favorites, reviews, and collections you create.',
-      '- Usage data: page views and listing views recorded for rankings and basic analytics, plus standard server logs (IP address, browser type, timestamps) kept for security and debugging.',
+    ['Who is responsible', [
+      'Collective AI Tools (collectiveai.tools) is the data controller for the personal data described here. Privacy contact: hello@collectiveai.tools. We have no data protection officer because our processing is small-scale and does not involve systematic monitoring or special-category data.',
+    ]],
+    ['What we collect and lawful basis', [
+      '- Account data — email, display name, avatar, and for Google/GitHub sign-in the provider account ID and profile details the provider shares. Basis: contract (running your account).',
+      '- Your activity — submissions, votes, favorites, reviews, collections, and prompts. Basis: contract, and legitimate interest in an accurate, spam-free index.',
+      '- Review emails — submission decisions sent to your account email. Basis: contract / legitimate interest.',
+      '- Usage and security data — listing views and outbound clicks recorded as totals, cookieless analytics events, and standard server logs (IP address, browser type, timestamps). Basis: legitimate interest in rankings, security, and debugging.',
+      '- Blog comments — only after you click Load comments; then giscus/GitHub process your GitHub account data. Basis: your consent, withdrawable by clearing site data (comments already posted remain on GitHub under your control there).',
     ]],
     ['Cookies and local storage', [
-      'We use cookies/local storage for sign-in sessions, theme preference, and language. Analytics is cookieless and privacy-first; it does not build advertising profiles.',
-    ]],
-    ['Why we use it', [
-      '- To run your account and show your submissions, votes, favorites, and collections.',
-      '- To review submissions and email you the decision, including rejection reasons.',
-      '- To rank tools, prevent vote manipulation and spam, and keep the service secure.',
+      'Essential only: an httpOnly sign-in cookie, a sign-in hint, theme, language, a submission draft in your tab, and your comments-consent choice. Analytics is cookieless (in-memory, no cookies or local storage, no advertising profiles), so there is no cookie banner — there is nothing non-essential to consent to. Third-party embeds (blog comments) load only after your click.',
     ]],
     ['Providers that process data', [
-      'We use hosting, database, and email delivery providers to run the site and send review notices. Google and GitHub process sign-in when you choose those options. Blog comments use giscus, which stores comments as GitHub Discussions under your GitHub account. Each provider handles data under its own privacy policy.',
+      '- Hosting/CDN and serverless functions (frontend delivery).',
+      '- Cloud hosting for the API and a managed MongoDB database (accounts and listings).',
+      '- Email delivery for review notices.',
+      '- Cookieless product analytics (PostHog, in-memory persistence, session recording disabled).',
+      '- Google and GitHub, only when you choose their sign-in; giscus/GitHub Discussions, only after you load blog comments.',
+      'Each provider processes data under its own privacy terms and data-processing agreement. We do not sell personal data or share it for advertising; disclosure otherwise only when required by law.',
+    ]],
+    ['International transfers', [
+      'Our providers may process data outside your country, including in the United States and India. Where GDPR applies, transfers rely on the providers’ standard contractual clauses or an adequacy decision. Ask hello@collectiveai.tools for the current provider list.',
+    ]],
+    ['Retention', [
+      '- Account and activity data: while your account exists. Delete your account any time from your dashboard; erasure is immediate (see Your rights).',
+      '- Published listings from your submissions: kept in the index anonymized after account deletion, so the directory does not break; the link to you is removed.',
+      '- Server/security logs: short-lived, kept only as long as needed for security and debugging, then rotated out by our hosts.',
+      '- Review/audit records: minimal records (for example that an account was deleted, with counts, no email) kept to prove compliance and prevent abuse.',
+      '- Backups: provider backups age out on their normal rotation after deletion.',
+    ]],
+    ['Your rights', [
+      'Where GDPR/UK GDPR applies you have the right to: access your data; rectify inaccurate data; erase it; restrict processing; data portability (a machine-readable copy); object to processing based on legitimate interest; withdraw consent (comments) at any time; and complain to your local data-protection authority.',
+      'Self-service: your dashboard Privacy & data tab exports all your data as JSON and deletes your account immediately. For anything else email hello@collectiveai.tools from your account email; we respond within 30 days (one month), free of charge, and may ask you to verify identity first.',
     ]],
     ['What is public', [
-      'Listings, reviews, and your display name/avatar on content you publish are public. Your email address and vote choices are not shown publicly; vote totals are not published.',
+      'Listings, reviews, prompts, and your display name/avatar on content you publish are public. Your email address and vote choices are not shown publicly; vote totals are not published.',
     ]],
-    ['No selling, limited sharing', [
-      'We do not sell personal data and do not share it for advertising. We disclose data only to the providers above, or when required by law.',
-    ]],
-    ['Your choices', [
-      'Email hello@collectiveai.tools to request a copy, correction, or deletion of your personal data, or to delete your account. We will verify the request comes from the account email and act on it promptly. Content already published in the open index (for example a listing description) may remain in anonymized form where removing it would break the index.',
-    ]],
-    ['Security and retention', [
-      'Passwords are stored hashed, access is limited, and traffic is encrypted in transit. We keep account data while your account exists and logs only as long as needed for security and debugging.',
+    ['Security', [
+      'Passwords are stored hashed (bcrypt), sessions use httpOnly cookies, traffic is encrypted in transit, and access to production data is limited. If a personal-data breach occurs that risks your rights, we will notify the relevant authority within 72 hours where required and tell affected users without undue delay.',
     ]],
     ['Children', [
-      'Collective AI Tools is not directed at children under 13, and we do not knowingly collect their data. Contact us if you believe a child has provided data and we will delete it.',
+      'Collective AI Tools is not directed at children under 16 in the EEA/UK (13 elsewhere), and we do not knowingly collect their data. Contact us if you believe a child has provided data and we will delete it.',
     ]],
     ['Changes', [
-      'We may update this policy as the service changes. The current version always lives at collectiveai.tools/privacy with its update date.',
+      'We may update this policy as the service changes. The current version always lives at collectiveai.tools/privacy with its update date; material changes will be announced on the site.',
     ]],
   ],
 };
