@@ -237,82 +237,317 @@ export function createMcpTools({ fetchImpl = globalThis.fetch, apiOrigin = 'http
   };
 }
 
-const str = description => ({ type: 'string', description });
-const num = description => ({ type: 'integer', minimum: 1, maximum: 10, description });
+const str = (description, extra = {}) => ({ type: 'string', maxLength: 120, description, ...extra });
+const num = (description, def = 8) => ({
+  type: 'integer', minimum: 1, maximum: 10, default: def, description,
+});
+const page = {
+  type: 'integer', minimum: 1, maximum: 50, default: 1,
+  description: 'Result page for pagination (1-50, default 1). Use with the returned total to page through more matches.',
+};
+// All tools are read-only lookups over a public index that changes as
+// listings are reviewed, so: read-only, non-destructive, idempotent for a
+// given index state, and open-world (results come from the live catalog).
+const annotations = title => ({
+  title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true,
+});
+const toolSummarySchema = {
+  type: 'object',
+  description: 'One AI tool listing summary.',
+  properties: {
+    id: { type: 'string', description: 'Stable listing id; pass to get_tool or compare_tools.' },
+    name: { type: 'string', description: 'Tool name.' },
+    description: { type: 'string', description: 'What the tool does (truncated to ~600 chars in lists, ~2000 in detail).' },
+    categories: { type: 'array', items: { type: 'string' }, description: 'Category names, e.g. ["Writing"].' },
+    pricing: { type: 'array', items: { type: 'string' }, description: 'Checked pricing tiers, e.g. ["Freemium"]. Confirm current plans before advising a purchase.' },
+    pricing_checked_at: { type: ['string', 'null'], description: 'Date the pricing tier was last checked during review, or null if not recorded.' },
+    pricing_url: { type: ['string', 'null'], description: 'Vendor pricing page URL when recorded, else null.' },
+    tags: { type: 'array', items: { type: 'string' }, description: 'Free-form tags.' },
+    website: { type: 'string', description: 'Vendor website URL.' },
+    listing_url: { type: 'string', description: 'Canonical Collective AI Tools listing URL. Cite this to the user.' },
+  },
+  required: ['id', 'name', 'listing_url'],
+};
+const toolDetailSchema = {
+  ...toolSummarySchema,
+  description: 'Full AI tool listing: summary fields plus use cases, limitations, examples, alternatives, pricing details, and GitHub metadata when recorded.',
+  properties: {
+    ...toolSummarySchema.properties,
+    use_cases: { type: 'array', items: { type: 'string' } },
+    limitations: { type: 'array', items: { type: 'string' } },
+    examples: { type: 'array', items: { type: 'string' } },
+    alternatives: { type: 'array', items: { type: 'string' } },
+    pricing_details: { type: ['string', 'null'] },
+    github_stars: { type: ['integer', 'null'] },
+    github_license: { type: ['string', 'null'] },
+    github_language: { type: ['string', 'null'] },
+  },
+};
+const listOutput = (itemSchema, extra = {}) => ({
+  type: 'object',
+  properties: {
+    total: { type: ['integer', 'null'], description: 'Total matches in the index, or null when the upstream does not report it.' },
+    page: { type: 'integer', description: 'Page returned (echoes the clamped page argument).' },
+    results: { type: 'array', items: itemSchema, description: 'Matching listings, best first, capped at the requested limit (max 10).' },
+    note: { type: 'string', description: 'Usage guidance for presenting these results.' },
+    error: { type: 'string', description: 'Present instead of results when the call cannot be satisfied; follow its recovery hint.' },
+    ...extra,
+  },
+});
 
 export const MCP_TOOL_DEFINITIONS = [
   {
     name: 'search_tools',
+    title: 'Search AI Tools',
     description:
-      'Search the Collective AI Tools index. Pricing tiers (free/freemium/paid/open source) are checked during community review. Cite each result listing_url.',
+      'Search the Collective AI Tools index (1,800+ AI tools) by keyword, category, and checked pricing tier. ' +
+      'Use this first when a user asks for an AI tool for a job ("video editor", "free image generator", "AI for spreadsheets"), wants alternatives, or asks what exists in a category. ' +
+      'Do not use it to fetch one known tool in depth (use get_tool), to rank the most popular tools (use get_leaderboard), or to find MCP servers, prompts, or agent skills (use find_mcp_server, search_prompts, search_skills). ' +
+      'Returns total, page, and results[] with id, name, description, categories, pricing tiers, pricing_checked_at, tags, website, and listing_url. ' +
+      'Pricing tiers (free/freemium/paid/open-source) are checked during community review but can change: cite each listing_url and tell users to confirm current plans on the vendor site. ' +
+      'Example: {query:"video editor", pricing:"free", limit:5}.',
+    annotations: annotations('Search AI Tools'),
     inputSchema: {
       type: 'object',
       properties: {
-        query: str('Search text, e.g. "video editor"'),
-        category: str('Category name or slug, e.g. "Writing"'),
-        pricing: { type: 'string', enum: ['free', 'freemium', 'paid', 'open-source'] },
-        sort: { type: 'string', enum: ['popular', 'newest', 'name'] },
-        limit: num('Max results, default 8, max 10'),
-        page: { type: 'integer', minimum: 1, maximum: 50, description: 'Page, default 1' },
+        query: str('Free-text search over tool names and descriptions, e.g. "video editor", "logo maker", "meeting notes". Omit or leave empty to browse by category/pricing only. Max 120 characters.'),
+        category: str('Category name or slug to narrow results, e.g. "Writing", "image-generator", "Developer Tools". Omit to search all categories.'),
+        pricing: {
+          type: 'string', enum: ['free', 'freemium', 'paid', 'open-source'],
+          description: 'Only return tools whose checked pricing tier matches: "free" (no paid plan needed), "freemium" (free tier plus paid plans), "paid" (paid only), "open-source". Omit for any pricing.',
+        },
+        sort: {
+          type: 'string', enum: ['popular', 'newest', 'name'], default: 'popular',
+          description: 'Result order: "popular" (default, most viewed first), "newest" (recently added first), or "name" (alphabetical).',
+        },
+        limit: num('Maximum results to return, 1-10, default 8. Keep small (3-5) when presenting options to a user.'),
+        page,
+      },
+    },
+    outputSchema: listOutput(toolSummarySchema),
+  },
+  {
+    name: 'get_tool',
+    title: 'Get AI Tool Details',
+    description:
+      'Get the full listing for one AI tool: description, categories, checked pricing tier with pricing_checked_at and pricing_url, tags, use cases, limitations, examples, alternatives, and GitHub stars/license/language when recorded. ' +
+      'Use after search_tools when the user picks a tool, asks "tell me more about X", or needs pricing/limitations before recommending. ' +
+      'Do not use it for discovery across many tools (use search_tools) or for side-by-side comparison of several tools (use compare_tools). ' +
+      'Identify the tool by id (preferred, from search_tools/compare_tools/get_leaderboard results) or by exact name; fuzzy names return an error telling you to search first. ' +
+      'Returns {tool:{...}} or {error}. Cite tool.listing_url. Example: {name:"ChatGPT"} or {id:"<24-char id from search_tools>"}.',
+    annotations: annotations('Get AI Tool Details'),
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: str('Listing id from a previous search_tools, compare_tools, or get_leaderboard result (24-character hex). Preferred over name.'),
+        name: str('Exact tool name as listed, e.g. "ChatGPT". Case-insensitive but must match the full listed name; partial names return an error.'),
+      },
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        tool: toolDetailSchema,
+        error: { type: 'string', description: 'Present when no listing matches; recover by calling search_tools.' },
       },
     },
   },
   {
-    name: 'get_tool',
-    description: 'Get the full listing for one AI tool by id or exact name, including pricing tier and pricing_checked_at when recorded.',
-    inputSchema: { type: 'object', properties: { id: str('Tool id from search_tools'), name: str('Exact tool name') } },
-  },
-  {
     name: 'compare_tools',
-    description: 'Compare 2–5 AI tools side by side (pricing, categories, use cases, limitations). Pass ids or exact names.',
+    title: 'Compare AI Tools',
+    description:
+      'Compare 2-5 AI tools side by side in one call: each result carries pricing tier and pricing_checked_at, categories, use cases, limitations, examples, alternatives, and GitHub metadata when recorded. ' +
+      'Use when a user asks "X vs Y", is choosing between named tools, or wants a shortlist evaluated on the same fields. ' +
+      'Do not use it to discover tools (use search_tools first to get exact names/ids) or for a single tool (use get_tool). ' +
+      'Pass listing ids (preferred) or exact names; unknown entries come back in not_found instead of failing the call, so check not_found and tell the user which names were not in the index. ' +
+      'Returns {results:[tool details], not_found?:[unmatched refs], note}. Compare only on returned fields, cite each listing_url, and never invent scores, prices, or features. ' +
+      'Example: {tools:["ChatGPT","Claude","Gemini"]}.',
+    annotations: annotations('Compare AI Tools'),
     inputSchema: {
       type: 'object',
       required: ['tools'],
-      properties: { tools: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 5 } },
+      properties: {
+        tools: {
+          type: 'array', items: { type: 'string', maxLength: 120 }, minItems: 2, maxItems: 5,
+          description: 'The 2-5 tools to compare, each a listing id from search_tools (preferred) or an exact listed name, e.g. ["ChatGPT","Claude"]. Extra entries beyond 5 are ignored.',
+        },
+      },
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        results: { type: 'array', items: toolDetailSchema, description: 'Full listing for each matched tool, in input order.' },
+        not_found: { type: 'array', items: { type: 'string' }, description: 'Input refs with no matching listing; present only when some refs did not match.' },
+        note: { type: 'string', description: 'Guidance for presenting the comparison.' },
+        error: { type: 'string', description: 'Present when fewer than 2 tools were passed.' },
+      },
     },
   },
   {
     name: 'get_leaderboard',
-    description: 'Community-voted top AI tools. Vote totals are intentionally not published — report rank only, never invent scores.',
-    inputSchema: { type: 'object', properties: { limit: num('Max results, default 10, max 10') } },
-  },
-  {
-    name: 'find_mcp_server',
-    description: 'Find MCP servers in the catalog by query, category, or language, with GitHub stars and listing links.',
+    title: 'AI Tools Leaderboard',
+    description:
+      'Get the community leaderboard: the top AI tools by community votes, ranked, each with name, description, categories, checked pricing tier, and listing_url. ' +
+      'Use when a user asks for the best/most popular/top AI tools overall, or wants a trusted starting shortlist without a specific job in mind. ' +
+      'Do not use it for a specific task or category (use search_tools with query/category) — the leaderboard is global, not per-category. ' +
+      'Vote totals are intentionally not published: report rank and listing facts only, never invent vote counts or scores. ' +
+      'Returns {metric, leaderboard_url, results:[{rank, ...tool summary}]}. Cite listing_url per tool and leaderboard_url for the full board. Example: {limit:5} for a top-5 answer.',
+    annotations: annotations('AI Tools Leaderboard'),
     inputSchema: {
       type: 'object',
       properties: {
-        query: str('Search text, e.g. "postgres"'),
-        category: str('Category name or slug'),
-        language: str('Implementation language, e.g. "TypeScript"'),
-        limit: num('Max results, default 8, max 10'),
-        page: { type: 'integer', minimum: 1, maximum: 50 },
+        limit: num('How many top tools to return, 1-10, default 10. Use 3-5 for a short answer, 10 for a fuller board.', 10),
+      },
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        metric: { type: 'string', description: 'What the ranking measures and the no-invented-scores rule.' },
+        leaderboard_url: { type: 'string', description: 'Full leaderboard page URL to cite.' },
+        results: {
+          type: 'array',
+          items: {
+            ...toolSummarySchema,
+            properties: {
+              rank: { type: 'integer', description: 'Leaderboard rank, 1 = top.' },
+              ...toolSummarySchema.properties,
+            },
+            required: ['rank', 'id', 'name', 'listing_url'],
+          },
+          description: 'Top tools in rank order.',
+        },
+        error: { type: 'string' },
       },
     },
   },
   {
-    name: 'search_prompts',
-    description: 'Search the prompts library (Fabric, Anthropic, and community prompts) with deep links to each prompt.',
+    name: 'find_mcp_server',
+    title: 'Find MCP Servers',
+    description:
+      'Find Model Context Protocol (MCP) servers in the catalog (1,200+ servers) by keyword, category, or implementation language, sorted by GitHub stars. ' +
+      'Use when a user wants to connect an AI agent/client (Claude, Cursor, Codex, etc.) to a service or data source — e.g. "MCP server for Postgres", "GitHub MCP", "browser automation MCP" — or asks what MCP servers exist for a category. ' +
+      'Do not use it for end-user AI apps (use search_tools), prompt templates (search_prompts), or installable agent skills (search_skills). ' +
+      'Returns total, page, and results[] with id, name, description, author, categories, tags, language, stars, is_official, license, github_url, and listing_url. ' +
+      'Prefer is_official servers and higher stars when recommending, cite listing_url, and point users to github_url/listing for install instructions — this tool does not install anything. ' +
+      'Example: {query:"postgres", language:"TypeScript", limit:5}.',
+    annotations: annotations('Find MCP Servers'),
     inputSchema: {
       type: 'object',
       properties: {
-        query: str('Search text, e.g. "summarize"'),
-        source: { type: 'string', enum: ['fabric', 'anthropic', 'user'] },
-        limit: num('Max results, default 8, max 10'),
+        query: str('Free-text search over server names and descriptions, e.g. "postgres", "github", "web search". Omit to browse by category/language. Max 120 characters.'),
+        category: str('Category name or slug to narrow results, e.g. "Databases", "Developer Tools". Omit for all categories.'),
+        language: str('Implementation language filter, e.g. "TypeScript", "Python", "Go". Omit for any language.'),
+        limit: num('Maximum results to return, 1-10, default 8.'),
+        page,
+      },
+    },
+    outputSchema: listOutput({
+      type: 'object',
+      description: 'One MCP server listing.',
+      properties: {
+        id: { type: 'string', description: 'Listing id.' },
+        name: { type: 'string' },
+        description: { type: 'string', description: 'What the server exposes to agents (truncated ~600 chars).' },
+        author: { type: ['string', 'null'], description: 'Publisher/author when recorded.' },
+        categories: { type: 'array', items: { type: 'string' } },
+        tags: { type: 'array', items: { type: 'string' } },
+        language: { type: ['string', 'null'], description: 'Implementation language, or null if not recorded.' },
+        stars: { type: 'integer', description: 'GitHub stars at last enrichment; 0 may mean not yet enriched, not necessarily unpopular.' },
+        is_official: { type: 'boolean', description: 'True when published by the service/vendor itself.' },
+        license: { type: ['string', 'null'], description: 'Open-source license when recorded.' },
+        github_url: { type: ['string', 'null'], description: 'Source repository URL; install instructions live there or on the listing.' },
+        listing_url: { type: 'string', description: 'Canonical catalog listing URL. Cite this to the user.' },
+      },
+      required: ['id', 'name', 'listing_url'],
+    }),
+  },
+  {
+    name: 'search_prompts',
+    title: 'Search Prompt Library',
+    description:
+      'Search the prompt library (330+ reusable prompts from Fabric, Anthropic, and the community) and return the full prompt text ready to use or adapt. ' +
+      'Use when a user wants a ready-made prompt template for a task — e.g. "prompt to summarize a paper", "Fabric pattern for extracting wisdom", "code review prompt" — or asks what prompts exist for a topic. ' +
+      'Do not use it to find AI tools/apps (search_tools), MCP servers (find_mcp_server), or agent skills with install commands (search_skills); prompts are text templates, not software. ' +
+      'Returns total and results[] with id, title, description, source (fabric = Daniel Miessler Fabric patterns, anthropic = Anthropic prompt library, user = community submissions), tags, content (the prompt template itself, truncated at 4000 chars — placeholders like {{input}} are meant to be filled by the user), and listing_url deep link. ' +
+      'Present the content as a template the user can copy, name its source, and cite listing_url. When filtering by source, total counts only the filtered page, so treat it as a lower bound. ' +
+      'Example: {query:"summarize", source:"fabric", limit:3}.',
+    annotations: annotations('Search Prompt Library'),
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: str('Free-text search over prompt titles and descriptions, e.g. "summarize", "extract wisdom", "write essay". Omit to browse top-rated prompts. Max 120 characters.'),
+        source: {
+          type: 'string', enum: ['fabric', 'anthropic', 'user'],
+          description: 'Restrict to one collection: "fabric" (Daniel Miessler Fabric patterns), "anthropic" (Anthropic prompt library), or "user" (community submissions). Omit to search all sources.',
+        },
+        limit: num('Maximum prompts to return, 1-10, default 8. Prompt content is long; use 1-3 when you will show full text.'),
+      },
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        total: { type: ['integer', 'null'], description: 'Total matches; when source is set this counts the filtered page only (lower bound).' },
+        results: {
+          type: 'array',
+          items: {
+            type: 'object',
+            description: 'One prompt template.',
+            properties: {
+              id: { type: 'string', description: 'Prompt id; also the ?prompt= deep-link value.' },
+              title: { type: 'string' },
+              description: { type: 'string', description: 'What the prompt does (truncated ~600 chars).' },
+              source: { type: 'string', enum: ['fabric', 'anthropic', 'user'], description: 'Collection the prompt comes from.' },
+              tags: { type: 'array', items: { type: 'string' } },
+              content: { type: 'string', description: 'The prompt template text, truncated at 4000 chars. Placeholders such as {{input}} are filled in by the user.' },
+              listing_url: { type: 'string', description: 'Deep link to this prompt in the library. Cite this to the user.' },
+            },
+            required: ['id', 'title', 'content', 'listing_url'],
+          },
+        },
+        error: { type: 'string' },
       },
     },
   },
   {
     name: 'search_skills',
-    description: 'Search agent skills with install commands and compatible agents (Claude Code, Cursor, Codex, …).',
+    title: 'Search Agent Skills',
+    description:
+      'Search installable agent skills (reusable instruction packs for coding agents) with install commands and compatible agents. ' +
+      'Use when a user wants to add a capability to Claude Code, Cursor, Codex, or a similar agent — e.g. "skill for code review", "security audit skill" — or asks what skills exist for a category. ' +
+      'Do not use it for prompt templates without install steps (search_prompts), MCP servers (find_mcp_server), or end-user AI tools (search_tools). ' +
+      'Returns total and results[] with id, name, description, author, category, tags, stars, install_command, compatible_agents, repo, and listing_url. ' +
+      'Show install_command verbatim and name compatible_agents before suggesting installation; this tool only searches, it does not install. Cite listing_url. ' +
+      'Example: {query:"code review", category:"coding", limit:5}.',
+    annotations: annotations('Search Agent Skills'),
     inputSchema: {
       type: 'object',
       properties: {
-        query: str('Search text, e.g. "code review"'),
-        category: str('coding, security, design, automation, productivity, infrastructure, performance'),
-        limit: num('Max results, default 8, max 10'),
+        query: str('Free-text search over skill names and descriptions, e.g. "code review", "testing", "security". Omit to browse by category. Max 120 characters.'),
+        category: {
+          type: 'string',
+          enum: ['coding', 'security', 'design', 'automation', 'productivity', 'infrastructure', 'performance'],
+          description: 'Skill category filter. Omit to search all categories.',
+        },
+        limit: num('Maximum results to return, 1-10, default 8.'),
       },
     },
+    outputSchema: listOutput({
+      type: 'object',
+      description: 'One agent skill listing.',
+      properties: {
+        id: { type: 'string' },
+        name: { type: 'string' },
+        description: { type: 'string', description: 'What the skill teaches the agent to do (truncated ~600 chars).' },
+        author: { type: ['string', 'null'] },
+        category: { type: ['string', 'null'] },
+        tags: { type: 'array', items: { type: 'string' } },
+        stars: { type: 'integer', description: 'GitHub stars when recorded.' },
+        install_command: { type: ['string', 'null'], description: 'Exact command to install the skill; show verbatim, do not paraphrase.' },
+        compatible_agents: { type: 'array', items: { type: 'string' }, description: 'Agents the skill supports, e.g. ["Claude Code","Cursor"].' },
+        repo: { type: ['string', 'null'], description: 'Source repository URL.' },
+        listing_url: { type: 'string', description: 'Skills library URL. Cite this to the user.' },
+      },
+      required: ['id', 'name', 'listing_url'],
+    }),
   },
 ];
 

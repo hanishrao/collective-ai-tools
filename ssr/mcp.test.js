@@ -71,6 +71,21 @@ describe('Collective MCP function', () => {
     expect(calls).toHaveLength(0);
   });
 
+  it('tool definitions carry titles, annotations, output schemas, and rich descriptions', () => {
+    for (const tool of MCP_TOOL_DEFINITIONS) {
+      expect(tool.title, tool.name).toBeTruthy();
+      expect(tool.description.length, tool.name).toBeGreaterThan(300);
+      expect(tool.description, tool.name).toMatch(/Use /);
+      expect(tool.description, tool.name).toMatch(/Do not use/);
+      expect(tool.annotations, tool.name).toMatchObject({
+        readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true,
+      });
+      expect(tool.outputSchema?.type, tool.name).toBe('object');
+      for (const [param, schema] of Object.entries(tool.inputSchema.properties))
+        expect(schema.description, `${tool.name}.${param}`).toBeTruthy();
+    }
+  });
+
   it('search_tools caps limit, cites listings, and hides seeded counters', async () => {
     const { fetchImpl, calls } = mockFetch();
     const handler = createMcpHandler({ fetchImpl });
