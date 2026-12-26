@@ -576,6 +576,7 @@ Use these hashtags in search to filter out the tools
 - [deed.page](https://deed.page/) - Static hosting built for AI coding agents: one PUT (REST or remote MCP server) publishes HTML or a folder to a permanent HTTPS URL, with no account needed. `#freemium` `#hosting`
 - [Deepgram](https://deepgram.com) - Speech APIs for fast transcription, text-to-speech and real-time voice agents, billed by usage. `#paid`
 - [DeepSeek Coder](https://deepseekcoder.ai/) - Open-source code-focused LLM for AI-assisted development with state-of-the-art benchmarks. `#free` `#opensource`
+- [Depot MCP](https://depot.dev/docs/mcp) - Hosted remote MCP server (`https://mcp.depot.dev/mcp`, OAuth) that lets coding agents investigate failed container builds, inspect CI runs and compare usage in a Depot account. `#paid` `#mcp`
 - [Devassistant.ai](https://devassistant.ai/) - Your AI Co-Programmer for Efficient Development `#paid`
 - [Devin](https://www.cognition.ai/devin) - Autonomous AI software engineer for end-to-end tasks. `#paid`
 - [Dify](https://dify.ai) - Visual builder for LLM apps, agents and RAG workflows, available as hosted cloud or self-hosted community edition. `#freemium` `#opensource`
