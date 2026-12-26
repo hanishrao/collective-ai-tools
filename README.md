@@ -1689,6 +1689,7 @@ Use these hashtags in search to filter out the tools
 - [MetaMirror](https://metamirror.io/) - transforms scripts into videos viaSymbiosis engine. `#paid`
 - [Moonvalley](https://moonvalley.ai/) - AI-powered video generation with advanced editing capabilities `#freemium`
 - [Mootion](https://mootion.com/) - 3D animation and digital creative hub. `#free`
+- [Movoa](https://movoa.ai/) - Unlimited AI video generator with sound: on paid plans the tenth take of a shot costs what the first did, and your first clip is free to make right now. Includes a hosted MCP server for Claude, Cursor, and ChatGPT. `#freemium` `#mcp`
 - [Neattrim](https://neattrim.com/) - Video, audio and image toolkit: trim, compress, convert, subtitle, transcribe and translate media, also through its hosted remote MCP server (https://api.neattrim.com/mcp, OAuth sign-in). `#freemium` `#mcp`
 - [Nolyn](https://www.nolyn.ai/tools/viral-video-remake) - Remakes a reference TikTok with a product photo, using the original clip’s hook and shot order. `#freemium`
 - [OpenClips MCP](https://openclips.ai/mcp/) - Hosted remote MCP server (https://mcp.openclips.ai, OAuth sign-in, no API key) that generates AI videos, images and ads in OpenClips from a product link or photo, with the exact credit cost shown before each render. `#freemium` `#mcp`
