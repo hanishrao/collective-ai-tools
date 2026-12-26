@@ -79,6 +79,9 @@ const Footer: React.FC = () => {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-2 px-4 py-4 text-xs text-zinc-500 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 lg:px-8">
           <p>© {currentYear} Collective AI Tools. {t('builtOpen')}</p>
+          <Link className="inline-flex min-h-10 items-center hover:text-amber-300" to="/privacy">
+            Your data, your rights — export or delete anytime
+          </Link>
           <nav aria-label="Legal" className="flex items-center gap-4">
             <Link className="inline-flex min-h-10 items-center hover:text-amber-300" to="/terms">Terms</Link>
             <Link className="inline-flex min-h-10 items-center hover:text-amber-300" to="/privacy">Privacy</Link>

@@ -148,6 +148,9 @@ export const SPONSOR_PAGE = {
     ['What is never for sale', [
       'Leaderboard rank, votes, pricing tiers, and verified status cannot be bought. Sponsorship buys visibility only, and every card is labeled. That is exactly why the slot works: readers trust what surrounds it.',
     ]],
+    ['A privacy-respecting audience', [
+      'Privacy-respecting: cookieless analytics, no selling user data. Users can export or delete their data anytime. See /privacy for how data is handled.',
+    ]],
     ['Pricing', [
       'Pricing depends on placement and duration, and slots are limited to one sponsor per placement. Email hello@collectiveai.tools with your tool and preferred placement and we will reply with current pricing and availability.',
     ]],
