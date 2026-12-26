@@ -5,8 +5,10 @@ GitHub Discussions in this repo. Readers sign in with GitHub. The widget
 follows the site light/dark theme, loads lazily, and maps each post to a
 discussion by pathname.
 
-The component (`src/components/GiscusComments.tsx`) renders nothing until
-`VITE_GISCUS_CATEGORY_ID` is set, so the blog never shows a broken widget.
+Public config is hardcoded in `src/components/GiscusComments.tsx` (repo
+`hanishrao/collective-ai-tools`, Blog category `DIC_kwDOKcVlZM4DOaIm`);
+Vercel env `VITE_GISCUS_CATEGORY_ID` / `VITE_GISCUS_REPO_ID` /
+`VITE_GISCUS_CATEGORY` can override it.
 
 ## One-time setup (repo owner)
 
@@ -25,13 +27,9 @@ The component (`src/components/GiscusComments.tsx`) renders nothing until
    category. The generated snippet contains `data-repo-id` and
    `data-category-id`. The repo ID is already hardcoded
    (`R_kgDOKcVlZA`); only the category ID is needed.
-5. **Set Vercel env** (Project → Settings → Environment Variables,
-   Production):
-   - `VITE_GISCUS_CATEGORY_ID` = the `DIC_...` value from step 4
-   - Optional overrides: `VITE_GISCUS_REPO_ID`, `VITE_GISCUS_CATEGORY`
-     (only if not using the `Blog` category name).
-6. **Redeploy** (Vercel → Deployments → Redeploy, or push any commit).
-   Comments then appear under every blog post; the first comment on a post
-   creates its discussion automatically.
+5. **Done 2026-12-26**: category ID `DIC_kwDOKcVlZM4DOaIm` is hardcoded
+   as the default (env override still works). Comments appear under every
+   blog post; the first comment on a post creates its discussion
+   automatically.
 
 Moderation happens in the repo's Discussions tab.

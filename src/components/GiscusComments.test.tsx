@@ -7,11 +7,14 @@ afterEach(() => {
   document.body.removeAttribute('data-theme');
 });
 
-it('renders nothing until the giscus category ID env is set', async () => {
+it('uses the hardcoded Blog category ID when env is unset', async () => {
   vi.stubEnv('VITE_GISCUS_CATEGORY_ID', '');
   const { default: GiscusComments } = await import('./GiscusComments');
   const { container } = render(<GiscusComments />);
-  expect(container).toBeEmptyDOMElement();
+  const script = container.querySelector<HTMLScriptElement>(
+    'script[src="https://giscus.app/client.js"]',
+  );
+  expect(script?.dataset.categoryId).toBe('DIC_kwDOKcVlZM4DOaIm');
 });
 
 it('loads giscus lazily with pathname mapping and site theme when configured', async () => {

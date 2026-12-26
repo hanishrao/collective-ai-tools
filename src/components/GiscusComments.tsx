@@ -6,15 +6,13 @@
 
 import { useEffect, useRef } from 'react';
 
-// Blog comments powered by giscus (GitHub Discussions). Public config only:
-// repo + repoId are known; the Discussion category ID is set via Vercel env
-// (VITE_GISCUS_CATEGORY_ID, optionally VITE_GISCUS_REPO_ID /
-// VITE_GISCUS_CATEGORY). Until it is set this renders nothing, so the blog
-// never shows a broken widget. Setup steps: docs/blog-comments.md.
+// Blog comments powered by giscus (GitHub Discussions). Public config only,
+// hardcoded as defaults; Vercel env can override (VITE_GISCUS_CATEGORY_ID,
+// VITE_GISCUS_REPO_ID, VITE_GISCUS_CATEGORY). Setup: docs/blog-comments.md.
 const REPO = 'hanishrao/collective-ai-tools';
 const REPO_ID = import.meta.env.VITE_GISCUS_REPO_ID || 'R_kgDOKcVlZA';
 const CATEGORY = import.meta.env.VITE_GISCUS_CATEGORY || 'Blog';
-const CATEGORY_ID = import.meta.env.VITE_GISCUS_CATEGORY_ID;
+const CATEGORY_ID = import.meta.env.VITE_GISCUS_CATEGORY_ID || 'DIC_kwDOKcVlZM4DOaIm';
 
 function siteTheme(): 'light' | 'dark' {
   return document.body.dataset.theme === 'dark' ? 'dark' : 'light';
