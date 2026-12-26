@@ -1384,6 +1384,7 @@ Use these hashtags in search to filter out the tools
 ## Real Estate
 
 - [Altyst](https://altyst.ai/) - Turns a commercial property's address, listing link, or offering memorandum into a full editable underwriting model with cash flows, IRR, and DSCR. `#paid`
+- [Baywick](https://www.baywick.co.uk/developers/mcp/) - Hosted, read-only MCP server that lets AI assistants compare recorded house sales in England and Wales, check a budget and explain a home estimate. `#free` `#mcp`
 - [CoworkingView MCP](https://coworkingview.com/en/mcp) - Hosted MCP server and REST API that let AI assistants search and compare coworking spaces and private offices in Europe and the UAE, with operator-published prices. `#free` `#mcp`
 - [EmptyRoom AI](https://emptyroomai.com/) - Furnish vacant listing photos in any style for agents and sellers, with unlimited free restages. `#paid`
 - [HomeByte](https://homebyte.com/) - Find your dream home with the most advanced home search on the planet. `#free`
