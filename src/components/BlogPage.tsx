@@ -8,6 +8,7 @@ import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import SEO from './SEO';
+import GiscusComments from './GiscusComments';
 import { blogPosts, formatBlogDate, getBlogPost, type BlogPost } from '../lib/blog';
 // @ts-ignore shared plain-JS modules also used by SSR
 import { BLOG_DESCRIPTION, blogIndexJsonLd, blogPostingJsonLd } from '../../ssr/blog.mjs';
@@ -236,6 +237,8 @@ export function BlogPostPage() {
             {post.body}
           </ReactMarkdown>
         </div>
+
+        <GiscusComments />
 
         {more.length > 0 && (
           <nav aria-label='More posts' className='mt-14 border-t border-black/10 pt-8 dark:border-white/10'>
