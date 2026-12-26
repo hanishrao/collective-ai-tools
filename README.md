@@ -731,6 +731,7 @@ Use these hashtags in search to filter out the tools
 - [DeedArc](https://deedarc.com/) - Uses AI to answer questions about UK bridging finance case documents, with links to the source passages. `#research` `#free`
 - [Doc2X](https://doc2x.com/) - Image-to-formula and multi-format conversion. `#free`
 - [Evernote AI](https://evernote.com/) - Personal knowledge organization and inspiration. `#free`
+- [Fileverity](https://fileverity.com/) - Checks whether bank statements, payslips, invoices and other documents were forged or altered, and detects AI in images, text and voice. `#paid` `#documents`
 - [Humata](https://humata.ai/) - File processing that quotes relevant paragraphs. `#free`
 - [Instafill.ai](https://instafill.ai) - AI-powered PDF form filler. Auto-completes any PDF form by extracting fields and filling them from saved profiles, uploaded files, or supplied data. `#paid`
 - [KnowMe AI](https://knowme.ai/) - Personal and team exclusive knowledge base. `#free`
