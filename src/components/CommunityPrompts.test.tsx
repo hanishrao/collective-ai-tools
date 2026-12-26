@@ -99,4 +99,22 @@ describe('CommunityPrompts Fabric ordering', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/prompts$/);
   });
+
+  it('opens instantly from router state while the full list is still loading', () => {
+    // Homepage click: prompt content already loaded there, passed via state.
+    // List fetch never resolves — modal must not wait for limit=500.
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    const prompt = {
+      _id: 'p1', title: 'Instant Prompt', description: 'desc', content: 'full content here',
+      tags: ['x'], source: 'fabric', rating: 3, votes: [], createdAt: '2026-12-24T00:00:00.000Z',
+    };
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/prompts', search: '?prompt=p1', state: { prompt } }]}>
+        <CommunityPrompts showHeader={false} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Instant Prompt' })).toBeInTheDocument();
+    expect(screen.getByText('full content here')).toBeInTheDocument();
+  });
 });

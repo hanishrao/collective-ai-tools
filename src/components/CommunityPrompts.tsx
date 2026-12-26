@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { usePublicData } from '@/context/PublicDataContext';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import {
   ArrowBigUp,
   Copy,
@@ -117,8 +117,17 @@ const CommunityPrompts: React.FC<CommunityPromptsProps> = ({ showHeader = true }
 
   const [searchParams, setSearchParams] = useSearchParams();
   const deepLinkId = searchParams.get('prompt');
+  // Homepage/search click passes the already-loaded prompt via router state:
+  // open the modal instantly, full list keeps loading behind it.
+  const location = useLocation();
+  const statePrompt = (location.state as { prompt?: Prompt } | null)?.prompt;
   const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(
-    () => initial?.prompts.find((prompt) => prompt._id === deepLinkId) ?? null,
+    () =>
+      (statePrompt && statePrompt._id === deepLinkId
+        ? { ...statePrompt, tags: statePrompt.tags ?? [], votes: statePrompt.votes ?? [] }
+        : null) ??
+      initial?.prompts.find((prompt) => prompt._id === deepLinkId) ??
+      null,
   );
   const handledDeepLink = useRef<string | null>(null);
 

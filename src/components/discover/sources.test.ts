@@ -28,6 +28,9 @@ describe('discover adapters', () => {
     expect(item.subtitle.length).toBe(120);
     expect(item.href).toBe('/prompts?prompt=p1');
     expect(item.external).toBe(false);
+    // Full content carried for instant modal via router state.
+    expect(item.prompt?.content).toHaveLength(200);
+    expect(item.prompt?._id).toBe('p1');
   });
 
   it('adaptSkill links to the external repo', () => {

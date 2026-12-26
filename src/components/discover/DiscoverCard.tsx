@@ -34,12 +34,25 @@ export function DiscoverCard({
   );
   const linkClass =
     'min-w-0 break-words sm:truncate focus:outline-hidden after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-amber-500';
+  // Prompt rows: prefetch the lazy /prompts chunk on intent, pass the
+  // already-loaded prompt via state so the modal opens instantly.
+  const prefetchPrompts = item.type === 'prompt'
+    ? () => { void import('../CommunityPromptsPage'); }
+    : undefined;
   const link = item.external ? (
     <a href={withUtm(item.href)} target="_blank" rel="noopener noreferrer" onClick={onClick} className={linkClass}>
       {item.title}
     </a>
   ) : (
-    <Link to={item.href} onClick={onClick} className={linkClass}>
+    <Link
+      to={item.href}
+      state={item.prompt ? { prompt: item.prompt } : undefined}
+      onClick={onClick}
+      onMouseEnter={prefetchPrompts}
+      onFocus={prefetchPrompts}
+      onTouchStart={prefetchPrompts}
+      className={linkClass}
+    >
       {item.title}
     </Link>
   );
