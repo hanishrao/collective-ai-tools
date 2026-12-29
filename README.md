@@ -1499,6 +1499,7 @@ Use these hashtags in search to filter out the tools
 - [GrowthBar](https://www.growthbarseo.com/) - SEO tool designed to help marketers, bloggers, and content teams create SEO-friendly content. `#paid`
 - [GSC PAP](https://gscpap.com/) - Hosted MCP server that lets Claude, ChatGPT and Cursor read your own Search Console, GA4 and Bing data after a Google sign-in. Read-only on Google and Bing. `#free` `#mcp`
 - [LogNorm](https://lognorm.com/) - SEO and GEO growth backlog worked by AI agents (Claude Code, Codex, Cursor) via MCP. `#freemium` `#seo`
+- [MentionsAPI](https://mentionsapi.com) - API and MCP server that check whether AI answers mention your brand, where it ranks and which sources they cite; 300 free credits to start, then paid plans. `#freemium` `#seo`
 - [Originality.ai](https://originality.ai) - AI and plagiarism checker aimed at publishers and SEO teams vetting freelance and AI-assisted content. `#freemium`
 - [QueryMint](https://querymint.pages.dev/) - Free browser-only Google Search Console CSV analyzer that detects keyword cannibalization, striking-distance CTR opportunities, and topic clusters locally with zero upload and instant CSV/Markdown fix plans. `#free` `#seo`
 - [Robot Speed](https://www.robot-speed.com/mcp) - MCP server for SEO audits, page speed, meta tags, broken links, schema and AI visibility checks, with a free endpoint that needs no account and is rate-limited and read-only. `#freemium` `#seo` `#mcp`
