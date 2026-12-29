@@ -232,6 +232,7 @@ Use these hashtags in search to filter out the tools
 
 ## Business
 
+- [aiFetchly](https://www.aifetchly.com) - Open-source, local-first desktop AI agent for business automation: research, document processing, customer communication, scheduled workflows, plugins/MCP and business knowledge on Windows, macOS and Linux. #freemium #opensource
 - [ClickUp](https://clickup.com/) - All of your work in one place: Tasks, Docs, Chat, Goals, & more. `#free`
 - [Cookup.ai](https://cookup.ai/) - AI apps for every usecase `#free`
 - [DeskDay](https://deskday.ai/) - Revolutionizing IT Support for MSPs `#paid`
