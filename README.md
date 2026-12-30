@@ -534,6 +534,7 @@ Use these hashtags in search to filter out the tools
 - [AI Router](https://ai-router.dev) - Hosted OpenAI-compatible API relay with unified multi-model access, personal API keys, and per-key usage visibility. `#freemium`
 - [ai-panel](https://github.com/ai-dashboad/ai-panel) - MIT-licensed, self-hosted AI API gateway and token relay in Go and React, with OpenAI and Anthropic compatibility, upstream key-pool failover, rate limits, and prepaid usage billing. `#opensource` `#free`
 - [AI News MCP](https://ainews.pcfox.cn/api/mcp) - Free remote MCP server with 8 myhot_* tools for AI industry news aggregation and search. `#free` `#mcp`
+- [AISIX](https://api7.ai/ai-gateway) - Self-hosted AI gateway that routes OpenAI and Anthropic Messages requests across model providers. `#opensource` `#developer-tools`
 - [aiXcoder](https://www.aixcoder.com/) - Chinese deep learning software dev assistant. `#freemium`
 - [API Latency Test](https://apilatencytest.com/) - Free browser workbench to test OpenAI-compatible and Anthropic `/v1` API latency, TTFT, unbuffered SSE streaming, remote MCP servers, and multi-gateway token pricing with zero key storage. `#free` `#opensource` `#api` `#mcp`
 - [Apify Web Intelligence MCP Servers](https://craftcamp1.github.io/apify-mcp-servers/) - Five hosted Streamable HTTP MCP servers on Apify for ATS job boards, domain contact & tech stack enrichment, Shopify store intel, SEO/llms.txt audits, and mobile app store data. `#freemium` `#mcp`
