@@ -1852,6 +1852,7 @@ Use these hashtags in search to filter out the tools
 - [Biling AI Novel](https://ibiling.cn/) - Best-selling author roadmap and tutorials. 108 `#paid`
 - [Biling AI Writing](https://ibiling.cn/) - Academic and office all-around writing asst. 109 `#free`
 - [Bimuyu](https://bimuyu.com/) - Cloud-based English paper aid for researchers. 124 `#freemium`
+- [Build Book](https://buildbook.press/) - Creates Amazon KDP colouring, puzzle, activity and picture books and exports interior PDFs, full-wrap covers and EPUBs. `#writing` `#freemium`
 - [Caiyun Xiaomeng](https://xiaomeng.caiyunapp.com/) - Novel continuation and daily story scenarios. 113 `#free`
 - [Cosmos AI](https://cosmos.ai/) - Grammar correction and professional assistant. 133 `#free`
 - [CoverNice](https://covernice.com/) - KDP cover studio: five directions, spine width from page count, 300 dpi wrap PDF. `#freemium`
