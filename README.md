@@ -250,6 +250,7 @@ Use these hashtags in search to filter out the tools
 - [Rasgo](https://www.rasgoml.com/) - Your Self-Service AI Analytics Revolution `#free`
 - [RaiseKit: Find Investors](https://raisekit.co/mcp) - Fundraising CRM for founders raising investment: find and match investors, keep the fundraising pipeline current, prep investor meetings, and draft follow-ups the founder approves, through a hosted remote MCP server. `#freemium` `#mcp`
 - [RestoSignals](https://restosignals.com/) - Finds US restaurants and bars 1-6 months before they open from public liquor-license, food-permit and business filings, scored 0-100, via API and an MCP server for AI agents. `#freemium` `#leads` `#mcp`
+- [RunsBy.ai](https://www.runsby.ai/) - Directory of AI businesses with dated revenue figures, verification status and autonomy grades from A0 to A5, plus a hosted remote MCP server that needs no key. `#free` `#mcp`
 - [SellAnyBiz](https://sellanybiz.com/) - AI-assisted marketplace and deal workspace for sourcing and valuing small businesses and managing due diligence in NDA-gated data rooms. `#freemium`
 - [Sidekick](https://www.jigso.io/lp-sidekick) - Get answers from your apps using natural language. `#free`
 - [V7 labs](https://www.v7labs.com/) - AI-powered platform for creating, labeling, and iterating high-quality training data for computer vision models. It streamlines the annotation process with intelligent tools and automation to help teams build vision models faster and more accurately. `#paid`
