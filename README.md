@@ -1182,6 +1182,7 @@ Use these hashtags in search to filter out the tools
 
 ## Marketing
 
+- [Plinda](https://plinda.com/) - AI Visibility (GEO/AEO) monitoring across 9 AI engines (ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, Meta AI, Google AI Overviews, Google AI Mode) with a hosted Streamable HTTP MCP server (`https://app.plinda.com/mcp`, 59 tools, OAuth 2.1 + DCR, [GitHub](https://github.com/plindacom/plinda-mcp)). `#freemium` `#mcp` `#seo`
 - [Adspy](https://www.adspy.sh/) - MCP server that lets AI assistants research brands' public Meta and Google ads and their organic TikTok, YouTube and Instagram posts, with counts and dates (no spend or ROAS); paid plans from $19 a month with a 3-day trial. `#paid` `#mcp`
 - [AI TikTok Analyzer Pro](https://tiktok.poviai.com/) - Research public TikTok content: rank a creator's videos by plays, likes or comments, export comment threads to Excel or CSV, and generate AI transcripts with 9-language translation. `#freemium`
 - [B2B Influencers](https://b2binfluencer.marketing/) - Search B2B creators, newsletters and podcasts by topic and check past sponsors through a read-only MCP server. `#free` `#mcp`
