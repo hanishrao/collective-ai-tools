@@ -28,7 +28,10 @@ const names = value =>
     : [];
 const truncate = (value, max = 600) => {
   const text = String(value ?? '').replace(/\s+/g, ' ').trim();
-  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+  if (text.length <= max) return text;
+  const end = max - 1;
+  const splitsPair = /[\uD800-\uDBFF]/.test(text[end - 1]) && /[\uDC00-\uDFFF]/.test(text[end]);
+  return `${text.slice(0, splitsPair ? end - 1 : end).trimEnd()}…`;
 };
 const qs = params => {
   const search = new URLSearchParams();

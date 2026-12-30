@@ -115,6 +115,43 @@ describe('Collective MCP function', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('truncates descriptions without splitting supplementary characters', async () => {
+    const cases = [
+      ['a'.repeat(598) + '😀tail', 'a'.repeat(598) + '…'],
+      ['a'.repeat(597) + '😀tail', 'a'.repeat(597) + '😀…'],
+      ['a'.repeat(599) + '😀tail', 'a'.repeat(599) + '…'],
+      ['a'.repeat(598) + '😀', 'a'.repeat(598) + '😀'],
+      ['😀'.repeat(301), '😀'.repeat(299) + '…'],
+      ['a'.repeat(8000), 'a'.repeat(599) + '…'],
+      ['  plain \n text  ', 'plain text'],
+      ['', ''],
+      [1000000, '1000000'],
+      [-1000000, '-1000000'],
+    ];
+    const fetchImpl = vi.fn(async () => ({
+      ok: true, status: 200,
+      json: async () => ({ data: cases.map(([description]) => ({ ...tool, description })) }),
+    }));
+    const handler = createMcpHandler({ fetchImpl });
+    const out = await rpc(handler, 'tools/call', { name: 'search_tools', arguments: { limit: 10 } });
+    expect(out.json.result.structuredContent.results.map(row => row.description))
+      .toEqual(cases.map(([, expected]) => expected));
+  });
+
+  it('keeps supplementary characters intact at detail and prompt limits', async () => {
+    const fetchImpl = vi.fn(async url => ({
+      ok: true, status: 200,
+      json: async () => new URL(url).pathname === '/api/prompts'
+        ? { prompts: [{ _id: 'p', content: 'c'.repeat(3998) + '😀tail' }] }
+        : { data: { ...tool, description: 'b'.repeat(1998) + '😀tail' } },
+    }));
+    const handler = createMcpHandler({ fetchImpl });
+    const detail = await rpc(handler, 'tools/call', { name: 'get_tool', arguments: { id: tool._id } });
+    expect(detail.json.result.structuredContent.tool.description).toBe('b'.repeat(1998) + '…');
+    const prompts = await rpc(handler, 'tools/call', { name: 'search_prompts', arguments: {} });
+    expect(prompts.json.result.structuredContent.results[0].content).toBe('c'.repeat(3998) + '…');
+  });
+
   it('compare, leaderboard, mcp, prompts, and skills work over public APIs', async () => {
     const { fetchImpl } = mockFetch();
     const handler = createMcpHandler({ fetchImpl });
