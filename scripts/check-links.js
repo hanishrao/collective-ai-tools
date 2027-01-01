@@ -31,7 +31,8 @@ async function checkLink(browser, link) {
   const page = await browser.newPage({ userAgent: USER_AGENT });
   try {
     const response = await page.goto(link.url, {
-      waitUntil: 'networkidle',
+      // A page can keep polling after its document is ready.
+      waitUntil: 'domcontentloaded',
       timeout: NAV_TIMEOUT_MS,
     });
 
