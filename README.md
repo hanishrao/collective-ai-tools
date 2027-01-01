@@ -1218,6 +1218,7 @@ Use these hashtags in search to filter out the tools
 - [Whimbrel: Medtech Research](https://whimbrelresearch.com/) - Find US medical device clients and Contacts at each company, in ChatGPT, Claude or the web app. `#mcp` `#freemium`
 
 **[⬆️ Back to Top](#table-of-contents)**
+- [PPCDraft](https://ppcdraft.com/) - Remote Google Ads MCP server (`https://ppcdraft.com/mcp`) for nightly search-ads audits and safe draft-only change proposals you review and apply manually (1 account free). `#freemium`
 
 
 ## Meeting
