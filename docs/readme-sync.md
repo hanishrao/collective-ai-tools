@@ -151,6 +151,8 @@ permissions:
 concurrency:
   group: sync-readme
   cancel-in-progress: false
+  # Each push carries its own diff. A newer push cannot recover a skipped one.
+  queue: max
 
 jobs:
   sync:
@@ -190,6 +192,10 @@ jobs:
 - **Warnings in the log** — a merged tool line is missing a pricing tag
   or description. The tool still syncs; fix the README line in a
   follow-up PR and it will re-sync on merge.
-- **A tool did not appear** — check the Action run for that merge
-  commit; if the diff was empty because the line was only moved, run a
-  manual **Full sync**.
+- **A tool did not appear** — check the sync run for its merge commit.
+  A later push only sends its own diff. If a run was canceled or missed
+  an entry, use **Full sync** with **Dry run** to check the current README,
+  then run **Full sync** with **Dry run** cleared to backfill the database.
+  The [concurrency queue](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
+  keeps one sync running and allows up to 100 pending runs. Further runs
+  can still be canceled when the queue is full.

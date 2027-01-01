@@ -25,6 +25,8 @@ permissions:
 concurrency:
   group: sync-readme
   cancel-in-progress: false
+  # Each push carries its own diff. A newer push cannot recover a skipped one.
+  queue: max
 
 jobs:
   sync:
