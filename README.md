@@ -1285,6 +1285,7 @@ Use these hashtags in search to filter out the tools
 - [AudioMIDI](https://audiomidi.app/) - Converts short melodies or solo-instrument audio into editable MIDI with browser note preview and export; no-signup Quick mode and three free Deep transcriptions per day. `#free` `#music` `#midi`
 - [BeatMusic](https://beatmusic.ai/) - AI music generator that turns a text idea or your lyrics into full songs with vocals. `#freemium`
 - [Boomy](https://boomy.com/) - Create and share AI-generated music in seconds `#freemium`
+- [cv.cm Vocal Remover](https://cv.cm/en/vocal-remover/) - Splits a song into an instrumental and a vocal track with Deezer's Spleeter model running in the browser, so the file is not uploaded; MP3 or WAV out, no sign-up. `#free` `#music`
 - [Flow Music AI](https://flowmusicai.pro/) - Generate vocal songs and instrumentals from prompts or original lyrics with sign-in required. `#paid`
 - [HookReel](https://hookreel.io/) - Make audio visualizers and synced lyric videos in your browser without uploading your track, with free watermarked 720p exports. `#freemium`
 - [LALAL.AI](https://www.lalal.ai) - Stem-separation service that isolates vocals and instruments and cleans noise from existing recordings. `#freemium`
