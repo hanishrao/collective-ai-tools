@@ -1725,6 +1725,7 @@ Use these hashtags in search to filter out the tools
 - [Flow Studio](https://flowstudio.ai/) - Chat characters, robots, and prompt management. `#free`
 - [Flying Roadster AI](https://flyingcarai.cc/) - One selfie to ~10-12s night ramp jet/flip short; packs from $8.88. `#paid`
 - [Gemini Omni AI](https://geminiomni.co/) - Craft cinematic AI videos with Gemini Omni, the unified omni-model — generate, edit, and remix clips in native 4K with built-in audio and Director's Mode. `#freemium`
+- [GenPlenty](https://genplenty.com/) - Animates a still image from a motion prompt and shows a credit estimate before rendering. `#paid` `#video`
 - [Genve.ai](https://www.genve.ai/) - A tool to dub and translate videos with voice cloning. `#free`
 - [Giky API](https://gikyapi.com/) - REST API to submit asynchronous text-to-video and image-to-video jobs with a bearer key, then poll results, with prepaid usage billing. `#paid` `#api`
 - [Google Vids](https://workspace.google.com/products/vids/) - Integrated Workspace creation and scripts. `#paid`
