@@ -1540,6 +1540,7 @@ Use these hashtags in search to filter out the tools
 - [CiteReady](https://cite.shipbastion.com) - No-signup AI search (GEO) auditor checking 10 AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended), validating and generating `/llms.txt`, and scoring Schema.org JSON-LD Entity Graphs with free live `/robots-builder` and `/schema-builder` tools. `#freemium` `#seo`
 - [Seonix](https://seonix.ai/) - Audits a website, plans topics, writes and publishes SEO articles to WordPress, Shopify, Webflow, Ghost or Wix, and connects AI agents through an MCP server. `#freemium` `#seo` `#mcp`
 - [Serplux](https://serplux.com/) - AI Growth Agents to Boost Traffic, Rankings & Sales - 24/7 `#paid`
+- [SpideyData](https://kieapi.com/mcp-server) - Hosted MCP server that gives AI agents access to SERP, keyword research, SEO, web scraping, Reddit and YouTube data, with 82 free no-login online tools. `#freemium` `#seo` `#mcp`
 - [Surfer SEO](https://surferseo.com/) - SEO tool that helps users optimize their content for better search engine rankings. `#paid`
 - [The SEO Agent](https://www.theseoagent.ai) - Finds keywords with real search data, shows an outline to approve, writes a fact-checked article, publishes to WordPress, Webflow, Shopify, Ghost, and others, and has a hosted MCP server. `#paid` `#seo` `#mcp`
 - [UseAITools](https://useaitools.me/audit/) - B2B `/llms.txt`, Markdown content-negotiation, and JSON-LD `@graph` auditor for checking AI search readiness on documentation sites. `#free` `#seo` `#geo`
