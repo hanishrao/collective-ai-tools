@@ -1558,6 +1558,7 @@ Use these hashtags in search to filter out the tools
 - [Leadsets](https://www.leadsets.ai/) - Unlimited B2B Contact Data for AI Agents, Starting from $29/mo: people and company search, enrichment and work email verification over MCP or REST. `#mcp` `#freemium`
 - [LinkedCamp](https://www.linkedcamp.com/) - LinkedIn and email outreach automation, with a remote MCP server for running campaigns, replies and reports from AI assistants. `#mcp` `#sales` `#linkedin` `#paid`
 - [MimikFlow](https://mimikflow.com/) - AI SDR that finds hot leads (buying signals, post engagers, profile visitors), works them across LinkedIn, email and WhatsApp, finds their phone numbers for a call list, and books the meetings; also a remote OAuth MCP server. `#paid` `#mcp` `#sales`
+- [obop](https://obop.dev/) - Self-hosted CRM with an AI assistant that summarizes open leads and proposes changes for approval. `#opensource` `#free` `#crm`
 - [Sellesta](https://sellesta.ai/) - Revamp your Amazon business with Sellesta AI tools! Keyword Research, Listing Optimization, and Keyword Tracking. Start Free Now! `#freemium`
 - [SovSales Radar](https://sovereignsalesswarm.de) - German public procurement MCP server: 3 open tender matches without sign-in (/mcp/public) and full OAuth connector (/mcp). `#mcp` `#freemium`
 - [traxy](https://traxy.ai/) - AI GTM engine for B2B teams for ICP prospecting, contact enrichment, and LinkedIn and email outbound campaigns with a remote OAuth MCP server. `#paid`
