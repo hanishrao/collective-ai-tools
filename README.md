@@ -1237,6 +1237,7 @@ Use these hashtags in search to filter out the tools
 - [ReMynd](https://remyndai.com/) - macOS desktop app that gives your computer local photographic memory for you and your AI agents, with local transcription and MCP support. `#freemium`
 - [Tencent Meeting AI](https://www.tencent.com/) - Real-time meeting organization and summaries. `#free`
 - [Tingnao AI](https://tingnao.ai/) - Professional intelligent recording assistant. `#paid`
+- [TingTing Notes](https://www.tingtingnotes.com/) - Turns meeting recordings into speaker-labeled transcripts and action items, with whiteboard photos linked to the recording timeline. `#paid`
 - [Tongyi Tingwu](https://tingwu.aliyun.com/) - Alibaba Cloud office assistant for audio/video. `#free`
 - [Zoom Workplace](https://www.zoom.com/) - AI-first team collaboration and productivity. `#freemium`
 
