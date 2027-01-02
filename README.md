@@ -255,6 +255,7 @@ Use these hashtags in search to filter out the tools
 - [V7 labs](https://www.v7labs.com/) - AI-powered platform for creating, labeling, and iterating high-quality training data for computer vision models. It streamlines the annotation process with intelligent tools and automation to help teams build vision models faster and more accurately. `#paid`
 - [Wand AI](https://wand.ai/) - An AI operating system to build, manage, and collaborate with autonomous agents that automate business processes for a hybrid human+AI workforce. `#freemium`
 - [Statsnet](https://statsnet.co) - Background check any company in the world: registration, executives, courts and finances.`#freemium`
+- [iShine B2B MCP](https://mcp.iplmanufacturer.com/mcp) - B2B sourcing MCP server for home-use IPL and LED light-therapy devices: 10 keyless read-only tools, 2 keyless tools that forward buyer contact details to the vendor with explicit consent, and 2 tools that need a vendor-issued key. `#free`
 
 **[⬆️ Back to Top](#table-of-contents)**
 
