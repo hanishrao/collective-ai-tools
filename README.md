@@ -686,6 +686,7 @@ Use these hashtags in search to filter out the tools
 - [OpenHands](https://github.com/All-Hands-AI/OpenHands) - Open-source platform for autonomous AI software development agents that can write code, fix bugs, and run shell commands. `#free` `#opensource`
 - [Orbi](https://orbi.build/) - Open-source agent that takes a labeled GitHub issue to a reviewed, merged pull request and a tagged release; also runs ops tickets. `#freemium` `#opensource`
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) - Records a coding-agent run and replays it back to the agent with no model called, or forks a checkpoint onto other models to compare. `#free`
+- [Perspective Migration & Video Safety Gate MCP](https://github.com/ldc861117/jev-perspective-video-safety-gate-mcp) - Open-source MCP server (stdio + Apify PPE) for Google Perspective API migration and multimodal short-video safety gating with deterministic compliance policy packs. `#freemium` `#opensource` `#mcp`
 - [Plandex](https://plandex.ai/) - Terminal AI agent for large-scale projects. `#free`
 - [PyTorch](https://pytorch.org) - The open-source deep-learning framework most research and open-model releases are built and trained with. `#free` `#opensource`
 - [Qdrant](https://qdrant.tech) - An open-source vector database for semantic search and retrieval, available self-hosted or as a managed cloud service. `#freemium` `#opensource`
