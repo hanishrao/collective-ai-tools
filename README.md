@@ -406,6 +406,7 @@ Use these hashtags in search to filter out the tools
 - [Excelly-AI](https://excelly-ai.io/) - Text-to-formula for Excel and Google Sheets. `#free`
 - [Excelmatic](https://excelmatic.ai/) - Chat with Excel, effortlessly process(analyze) Excel data using natural language with Excelmatic `#freemium`
 - [Firecrawl Alexandria](https://alexandria.firecrawl.dev/) - Lets agents look up company filings, court opinions and research papers through MCP or an API. `#freemium` `#mcp` `#data`
+- [crawlapi](https://crawlapi.dev/) - Web scraping API, Rust CLI, and hosted OAuth MCP server turning public web pages, JS sites, PDFs, Office docs, YouTube transcripts, and public X posts into clean markdown or structured JSON. `#paid` `#mcp` `#opensource`
 - [Formula bot](https://formulabot.com/) - Instant formula generation without registration. `#free`
 - [FormX.ai](https://formx.ai/) - Automated data extraction from invoices/contracts. `#free`
 - [gizmoanalytics-mcp](https://github.com/sudomichael/gizmoanalytics-mcp) - Cookieless web analytics for AI coding agents. `#opensource` `#mcp`
